@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScriptGen — Générateur universel de scripts vidéo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0a0b; --bg2:#111113; --bg3:#1a1a1e; --bg4:#222228;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.16);
+  --red:#e63946; --red2:#ff6b6b; --yellow:#ffd166; --green:#06d6a0;
+  --blue:#4cc9f0; --purple:#b5a4f5; --orange:#ff9a3c;
+  --text:#f0f0f0; --muted:#888; --muted2:#444;
+  --mono:'DM Mono',monospace; --sans:'Syne',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+
+/* ── HEADER ── */
+header{border-bottom:1px solid var(--border);padding:13px 26px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;background:rgba(10,10,11,.97);backdrop-filter:blur(12px);}
+.logo{width:30px;height:30px;background:linear-gradient(135deg,var(--purple),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex-shrink:0;}
+.logo-text{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+.logo-sub{font-size:9px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.hbtn{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;padding:5px 11px;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;background:transparent;white-space:nowrap;}
+.hbtn:hover{border-color:var(--border2);color:var(--text);}
+.hbtn.yellow:hover{border-color:var(--yellow);color:var(--yellow);}
+.sdot{width:5px;height:5px;border-radius:50%;background:var(--muted2);transition:all .3s;flex-shrink:0;}
+.sdot.on{background:var(--green);box-shadow:0 0 6px var(--green);}
+.status-pill{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted);}
+
+/* ── LAYOUT ── */
+.app{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 52px);}
+.panel-left{border-right:1px solid var(--border);padding:20px 18px;overflow-y:auto;}
+.panel-right{display:flex;flex-direction:column;overflow:hidden;}
+
+/* ── FORM ELEMENTS ── */
+.slabel{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border);}
+.field{margin-bottom:13px;}
+label{display:block;font-size:9px;font-family:var(--mono);color:var(--muted);margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase;}
+input[type=text],textarea,select{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:8px 10px;outline:none;transition:border-color .2s;resize:none;appearance:none;}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--border2);}
+select option{background:var(--bg3);}
+.tag-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+.tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .15s;user-select:none;}
+.tag:hover{border-color:var(--purple);color:var(--purple);}
+.tag.active{border-color:var(--purple);background:rgba(181,164,245,.12);color:var(--purple);}
+.tag.active.blue{border-color:var(--blue);background:rgba(76,201,240,.1);color:var(--blue);}
+.tag.active.green{border-color:var(--green);background:rgba(6,214,160,.1);color:var(--green);}
+.tag.active.yellow{border-color:var(--yellow);background:rgba(255,209,102,.1);color:var(--yellow);}
+.tag.active.orange{border-color:var(--orange);background:rgba(255,154,60,.1);color:var(--orange);}
+
+/* Channel card */
+.channel-card{padding:11px 13px;background:var(--bg3);border:1px solid var(--border);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.ch-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;border:2px solid var(--border2);}
+.ch-info{flex:1;}
+.ch-name{font-size:12px;font-weight:700;}
+.ch-niche{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:1px;}
+.ch-edit{font-family:var(--mono);font-size:9px;color:var(--muted2);cursor:pointer;transition:color .15s;padding:2px 6px;border:1px solid transparent;}
+.ch-edit:hover{color:var(--text);border-color:var(--border);}
+
+/* Niche grid */
+.niche-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:14px;}
+.niche-item{padding:9px 10px;background:var(--bg2);border:1px solid var(--border);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:7px;}
+.niche-item:hover{border-color:var(--border2);}
+.niche-item.sel{border-color:var(--purple);background:rgba(181,164,245,.07);}
+.ni-icon{font-size:16px;flex-shrink:0;}
+.ni-label{font-size:11px;font-weight:600;line-height:1.3;}
+.ni-sub{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:1px;}
+
+/* Conflict box */
+.info-box{padding:9px 12px;font-family:var(--mono);font-size:11px;line-height:1.8;margin-bottom:12px;display:none;}
+.info-box.show{display:block;}
+.info-box.yellow{background:rgba(255,209,102,.06);border:1px solid rgba(255,209,102,.2);color:var(--yellow);}
+.conflict-box{padding:9px 12px;background:rgba(255,209,102,.06);border:1px solid rgba(255,209,102,.25);font-family:var(--mono);font-size:10px;color:var(--yellow);line-height:1.8;margin-bottom:12px;display:none;}
+.conflict-box.show{display:block;}
+.cbl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:var(--orange);}
+.cross-ref-block{margin-bottom:12px;background:var(--bg3);border-left:2px solid var(--blue);padding:10px 12px;}
+.cross-ref-lbl{font-family:var(--mono);font-size:9px;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;}
+.cross-ref-txt{font-family:var(--mono);font-size:12px;line-height:1.85;white-space:pre-wrap;color:var(--muted);}
+.info-box.blue{background:rgba(76,201,240,.06);border:1px solid rgba(76,201,240,.2);color:var(--blue);}
+.ibl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;opacity:.8;}
+
+/* Toggle */
+.toggle-row{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--bg2);border:1px solid var(--border);cursor:pointer;transition:border-color .2s;margin-bottom:8px;}
+.toggle-row:hover{border-color:var(--border2);}
+.ttrack{width:26px;height:14px;background:var(--bg3);border:1px solid var(--muted2);position:relative;transition:all .2s;flex-shrink:0;}
+.tthumb{width:8px;height:8px;background:var(--muted2);position:absolute;top:2px;left:2px;transition:all .2s;}
+.toggle-row.on .ttrack{border-color:var(--purple);}
+.toggle-row.on .tthumb{background:var(--purple);transform:translateX(12px);}
+.tinfo .ttitle{font-size:11px;font-weight:600;}
+.tinfo .tdesc{font-size:9px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
+
+/* Gen button */
+.btn-gen{width:100%;padding:14px;background:linear-gradient(135deg,var(--purple),var(--blue));border:none;color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:4px;}
+.btn-gen:hover{opacity:.9;}
+.btn-gen:active{transform:scale(.99);}
+.btn-gen:disabled{background:var(--bg3);color:var(--muted);cursor:not-allowed;transform:none;}
+
+/* ── RIGHT PANEL ── */
+.tabs{display:flex;border-bottom:1px solid var(--border);padding:0 22px;}
+.tab{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:12px 15px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;user-select:none;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--text);border-bottom-color:var(--purple);}
+.tbadge{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;font-size:8px;background:var(--purple);color:#fff;margin-left:4px;opacity:0;transition:opacity .3s;}
+.tbadge.show{opacity:1;}
+.regen-bar{display:none;align-items:center;gap:6px;padding:8px 22px;border-bottom:1px solid var(--border);background:var(--bg2);}
+.regen-bar.show{display:flex;}
+.rbtn{padding:4px 10px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:10px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.rbtn:hover{border-color:var(--purple);color:var(--purple);}
+.output-area{flex:1;overflow-y:auto;padding:22px 26px;}
+
+/* Empty + Loading */
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:12px;padding:40px;}
+.ei{font-size:36px;opacity:.06;}
+.et{font-size:15px;font-weight:700;color:var(--muted);}
+.es{font-size:11px;color:var(--muted2);font-family:var(--mono);max-width:280px;line-height:1.9;}
+.loading-state{display:none;flex-direction:column;gap:9px;}
+.loading-state.show{display:flex;}
+.llabel{font-family:var(--mono);font-size:11px;color:var(--purple);animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.lline{height:10px;background:var(--bg2);animation:shimmer 1.5s ease-in-out infinite;}
+.lline:nth-child(2){width:82%;animation-delay:.1s;}
+.lline:nth-child(3){width:67%;animation-delay:.2s;}
+.lline:nth-child(4){width:90%;animation-delay:.25s;}
+.lline:nth-child(5){width:74%;animation-delay:.15s;}
+@keyframes shimmer{0%,100%{opacity:.2}50%{opacity:.55}}
+
+/* Output panels */
+.sout,.mout,.tout,.iout{display:none;}
+.sout.show,.mout.show,.tout.show,.iout.show{display:block;}
+
+/* ── SCRIPT OUTPUT ── */
+.script-top{border-left:3px solid var(--purple);padding-left:13px;margin-bottom:20px;}
+.st-title{font-size:17px;font-weight:800;line-height:1.3;}
+.st-meta{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px;}
+.hook-block{margin-bottom:16px;background:var(--bg3);border:1px solid rgba(255,209,102,.25);overflow:hidden;}
+.hb-head{padding:7px 12px;background:rgba(255,209,102,.04);border-bottom:1px solid rgba(255,209,102,.12);display:flex;align-items:center;gap:8px;}
+.hb-badge{font-family:var(--mono);font-size:9px;color:var(--yellow);background:rgba(255,209,102,.12);padding:2px 7px;letter-spacing:.12em;text-transform:uppercase;}
+.hb-style{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.hb-content{padding:12px;font-family:var(--mono);font-size:12px;line-height:1.95;white-space:pre-wrap;}
+.cta-block{margin-bottom:12px;background:var(--bg3);border-left:2px solid var(--green);padding:10px 12px;}
+.cta-lbl{font-family:var(--mono);font-size:9px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;}
+.cta-txt{font-family:var(--mono);font-size:12px;line-height:1.85;white-space:pre-wrap;}
+.sec-block{margin-bottom:12px;border:1px solid var(--border);overflow:hidden;}
+.sec-head{display:flex;align-items:center;gap:8px;padding:8px 11px;background:var(--bg2);border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.sec-num{font-family:var(--mono);font-size:10px;color:var(--purple);background:rgba(181,164,245,.1);padding:2px 5px;min-width:20px;text-align:center;}
+.sec-name{font-size:11px;font-weight:600;flex:1;}
+.sec-tog{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.sec-content{padding:12px;font-family:var(--mono);font-size:12px;line-height:1.9;white-space:pre-wrap;max-height:2000px;transition:max-height .3s,padding .3s;}
+.sec-content.collapsed{max-height:0;padding-top:0;padding-bottom:0;}
+
+/* ── META OUTPUT ── */
+.meta-block{margin-bottom:18px;}
+.mbl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:7px;}
+.title-item{padding:9px 12px;background:var(--bg2);border:1px solid var(--border);font-size:13px;line-height:1.5;cursor:pointer;transition:border-color .2s;display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;}
+.title-item:hover{border-color:var(--border2);}
+.desc-box{padding:11px;background:var(--bg2);border:1px solid var(--border);font-family:var(--mono);font-size:11px;line-height:1.9;white-space:pre-wrap;}
+.tags-cloud{display:flex;flex-wrap:wrap;gap:4px;}
+.tchip{padding:3px 8px;background:var(--bg3);border:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--muted);}
+
+/* ── THUMB OUTPUT ── */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tcard{border:1px solid var(--border);overflow:hidden;}
+.tc-head{padding:7px 11px;background:var(--bg2);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--yellow);letter-spacing:.1em;text-transform:uppercase;}
+.tc-body{padding:11px;font-family:var(--mono);font-size:11px;line-height:1.8;}
+
+/* ── IDEAS OUTPUT ── */
+.idea-card{margin-bottom:12px;border:1px solid var(--border);overflow:hidden;}
+.idea-head{display:flex;align-items:center;gap:8px;padding:9px 13px;background:var(--bg2);border-bottom:1px solid var(--border);}
+.idea-num{font-family:var(--mono);font-size:10px;color:var(--purple);background:rgba(181,164,245,.1);padding:2px 6px;min-width:22px;text-align:center;}
+.idea-title{font-size:12px;font-weight:700;flex:1;}
+.urg-badge{font-family:var(--mono);font-size:9px;padding:2px 7px;border:1px solid;border-radius:1px;}
+.idea-body{padding:12px 13px;display:grid;gap:8px;}
+.idea-field-lbl{font-family:var(--mono);font-size:9px;color:var(--yellow);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
+.idea-field-val{font-family:var(--mono);font-size:11px;line-height:1.7;}
+.idea-hook-box{padding:8px 10px;background:var(--bg3);border-left:2px solid var(--yellow);font-family:var(--mono);font-size:11px;font-style:italic;line-height:1.75;}
+.use-btn{display:flex;align-items:center;gap:6px;padding:6px 11px;background:transparent;border:1px solid rgba(181,164,245,.4);color:var(--purple);font-family:var(--mono);font-size:10px;cursor:pointer;transition:all .2s;margin-top:4px;}
+.use-btn:hover{background:rgba(181,164,245,.1);border-color:var(--purple);}
+
+/* Shared */
+.cbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:10px;cursor:pointer;transition:all .2s;margin-top:8px;}
+.cbtn:hover{border-color:var(--border2);color:var(--text);}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--bg3);border:1px solid var(--border2);padding:8px 14px;font-family:var(--mono);font-size:11px;transform:translateY(60px);opacity:0;transition:all .3s;z-index:9999;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* Modals */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;}
+.overlay.show{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);width:100%;max-width:640px;}
+.modal-head{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;}
+.modal-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex:1;}
+.modal-body{padding:16px;}
+.mbtn{font-family:var(--mono);font-size:10px;padding:5px 11px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;}
+.mbtn:hover{border-color:var(--border2);color:var(--text);}
+.mbtn.primary{background:var(--purple);border-color:var(--purple);color:#fff;}
+.mbtn.primary:hover{opacity:.9;}
+.hist-item{padding:11px 13px;background:var(--bg3);border:1px solid var(--border);margin-bottom:7px;cursor:pointer;transition:border-color .2s;position:relative;}
+.hist-item:hover{border-color:var(--border2);}
+.hi-top{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.hi-date{font-family:var(--mono);font-size:9px;color:var(--muted);}
+.hi-niche{font-family:var(--mono);font-size:9px;padding:2px 7px;border:1px solid var(--border2);color:var(--muted);}
+.hi-lang{font-family:var(--mono);font-size:9px;padding:2px 7px;border:1px solid rgba(76,201,240,.3);color:var(--blue);}
+.hi-subj{font-size:13px;font-weight:600;margin-bottom:3px;}
+.hi-hook{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.hi-del{position:absolute;top:9px;right:10px;background:transparent;border:1px solid transparent;color:var(--muted2);font-family:var(--mono);font-size:10px;cursor:pointer;padding:2px 6px;transition:all .15s;}
+.hi-del:hover{border-color:var(--red);color:var(--red);}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border2);}
+</style>
+</head>
+<body>
+
+<!-- ── PASSWORD GATE ── -->
+<div id="pwGate" style="position:fixed;inset:0;z-index:9999;background:#0a0a0b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;font-family:'Syne',sans-serif;">
+  <div style="width:44px;height:44px;background:linear-gradient(135deg,#b5a4f5,#4cc9f0);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:4px;">S</div>
+  <div style="font-size:18px;font-weight:700;color:#f0f0f0;letter-spacing:.05em;">ScriptGen</div>
+  <div style="font-size:11px;color:#888;font-family:'DM Mono',monospace;margin-top:-10px;">Accès protégé</div>
+  <div style="display:flex;flex-direction:column;gap:10px;width:280px;margin-top:8px;">
+    <input id="pwInput" type="password" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')checkPw()"
+      style="background:#111113;border:1px solid rgba(255,255,255,0.1);color:#f0f0f0;padding:11px 14px;font-size:14px;outline:none;font-family:'DM Mono',monospace;width:100%;" />
+    <button onclick="checkPw()"
+      style="background:linear-gradient(135deg,#b5a4f5,#4cc9f0);color:#0a0a0b;border:none;padding:11px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:.05em;">
+      ENTRER
+    </button>
+    <div id="pwErr" style="color:#e63946;font-size:11px;text-align:center;font-family:'DM Mono',monospace;display:none;">Mot de passe incorrect.</div>
+  </div>
+</div>
+<script>
+(function(){
+  const PW='RaiseScrip@26';
+  const KEY='sgpw_v1';
+  if(sessionStorage.getItem(KEY)==='ok'){
+    document.getElementById('pwGate').style.display='none';
+  }
+  window.checkPw=function(){
+    const val=document.getElementById('pwInput').value;
+    if(val===PW){
+      sessionStorage.setItem(KEY,'ok');
+      document.getElementById('pwGate').style.display='none';
+    } else {
+      document.getElementById('pwErr').style.display='block';
+      document.getElementById('pwInput').value='';
+      document.getElementById('pwInput').focus();
+    }
+  };
+})();
+</script>
+
+<!-- ── MODAL HISTORIQUE ── -->
+<div class="overlay" id="histModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">◎ Historique des scripts</span>
+      <div style="display:flex;gap:6px;">
+        <button class="mbtn" onclick="clearHistory()">Tout effacer</button>
+        <button class="mbtn" onclick="closeModal('histModal')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="histBody" style="max-height:70vh;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">SG</div>
+  <div>
+    <div class="logo-text">ScriptGen</div>
+    <div class="logo-sub">Générateur universel · Toutes niches</div>
+  </div>
+  <div class="hdr-right">
+    <button class="hbtn yellow" onclick="openModal('histModal');renderHistory()">◎ Historique &nbsp;<span id="histCount" style="font-weight:700;color:var(--yellow);">0</span></button>
+    <div class="status-pill">
+      <div class="sdot" id="sdot"></div>
+      <span id="stxt">Prêt</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── APP ── -->
+<div class="app">
+
+  <!-- LEFT PANEL -->
+  <div class="panel-left">
+
+    <!-- NICHE PICKER -->
+    <div class="slabel">Profil de chaîne</div>
+    <div class="niche-grid" id="nicheGrid">
+      <div class="niche-item sel" data-niche="Géopolitique" data-color="#e63946" data-emoji="🌍" onclick="selectNiche(this)">
+        <div class="ni-icon">🌍</div><div><div class="ni-label">Géopolitique</div><div class="ni-sub">Actu mondiale</div></div>
+      </div>
+      <div class="niche-item" data-niche="Business" data-color="#ffd166" data-emoji="💼" onclick="selectNiche(this)">
+        <div class="ni-icon">💼</div><div><div class="ni-label">Business</div><div class="ni-sub">Entrep. / Finance</div></div>
+      </div>
+      <div class="niche-item" data-niche="Tech & IA" data-color="#4cc9f0" data-emoji="🤖" onclick="selectNiche(this)">
+        <div class="ni-icon">🤖</div><div><div class="ni-label">Tech & IA</div><div class="ni-sub">Numérique / Outils</div></div>
+      </div>
+      <div class="niche-item" data-niche="Lifestyle" data-color="#06d6a0" data-emoji="✨" onclick="selectNiche(this)">
+        <div class="ni-icon">✨</div><div><div class="ni-label">Lifestyle</div><div class="ni-sub">Dev. perso / Bien-être</div></div>
+      </div>
+      <div class="niche-item" data-niche="Sport" data-color="#ff9a3c" data-emoji="⚽" onclick="selectNiche(this)">
+        <div class="ni-icon">⚽</div><div><div class="ni-label">Sport</div><div class="ni-sub">Analyse / Entraîn.</div></div>
+      </div>
+      <div class="niche-item" data-niche="Culture" data-color="#b5a4f5" data-emoji="🎬" onclick="selectNiche(this)">
+        <div class="ni-icon">🎬</div><div><div class="ni-label">Culture</div><div class="ni-sub">Cinéma / Musique</div></div>
+      </div>
+      <div class="niche-item" data-niche="Éducation" data-color="#f72585" data-emoji="📚" onclick="selectNiche(this)">
+        <div class="ni-icon">📚</div><div><div class="ni-label">Éducation</div><div class="ni-sub">Histoire / Science</div></div>
+      </div>
+      <div class="niche-item" data-niche="Autre" data-color="#888" data-emoji="📺" onclick="selectNiche(this)">
+        <div class="ni-icon">📺</div><div><div class="ni-label">Autre</div><div class="ni-sub">Niche personnalisée</div></div>
+      </div>
+    </div>
+
+    <div class="field" id="customNicheField" style="display:none;">
+      <label>Nom de ta niche</label>
+      <input type="text" id="customNiche" placeholder="Ex : Immobilier, Gaming, Cuisine…">
+    </div>
+
+    <div class="field">
+      <label>Nom du présentateur / chaîne</label>
+      <input type="text" id="presenter" value="Mark" placeholder="Ton prénom ou nom de chaîne">
+    </div>
+
+    <div class="field">
+      <label>Ton de voix</label>
+      <select id="tone">
+        <option value="analytique et percutant">Analytique & percutant</option>
+        <option value="inspirant et motivant">Inspirant & motivant</option>
+        <option value="pédagogique et clair">Pédagogique & clair</option>
+        <option value="direct et sans filtre">Direct & sans filtre</option>
+        <option value="storytelling et narratif">Storytelling & narratif</option>
+        <option value="humoristique et décalé">Humoristique & décalé</option>
+      </select>
+    </div>
+
+    <div class="slabel">Sujet de la vidéo</div>
+    <div class="field">
+      <label>Titre ou événement principal</label>
+      <textarea id="subject" rows="3" placeholder="Ex : Comment ChatGPT va transformer le marché du travail…" oninput="checkConflict(this.value)"></textarea>
+    </div>
+    <div class="conflict-box" id="conflictBox">
+      <div class="cbl">◎ Sujet déjà traité — angle différencié automatique</div>
+      <div id="conflictText"></div>
+      <div style="margin-top:5px;font-size:9px;opacity:.65;">→ Le script proposera un angle différent + une phrase de renvoi vers la vidéo existante.</div>
+    </div>
+    <div class="field">
+      <label>Mots-clés / acteurs / chiffres clés</label>
+      <input type="text" id="keywords" placeholder="Ex : OpenAI, 40% emplois, automatisation…">
+    </div>
+    <div class="field">
+      <label>Contexte supplémentaire</label>
+      <textarea id="context" rows="2" placeholder="Chiffres, citations, angle précis…"></textarea>
+    </div>
+
+    <div class="slabel">Paramètres</div>
+    <div class="field">
+      <label>Format</label>
+      <div class="tag-row" id="formatTags">
+        <div class="tag active" data-val="YouTube long (7-12 min)">YouTube Long</div>
+        <div class="tag" data-val="Short / Reels (60s)">Short 60s</div>
+        <div class="tag" data-val="Les deux formats">Les deux</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Langue du script</label>
+      <div class="tag-row" id="langTags">
+        <div class="tag active blue" data-val="français">FR</div>
+        <div class="tag" data-val="anglais">EN</div>
+        <div class="tag" data-val="espagnol">ES</div>
+        <div class="tag" data-val="arabe">AR</div>
+        <div class="tag" data-val="portugais">PT</div>
+        <div class="tag" data-val="wolof">WO</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Longueur du script</label>
+      <div class="tag-row" id="lengthTags">
+        <div class="tag" data-val="800">Court ~800</div>
+        <div class="tag active green" data-val="1300">Standard ~1300</div>
+        <div class="tag" data-val="1800">Long ~1800</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Intensité dramatique</label>
+      <div class="tag-row" id="intensityTags">
+        <div class="tag" data-val="modéré">Modéré</div>
+        <div class="tag active yellow" data-val="élevé">Élevé</div>
+        <div class="tag" data-val="maximal">Maximal</div>
+      </div>
+    </div>
+
+    <div class="slabel">Options</div>
+    <label class="toggle-row on" id="webToggle">
+      <div class="ttrack"><div class="tthumb"></div></div>
+      <div class="tinfo"><div class="ttitle">Recherche web temps réel</div><div class="tdesc">Vérifie les faits avant génération</div></div>
+    </label>
+    <label class="toggle-row on" id="metaToggle">
+      <div class="ttrack"><div class="tthumb"></div></div>
+      <div class="tinfo"><div class="ttitle">Générer les métadonnées</div><div class="tdesc">Titres SEO, description, tags YouTube</div></div>
+    </label>
+    <label class="toggle-row on" id="thumbToggle">
+      <div class="ttrack"><div class="tthumb"></div></div>
+      <div class="tinfo"><div class="ttitle">Générer les thumbnails</div><div class="tdesc">Prompts visuels pour image IA</div></div>
+    </label>
+    <label class="toggle-row" id="shortToggle">
+      <div class="ttrack"><div class="tthumb"></div></div>
+      <div class="tinfo"><div class="ttitle">Version Short / Reels (60s)</div><div class="tdesc">Script adapté TikTok & Instagram</div></div>
+    </label>
+
+    <button class="btn-gen" id="genBtn" onclick="generate()">
+      <span id="btnTxt">✦ &nbsp; GÉNÉRER LE SCRIPT</span>
+    </button>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel-right">
+    <div class="regen-bar" id="regenBar">
+      <span style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px;">Régénérer :</span>
+      <button class="rbtn" onclick="regen('script')">Script</button>
+      <button class="rbtn" onclick="regen('meta')">Métadonnées</button>
+      <button class="rbtn" onclick="regen('thumb')">Thumbnails</button>
+      <button class="rbtn" onclick="regen('ideas')">Idées</button>
+    </div>
+    <div class="tabs">
+      <div class="tab active" data-tab="script" onclick="switchTab('script')">Script <span class="tbadge" id="b-script">✓</span></div>
+      <div class="tab" data-tab="meta" onclick="switchTab('meta')">Métadonnées <span class="tbadge" id="b-meta">✓</span></div>
+      <div class="tab" data-tab="thumb" onclick="switchTab('thumb')">Visuels <span class="tbadge" id="b-thumb">✓</span></div>
+      <div class="tab" data-tab="ideas" onclick="switchTab('ideas')">Idées vidéos <span class="tbadge" id="b-ideas">✓</span></div>
+    </div>
+    <div class="output-area">
+      <div class="empty-state" id="emptyState">
+        <div class="ei">✦</div>
+        <div class="et">ScriptGen prêt</div>
+        <div class="es">Choisis ta niche, entre ton sujet et génère un script complet adapté à ta chaîne et ton audience.</div>
+      </div>
+      <div class="loading-state" id="loadingState">
+        <div class="llabel" id="llabel">✦ Initialisation…</div>
+        <div class="lline"></div><div class="lline"></div><div class="lline"></div><div class="lline"></div><div class="lline"></div>
+      </div>
+      <div class="sout" id="scriptOut"></div>
+      <div class="mout" id="metaOut"></div>
+      <div class="tout" id="thumbOut"></div>
+      <div class="iout" id="ideasOut"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────────
+const SK = 'scriptgen_v1';
+let activeTab = 'script';
+let activeLang = 'français';
+let activeFormat = 'YouTube long (7-12 min)';
+let activeLength = '1300';
+let activeIntensity = 'élevé';
+let currentNiche = 'Géopolitique';
+let currentNicheColor = '#e63946';
+let webOn = true, metaOn = true, thumbOn = true, shortOn = false;
+let generatedData = null;
+let allHistory = [];
+let _lastGen = null;
+let _lastIdeas = [];
+
+// ── INIT ─────────────────────────────────────────────────
+(function(){
+  try { const r = localStorage.getItem(SK); if(r){ allHistory = JSON.parse(r)||[]; } } catch{}
+  refreshCount();
+})();
+
+// ── NICHE ────────────────────────────────────────────────
+function selectNiche(el) {
+  document.querySelectorAll('.niche-item').forEach(n => n.classList.remove('sel'));
+  el.classList.add('sel');
+  currentNiche = el.dataset.niche;
+  currentNicheColor = el.dataset.color;
+  const customField = document.getElementById('customNicheField');
+  customField.style.display = currentNiche === 'Autre' ? 'block' : 'none';
+}
+
+// ── TAGS ─────────────────────────────────────────────────
+function initTags(containerId, single) {
+  document.querySelectorAll(`#${containerId} .tag`).forEach(tag => {
+    tag.addEventListener('click', () => {
+      if (single) document.querySelectorAll(`#${containerId} .tag`).forEach(t => t.classList.remove('active'));
+      tag.classList.toggle('active', single ? true : !tag.classList.contains('active'));
+      if (containerId === 'langTags') activeLang = tag.dataset.val;
+      if (containerId === 'formatTags') activeFormat = tag.dataset.val;
+      if (containerId === 'lengthTags') activeLength = tag.dataset.val;
+      if (containerId === 'intensityTags') activeIntensity = tag.dataset.val;
+    });
+  });
+}
+initTags('formatTags', true);
+initTags('langTags', true);
+initTags('lengthTags', true);
+initTags('intensityTags', true);
+
+// ── TOGGLES ──────────────────────────────────────────────
+function initToggle(id, setter) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', () => {
+    el.classList.toggle('on');
+    setter(el.classList.contains('on'));
+  });
+}
+initToggle('webToggle', v => webOn = v);
+initToggle('metaToggle', v => metaOn = v);
+initToggle('thumbToggle', v => thumbOn = v);
+initToggle('shortToggle', v => shortOn = v);
+
+// ── TABS ─────────────────────────────────────────────────
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  const map = { script: 'scriptOut', meta: 'metaOut', thumb: 'thumbOut', ideas: 'ideasOut' };
+  Object.entries(map).forEach(([t, id]) => document.getElementById(id).classList.toggle('show', t === tab));
+}
+
+function setStatus(on, txt) {
+  document.getElementById('sdot').classList.toggle('on', on);
+  document.getElementById('stxt').textContent = txt;
+}
+
+// ── CONFLICT CHECK ───────────────────────────────────────
+function checkConflict(val) {
+  if (!val || val.length < 8) { document.getElementById('conflictBox').classList.remove('show'); return; }
+  const words = val.toLowerCase().split(/\s+/).filter(w => w.length > 4);
+  const matches = allHistory.filter(h => {
+    if (!h.subject) return false;
+    const s = h.subject.toLowerCase();
+    return words.filter(w => s.includes(w)).length >= 2;
+  }).slice(0, 3);
+  const box = document.getElementById('conflictBox');
+  const txt = document.getElementById('conflictText');
+  if (matches.length) {
+    txt.textContent = matches.map(h => `· ${h.date} — "${(h.subject||'').slice(0,55)}…" (${h.niche||''})`).join('\n');
+    box.classList.add('show');
+  } else {
+    box.classList.remove('show');
+  }
+}
+
+// ── GENERATE ─────────────────────────────────────────────
+async function generate() {
+  const subject = document.getElementById('subject').value.trim();
+  if (!subject) { document.getElementById('subject').focus(); return; }
+
+  const niche = currentNiche === 'Autre'
+    ? (document.getElementById('customNiche').value.trim() || 'Généraliste')
+    : currentNiche;
+  const presenter = document.getElementById('presenter').value.trim() || 'le présentateur';
+  const tone = document.getElementById('tone').value;
+  const keywords = document.getElementById('keywords').value.trim();
+  const context = document.getElementById('context').value.trim();
+
+  _lastGen = { subject, niche, presenter, tone, keywords, context };
+
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  document.getElementById('btnTxt').textContent = '✦ Génération en cours…';
+  document.getElementById('emptyState').style.display = 'none';
+  ['scriptOut','metaOut','thumbOut','ideasOut'].forEach(id => document.getElementById(id).classList.remove('show'));
+  document.getElementById('loadingState').classList.add('show');
+  setStatus(true, 'Génération en cours…');
+
+  const steps = [
+    '✦ Analyse du sujet…', '✦ Construction du script…', '✦ CTAs adaptés…',
+    '✦ Métadonnées SEO…', '✦ Visuels thumbnail…', '✦ Idées connexes…'
+  ];
+  let si = 0;
+  const iv = setInterval(() => {
+    document.getElementById('llabel').textContent = steps[Math.min(si++, steps.length-1)];
+  }, 2200);
+
+  const tools = webOn ? [{ type:'web_search_20250305', name:'web_search' }] : [];
+
+  const sys = `Tu es un générateur de scripts vidéo YouTube universel, anti-répétitif et intelligent.
+Tu t'adaptes à n'importe quelle niche.
+
+RÈGLES ABSOLUES AVANT DE CRÉER UN SCRIPT :
+1. VÉRIFIER L'HISTORIQUE : Si un sujet similaire a déjà été traité (liste fournie), tu dois obligatoirement :
+   - Proposer un angle DIFFÉRENT (nouveau point de vue, nouvelles infos, complément)
+   - Ne jamais répéter les mêmes idées, mots-clés ou structure narrative
+   - Intégrer une phrase de renvoi naturelle dans cross_ref
+2. CROSS-REFERENCE : Si une vidéo connexe existe → génère une phrase naturelle dans cross_ref.
+   Format : "J'ai déjà fait une vidéo sur [sujet lié], allez la voir si vous voulez plus de détails, le lien est dans la description."
+   Si aucune vidéo connexe → cross_ref = null
+3. INVITE COMMENTAIRES : Dans cta_end, TOUJOURS inclure une phrase pour inviter à suggérer des sujets.
+   Ex : "Et si vous voulez qu'on fasse une vidéo sur un point précis, faites-le moi savoir dans les commentaires."
+
+Réponds UNIQUEMENT avec un objet JSON valide. Zéro texte avant ou après. Zéro backticks. Zéro markdown.
+Format JSON exact :
+{
+  "script": {
+    "hook_style": "string",
+    "hook_text": "string (~70-90 mots)",
+    "sections": [
+      {"id":1,"name":"string","content":"string"},
+      {"id":2,"name":"string","content":"string"},
+      {"id":3,"name":"string","content":"string"},
+      {"id":4,"name":"string","content":"string"},
+      {"id":5,"name":"string","content":"string"},
+      {"id":6,"name":"string","content":"string"},
+      {"id":7,"name":"string","content":"string"}
+    ],
+    "cta_hook": "string",
+    "cta_mid": "string",
+    "cta_end": "string — inclure obligatoirement une invite à suggérer des sujets dans les commentaires",
+    "cross_ref": "string ou null — phrase de renvoi vers vidéo connexe existante, null si aucune"
+  },
+  "metadata": {
+    "titles": ["TITRE 1","TITRE 2","TITRE 3"],
+    "description": "string",
+    "tags": ["tag1","tag2","...25 tags"]
+  },
+  "thumbnails": [
+    {"variant":"Variante A","prompt":"string — prompt image IA en anglais"},
+    {"variant":"Variante B","prompt":"string — prompt image IA en anglais"}
+  ]
+}`;
+
+  // Build recent history context
+  const recentVideos = allHistory.slice(0, 10).filter(h => h.subject);
+  const recentSummary = recentVideos.length
+    ? '\nVIDÉOS DÉJÀ PUBLIÉES (à ne pas répéter — angle différencié obligatoire si sujet proche) :\n'
+      + recentVideos.map((h, i) => `${i+1}. "${h.subject}" — angle: ${h.tone||'?'} — niche: ${h.niche||'?'} (${h.date||''})`).join('\n')
+    : '\nAucune vidéo précédente enregistrée.';
+
+  // Detect closely related past videos for cross-reference
+  const subjectWords = subject.toLowerCase().split(/\s+/).filter(w => w.length > 4);
+  const relatedVideos = allHistory.filter(h => {
+    if (!h.subject) return false;
+    const sLow = h.subject.toLowerCase();
+    return subjectWords.filter(w => sLow.includes(w)).length >= 2;
+  }).slice(0, 2);
+  const relatedSummary = relatedVideos.length
+    ? '\nVIDÉOS CONNEXES DIRECTEMENT LIÉES (intègre une phrase de renvoi naturelle dans cross_ref) :\n'
+      + relatedVideos.map(h => `· "${h.subject}" (${h.date||''})`).join('\n')
+    : '';
+
+  const usr = `Génère un package script complet pour cette chaîne.
+
+NICHE : ${niche}
+PRÉSENTATEUR : ${presenter}
+TON DE VOIX : ${tone}
+SUJET : ${subject}
+MOTS-CLÉS : ${keywords || 'À identifier'}
+FORMAT : ${activeFormat}
+LONGUEUR : ~${activeLength} mots pour les 7 sections
+LANGUE : ${activeLang}
+INTENSITÉ : ${activeIntensity}
+${context ? 'CONTEXTE SUPPLÉMENTAIRE : ' + context : ''}
+${recentSummary}
+${relatedSummary}
+${webOn ? '\nFais une recherche web avant de générer pour vérifier les faits.' : ''}
+
+RÈGLES :
+1. LANGUE ABSOLUE : TOUT en ${activeLang} (hook, sections, CTAs, titres, tags). Seuls les prompts thumbnail restent en anglais.
+2. ANTI-RÉPÉTITION : Si le sujet est proche d'une vidéo passée, change l'angle, les exemples et la structure. Jamais les mêmes arguments ni formulations.
+3. HOOK (~80 mots) : accroche percutante adaptée à la niche ${niche}, puis développe, puis présente ${presenter}. Style : ${tone}.
+4. 7 SECTIONS : noms adaptés à la niche ${niche} et au sujet. Contenu riche, factuel, structuré.
+5. CTA_HOOK : juste après le hook — s'abonner + liker + cloche. 2-3 phrases, chaleureux.
+6. CTA_MID : après section 4 — rappel like + abo. 2 phrases max.
+7. CTA_END : fin de vidéo — like, abo, commentaire (question au spectateur), partager. OBLIGATOIRE en avant-dernière phrase : "Et si vous voulez qu'on fasse une vidéo sur un point précis, faites-le moi savoir dans les commentaires." Signé ${presenter}.
+8. CROSS_REF : Si vidéo connexe listée ci-dessus → une phrase naturelle de renvoi. Sinon null.
+9. TITRES : EN MAJUSCULES, accrocheurs, optimisés YouTube pour la niche ${niche}.
+10. THUMBNAILS (prompts EN ANGLAIS) : fond spécifique lié au sujet, pas générique. Style : high contrast, cinematic, YouTube thumbnail, text overlay 3-5 MOTS.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514', max_tokens: 8000,
+        system: sys, messages: [{ role: 'user', content: usr }],
+        ...(tools.length ? { tools } : {})
+      })
+    });
+    const data = await res.json();
+    const result = extractJSON(data);
+    generatedData = result;
+
+    clearInterval(iv);
+    document.getElementById('loadingState').classList.remove('show');
+
+    renderScript(result.script, subject, niche);
+    if (metaOn && result.metadata) renderMeta(result.metadata);
+    if (thumbOn && result.thumbnails) renderThumbs(result.thumbnails);
+
+    // Save to history (ideas added later when they arrive)
+    const histEntry = {
+      subject, niche, presenter, tone, lang: activeLang,
+      format: activeFormat, length: activeLength, intensity: activeIntensity,
+      nicheColor: currentNicheColor,
+      hookStyle: result.script?.hook_style || '',
+      hookText: (result.script?.hook_text || '').slice(0, 250),
+      titles: result.metadata?.titles || [],
+      date: new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric' }),
+      script: result.script || null,
+      metadata: result.metadata || null,
+      thumbnails: result.thumbnails || null,
+      ideas: null,
+    };
+    saveHistory(histEntry);
+
+    // Ideas async — save to history entry once generated
+    renderIdeas(null);
+    generateIdeas(subject, niche, tone, activeLang, function onIdeasDone(ideas) {
+      histEntry.ideas = ideas;
+      // Update first history entry with ideas
+      if (allHistory.length > 0 && allHistory[0].subject === subject) {
+        allHistory[0].ideas = ideas;
+        localStorage.setItem(SK, JSON.stringify(allHistory));
+      }
+    });
+
+    document.querySelectorAll('.tbadge').forEach(b => b.classList.add('show'));
+    document.getElementById('regenBar').classList.add('show');
+    switchTab('script');
+    setStatus(false, 'Script généré ✓');
+    document.getElementById('btnTxt').textContent = '✦ &nbsp; RÉGÉNÉRER';
+  } catch(err) {
+    clearInterval(iv);
+    document.getElementById('loadingState').classList.remove('show');
+    document.getElementById('emptyState').style.display = 'flex';
+    document.getElementById('emptyState').querySelector('.et').textContent = 'Erreur';
+    document.getElementById('emptyState').querySelector('.es').textContent = err.message.slice(0,160);
+    setStatus(false, 'Erreur — réessaie');
+    document.getElementById('btnTxt').textContent = '✦ &nbsp; RÉESSAYER';
+  }
+  btn.disabled = false;
+}
+
+// ── IDEAS ─────────────────────────────────────────────────
+async function generateIdeas(subject, niche, tone, lang, onDone) {
+  const el = document.getElementById('ideasOut');
+  el.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--purple);padding:16px 0;animation:pulse 1s infinite;">✦ Génération des idées liées au sujet…</div>`;
+
+  // Build recent subjects to avoid repetition
+  const recentSubjects = allHistory.slice(0, 8).map(h => h.subject).filter(Boolean);
+  const recentNote = recentSubjects.length
+    ? '\nSUJETS DÉJÀ TRAITÉS (ne pas répéter) :\n' + recentSubjects.map((s,i) => `${i+1}. ${s}`).join('\n')
+    : '';
+
+  const sys = `Tu es un producteur de contenu YouTube expert en stratégie éditoriale pour la niche "${niche}".
+Tu dois proposer des idées de vidéos DIRECTEMENT LIÉES au sujet traité — compléments, angles connexes, approfondissements, suites logiques.
+Chaque idée doit être originale, non répétitive, et réellement pertinente pour l'audience de cette chaîne.
+Réponds UNIQUEMENT avec un tableau JSON valide. Zéro texte avant ou après. Zéro backticks.
+Format exact :
+[{
+  "title": "string — titre accrocheur en ${lang}",
+  "lien": "string — en quoi cette idée est liée au sujet traité (1 phrase)",
+  "angle": "string — angle éditorial précis et différenciant",
+  "hook": "string — accroche exemple percutante (~20 mots)",
+  "why": "string — pourquoi cette vidéo intéresserait ton audience maintenant (2 phrases max)",
+  "urgency": "haute|moyenne|basse",
+  "mots_cles": ["mot1","mot2","mot3"]
+}]`;
+
+  const usr = `SUJET TRAITÉ DANS LA VIDÉO : "${subject}"
+NICHE : ${niche}
+TON DE VOIX : ${tone}
+LANGUE : ${lang}
+${recentNote}
+
+Propose AU MOINS 5 idées de vidéos (tu peux en faire 6 ou 7 si le sujet s'y prête) en lien direct avec ce sujet ou son contexte élargi.
+Varie les approches : complément direct, angle opposé, zoom sur un acteur clé, contexte historique, comparaison inattendue, conséquence à long terme, angle humain/terrain…
+Chaque idée doit avoir un angle précis et non évident — pas juste "la crise en X" mais "Pourquoi X a délibérément laissé Y se produire".
+Évite absolument les titres génériques. Chaque idée doit apporter une valeur unique et différente des autres.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:3000,
+        system: sys, messages:[{ role:'user', content: usr }] })
+    });
+    const data = await res.json();
+    let raw = '';
+    for (const b of (data.content||[])) { if(b.type==='text') raw += b.text; }
+    let clean = raw.replace(/```json/gi,'').replace(/```/g,'').trim();
+    const s = clean.indexOf('['), e = clean.lastIndexOf(']');
+    if (s !== -1 && e !== -1) clean = clean.slice(s, e+1);
+    try { _lastIdeas = JSON.parse(clean); }
+    catch { _lastIdeas = JSON.parse(clean.replace(/,\s*([\]\}])/g,'$1')); }
+    renderIdeas(_lastIdeas);
+    document.getElementById('b-ideas').classList.add('show');
+    if (typeof onDone === 'function') onDone(_lastIdeas);
+  } catch(err) {
+    el.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--muted);padding:16px 0;">Erreur idées : ${esc(err.message.slice(0,100))}</div>
+    <button class="cbtn" style="margin-top:8px;" onclick="generateIdeas('${esc(_lastGen?.subject||'')}','${esc(_lastGen?.niche||'')}','${esc(_lastGen?.tone||'')}','${esc(activeLang)}')">↻ Réessayer</button>`;
+  }
+}
+
+// ── REGEN ─────────────────────────────────────────────────
+async function regen(section) {
+  if (!_lastGen) return;
+  const { subject, niche, presenter, tone, keywords, context } = _lastGen;
+  const el = document.getElementById(section === 'script' ? 'scriptOut' : section === 'meta' ? 'metaOut' : section === 'thumb' ? 'thumbOut' : 'ideasOut');
+  el.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--purple);padding:16px 0;animation:pulse 1s infinite;">✦ Régénération ${section}…</div>`;
+  const tabMap = { script: 'script', meta: 'meta', thumb: 'thumb', ideas: 'ideas' };
+  switchTab(tabMap[section]);
+
+  if (section === 'ideas') { generateIdeas(subject, niche, tone, activeLang); return; }
+
+  const syss = {
+    script: 'Tu génères UNIQUEMENT le champ script. JSON: {"script":{"hook_style":"str","hook_text":"str","sections":[{"id":1,"name":"str","content":"str"},{"id":2,"name":"str","content":"str"},{"id":3,"name":"str","content":"str"},{"id":4,"name":"str","content":"str"},{"id":5,"name":"str","content":"str"},{"id":6,"name":"str","content":"str"},{"id":7,"name":"str","content":"str"}],"cta_hook":"str","cta_mid":"str","cta_end":"str"}}',
+    meta: 'Tu génères UNIQUEMENT le champ metadata. JSON: {"metadata":{"titles":["T1","T2","T3"],"description":"str","tags":["t1","t2"]}}',
+    thumb: 'Tu génères UNIQUEMENT le champ thumbnails. JSON: {"thumbnails":[{"variant":"Var A","prompt":"str"},{"variant":"Var B","prompt":"str"}]}'
+  };
+  const usr = `NICHE:${niche} | PRÉSENTATEUR:${presenter} | TON:${tone} | SUJET:${subject} | LANGUE:${activeLang} | LONGUEUR:~${activeLength} mots${context?'\nCONTEXTE:'+context:''}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:5000,
+        system: syss[section], messages:[{role:'user',content:usr}] })
+    });
+    const data = await res.json();
+    const result = extractJSON(data);
+    if (section === 'script' && result.script) renderScript(result.script, subject, niche);
+    if (section === 'meta' && result.metadata) renderMeta(result.metadata);
+    if (section === 'thumb' && result.thumbnails) renderThumbs(result.thumbnails);
+  } catch(err) {
+    if (el) el.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--muted);padding:16px 0;">Erreur : ${esc(err.message.slice(0,100))}</div><button class="cbtn" onclick="regen('${section}')">↻ Réessayer</button>`;
+  }
+}
+
+// ── RENDERERS ─────────────────────────────────────────────
+function renderScript(script, subject, niche) {
+  const el = document.getElementById('scriptOut');
+  const words = (script.sections||[]).reduce((a,s) => a + countWords(s.content), 0);
+  let h = `<div class="script-top" style="border-left-color:${currentNicheColor};">
+    <div class="st-title">${esc(subject||'')}</div>
+    <div class="st-meta">Niche : ${esc(niche||'')} · ${words} mots · Langue : ${esc(activeLang)} · Hook : ${esc(script.hook_style||'')}</div>
+  </div>
+  <div class="hook-block">
+    <div class="hb-head"><span class="hb-badge">◎ Accroche</span><span class="hb-style">${esc(script.hook_style||'')}</span></div>
+    <div class="hb-content">${esc(script.hook_text||'')}</div>
+  </div>`;
+  if (script.cta_hook) h += `<div class="cta-block"><div class="cta-lbl">◉ CTA Intro — S'abonner · Liker · Cloche</div><div class="cta-txt">${esc(script.cta_hook)}</div></div>`;
+  (script.sections||[]).forEach(s => {
+    if (s.id === 4 && script.cta_mid) h += `<div class="cta-block" style="border-left-color:var(--yellow);"><div class="cta-lbl" style="color:var(--yellow);">◉ CTA Milieu</div><div class="cta-txt">${esc(script.cta_mid)}</div></div>`;
+    h += `<div class="sec-block">
+      <div class="sec-head" onclick="toggleSec(${s.id})">
+        <span class="sec-num" style="color:${currentNicheColor};background:${currentNicheColor}22;">${String(s.id).padStart(2,'0')}</span>
+        <span class="sec-name">${esc(s.name)}</span>
+        <span class="sec-tog" id="t-${s.id}">▲</span>
+      </div>
+      <div class="sec-content" id="c-${s.id}">${esc(s.content||'')}</div>
+    </div>`;
+  });
+  if (script.cta_end) h += `<div class="cta-block"><div class="cta-lbl">◉ CTA Final — Like · Abo · Commentaire · Sujets suggérés</div><div class="cta-txt">${esc(script.cta_end)}</div></div>`;
+  if (script.cross_ref && script.cross_ref !== 'null') {
+    h += `<div class="cross-ref-block"><div class="cross-ref-lbl">◎ Renvoi — Vidéo connexe déjà publiée</div><div class="cross-ref-txt">${esc(script.cross_ref)}</div></div>`;
+  }
+  const full = buildFull(script);
+  h += `<button class="cbtn" onclick="copyText(${JSON.stringify(full)})">✦ &nbsp; Copier le script complet</button>`;
+  el.innerHTML = h;
+}
+
+function renderMeta(meta) {
+  const el = document.getElementById('metaOut');
+  let h = `<div class="meta-block"><div class="mbl">Titres YouTube — ${(meta.titles||[]).length} options</div>`;
+  (meta.titles||[]).forEach(t => h += `<div class="title-item" onclick="copyText(${JSON.stringify(t)})"><span style="font-size:10px;opacity:.3;">✦</span><span>${esc(t)}</span></div>`);
+  h += `</div><div class="meta-block"><div class="mbl">Description SEO</div>
+    <div class="desc-box">${esc(meta.description||'')}</div>
+    <button class="cbtn" onclick="copyText(${JSON.stringify(meta.description||'')})">✦ &nbsp; Copier la description</button>
+  </div><div class="meta-block"><div class="mbl">Tags (${(meta.tags||[]).length})</div>
+    <div class="tags-cloud">${(meta.tags||[]).map(t=>`<div class="tchip">${esc(t)}</div>`).join('')}</div>
+    <button class="cbtn" onclick="copyText(${JSON.stringify((meta.tags||[]).join(','))})">✦ &nbsp; Copier les tags</button>
+  </div>`;
+  el.innerHTML = h;
+}
+
+function renderThumbs(thumbs) {
+  const el = document.getElementById('thumbOut');
+  let h = `<div style="padding:10px 13px;background:rgba(76,201,240,.06);border:1px solid rgba(76,201,240,.2);font-family:var(--mono);font-size:11px;color:var(--blue);line-height:1.85;margin-bottom:14px;">
+    <div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;opacity:.7;">Workflow image IA</div>
+    Ouvre Midjourney, Leonardo, Ideogram ou NanoBanana · Colle le prompt · Génère ta thumbnail
+  </div><div class="tgrid">`;
+  (thumbs||[]).forEach(t => {
+    h += `<div class="tcard">
+      <div class="tc-head">${esc(t.variant||'')}</div>
+      <div class="tc-body">
+        <div style="font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;">Prompt image IA</div>
+        <div style="padding:9px;background:var(--bg);border:1px solid var(--border);font-size:11px;line-height:1.85;white-space:pre-wrap;">${esc(t.prompt||t.nanobanana||'')}</div>
+        <button class="cbtn" style="margin-top:7px;" onclick="copyText(${JSON.stringify(t.prompt||t.nanobanana||'')})">✦ &nbsp; Copier ce prompt</button>
+      </div>
+    </div>`;
+  });
+  h += `</div>`;
+  const all = (thumbs||[]).map(t=>`=== ${t.variant} ===\n${t.prompt||t.nanobanana}`).join('\n\n');
+  h += `<button class="cbtn" style="margin-top:10px;" onclick="copyText(${JSON.stringify(all)})">✦ &nbsp; Copier tous les prompts</button>`;
+  el.innerHTML = h;
+}
+
+function renderIdeas(ideas) {
+  const el = document.getElementById('ideasOut');
+  if (!ideas) { el.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--purple);padding:16px 0;animation:pulse 1s infinite;">✦ Génération des idées liées au sujet…</div>`; return; }
+  if (!ideas.length) { el.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--muted);padding:16px 0;">Aucune idée générée.</div>`; return; }
+
+  const urgCol    = { haute:'var(--red2)', moyenne:'var(--yellow)', basse:'var(--muted)' };
+  const urgBorder = { haute:'rgba(230,57,70,.35)', moyenne:'rgba(255,209,102,.3)', basse:'rgba(136,136,136,.2)' };
+  const urgLabel  = { haute:'🔴 Haute (trending)', moyenne:'🟡 Moyenne (evergreen)', basse:'⚪ Fond de contexte' };
+
+  let h = `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">
+      ${ideas.length} idées vidéos · liées au sujet · ✦ Utiliser pour pré-remplir
+    </div>
+    <button class="cbtn" style="margin-top:0;font-size:9px;padding:3px 9px;" onclick="generateIdeas('${esc(_lastGen?.subject||'')}','${esc(_lastGen?.niche||currentNiche)}','${esc(_lastGen?.tone||'')}','${esc(activeLang)}')">↻ &nbsp;Régénérer</button>
+  </div>`;
+
+  ideas.forEach((idea, i) => {
+    const urg = (idea.urgency||'moyenne').toLowerCase();
+    const mots = (idea.mots_cles||[]).slice(0,5);
+    h += `<div class="idea-card">
+      <div class="idea-head">
+        <span class="idea-num" style="color:${currentNicheColor};background:${currentNicheColor}22;">${String(i+1).padStart(2,'0')}</span>
+        <span class="idea-title">${esc(idea.title||'')}</span>
+        <span class="urg-badge" style="color:${urgCol[urg]||'var(--muted)'};border-color:${urgBorder[urg]||'var(--border)'};">${urgLabel[urg]||urg}</span>
+      </div>
+      <div class="idea-body">
+        ${idea.lien ? `<div style="padding:6px 10px;background:rgba(181,164,245,.07);border-left:2px solid var(--purple);font-family:var(--mono);font-size:10px;color:var(--purple);line-height:1.7;">
+          <span style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;">Lien avec le sujet traité · </span>${esc(idea.lien)}
+        </div>` : ''}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div><div class="idea-field-lbl">Angle éditorial</div><div class="idea-field-val">${esc(idea.angle||'')}</div></div>
+          <div>
+            <div class="idea-field-lbl">Urgence</div>
+            <div class="idea-field-val" style="color:${urgCol[urg]||'var(--muted)'};">${urgLabel[urg]||urg}</div>
+          </div>
+        </div>
+        <div><div class="idea-field-lbl">Accroche exemple</div><div class="idea-hook-box">"${esc(idea.hook||'')}"</div></div>
+        <div><div class="idea-field-lbl">Pourquoi maintenant</div><div class="idea-field-val" style="color:var(--muted);font-size:11px;">${esc(idea.why||'')}</div></div>
+        ${mots.length ? `<div>
+          <div class="idea-field-lbl">Mots-clés</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">
+            ${mots.map(m => `<span style="font-family:var(--mono);font-size:9px;padding:2px 6px;background:var(--bg3);border:1px solid var(--border);color:var(--muted2);">${esc(m)}</span>`).join('')}
+          </div>
+        </div>` : ''}
+        <div style="display:flex;gap:7px;margin-top:4px;">
+          <button class="use-btn" style="flex:1;justify-content:center;" onclick="useIdea(${i})">✦ &nbsp;Utiliser cette idée</button>
+          <button class="cbtn" style="margin-top:0;font-size:9px;padding:5px 10px;" onclick="copyText(${JSON.stringify(idea.title + '\n\nAngle : ' + (idea.angle||'') + '\nAccroche : "' + (idea.hook||'') + '"\nPourquoi : ' + (idea.why||''))})">Copier</button>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  // Copy all ideas
+  const allTxt = ideas.map((idea,i) =>
+    `${i+1}. ${idea.title}\nLien : ${idea.lien||''}\nAngle : ${idea.angle}\nAccroche : "${idea.hook}"\nPourquoi : ${idea.why}\nUrgence : ${idea.urgency}`
+  ).join('\n\n─────\n\n');
+  h += `<button class="cbtn" style="margin-top:4px;width:100%;justify-content:center;" onclick="copyText(${JSON.stringify(allTxt)})">✦ &nbsp;Copier toutes les idées</button>`;
+
+  el.innerHTML = h;
+}
+
+function useIdea(i) {
+  const idea = _lastIdeas[i];
+  if (!idea) return;
+  document.getElementById('subject').value = idea.title || '';
+  document.getElementById('subject').scrollIntoView({ behavior:'smooth', block:'center' });
+  document.getElementById('subject').focus();
+  showToast('✓ Idée chargée — prêt à générer !');
+}
+
+// ── HISTORY ───────────────────────────────────────────────
+function saveHistory(entry) {
+  allHistory.unshift(entry);
+  if (allHistory.length > 20) allHistory.pop();
+  localStorage.setItem(SK, JSON.stringify(allHistory));
+  refreshCount();
+}
+function refreshCount() {
+  document.getElementById('histCount').textContent = allHistory.length;
+}
+function renderHistory() {
+  const body = document.getElementById('histBody');
+  if (!allHistory.length) {
+    body.innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;padding:40px 0;line-height:2.2;">
+      Aucun script encore généré.<br>
+      <span style="color:var(--muted2);font-size:10px;">Les scripts apparaissent ici après génération.</span>
+    </div>`;
+    return;
+  }
+  body.innerHTML = allHistory.map((h, i) => {
+    const hasScript = !!(h.script && h.script.sections);
+    return `<div class="hist-item">
+      <div class="hi-top">
+        <span class="hi-date">${h.date}</span>
+        <span class="hi-niche" style="border-color:${h.nicheColor||'var(--border2)'}33;color:${h.nicheColor||'var(--muted)'};">${esc(h.niche||'')}</span>
+        <span class="hi-lang">${esc(h.lang||'')}</span>
+        ${hasScript ? '' : '<span style="font-family:var(--mono);font-size:9px;color:var(--muted2);padding:2px 6px;border:1px solid var(--muted2)22;">partiel</span>'}
+        <button class="hi-del" onclick="deleteHistory(${i})">✕</button>
+      </div>
+      <div class="hi-subj" style="cursor:pointer;" onclick="loadHistory(${i})">${esc(h.subject||'')}</div>
+      <div class="hi-hook" onclick="loadHistory(${i})" style="cursor:pointer;">${esc(h.hookText||'')}</div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button class="cbtn" style="margin-top:0;font-size:9px;padding:4px 9px;border-color:var(--purple)33;color:var(--purple);" onclick="loadHistory(${i})">
+          ${hasScript ? '▶ &nbsp;Afficher le script' : '↺ &nbsp;Pré-remplir le formulaire'}
+        </button>
+        ${hasScript ? `<button class="cbtn" style="margin-top:0;font-size:9px;padding:4px 9px;" onclick="copyHistoryScript(${i})">✦ &nbsp;Copier le script</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function loadHistory(i) {
+  const h = allHistory[i];
+  if (!h) return;
+
+  // Restore form fields
+  document.getElementById('subject').value = h.subject || '';
+  document.getElementById('presenter').value = h.presenter || 'Mark';
+  if (h.tone) {
+    const sel = document.getElementById('tone');
+    for (let o of sel.options) { if (o.value === h.tone) { o.selected = true; break; } }
+  }
+  // Restore niche
+  if (h.niche) {
+    document.querySelectorAll('.niche-item').forEach(el => {
+      if (el.dataset.niche === h.niche) selectNiche(el);
+    });
+  }
+  // Restore lang tag
+  if (h.lang) {
+    activeLang = h.lang;
+    document.querySelectorAll('#langTags .tag').forEach(t => t.classList.toggle('active', t.dataset.val === h.lang));
+  }
+  // Store for regen
+  _lastGen = { subject: h.subject, niche: h.niche||currentNiche, presenter: h.presenter||'Mark', tone: h.tone||'analytique et percutant', keywords: '', context: '' };
+  if (h.nicheColor) currentNicheColor = h.nicheColor;
+
+  // Restore all available tab content immediately
+  if (h.script) {
+    generatedData = { script: h.script, metadata: h.metadata, thumbnails: h.thumbnails };
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('loadingState').classList.remove('show');
+
+    // Render each tab that has saved data
+    renderScript(h.script, h.subject, h.niche);
+    document.getElementById('b-script').classList.add('show');
+
+    if (h.metadata) {
+      renderMeta(h.metadata);
+      document.getElementById('b-meta').classList.add('show');
+    } else {
+      document.getElementById('metaOut').innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--muted);padding:20px 0;">
+        Métadonnées non sauvegardées pour ce script.
+        <br><button class="cbtn" style="margin-top:10px;" onclick="regen('meta')">✦ &nbsp;Générer les métadonnées</button>
+      </div>`;
+    }
+
+    if (h.thumbnails) {
+      renderThumbs(h.thumbnails);
+      document.getElementById('b-thumb').classList.add('show');
+    } else {
+      document.getElementById('thumbOut').innerHTML = `<div style="font-family:var(--mono);font-size:11px;color:var(--muted);padding:20px 0;">
+        Visuels non sauvegardés pour ce script.
+        <br><button class="cbtn" style="margin-top:10px;" onclick="regen('thumb')">✦ &nbsp;Générer les visuels</button>
+      </div>`;
+    }
+
+    // Ideas — restore saved or auto-generate
+    if (h.ideas && h.ideas.length) {
+      _lastIdeas = h.ideas;
+      renderIdeas(h.ideas);
+      document.getElementById('b-ideas').classList.add('show');
+    } else {
+      // Auto-generate ideas in the background
+      generateIdeas(h.subject, h.niche || currentNiche, h.tone || 'analytique et percutant', h.lang || 'français', function(ideas) {
+        // Persist ideas into history entry
+        const idx = allHistory.findIndex(x => x.subject === h.subject && x.date === h.date);
+        if (idx >= 0) { allHistory[idx].ideas = ideas; localStorage.setItem(SK, JSON.stringify(allHistory)); }
+      });
+    }
+
+    document.getElementById('regenBar').classList.add('show');
+    switchTab('script');
+    setStatus(false, 'Script chargé — ' + h.date);
+    document.getElementById('btnTxt').textContent = '✦ &nbsp; RÉGÉNÉRER';
+  }
+
+  closeModal('histModal');
+  showToast('✓ Script chargé — ' + (h.subject||'').slice(0,40));
+}
+
+function copyHistoryScript(i) {
+  const h = allHistory[i];
+  if (!h || !h.script) return;
+  copyText(buildFull(h.script));
+}
+function deleteHistory(i) {
+  allHistory.splice(i, 1);
+  localStorage.setItem(SK, JSON.stringify(allHistory));
+  refreshCount(); renderHistory();
+}
+function clearHistory() {
+  if (!confirm('Effacer tout l\'historique ?')) return;
+  allHistory = [];
+  localStorage.removeItem(SK);
+  refreshCount(); renderHistory();
+}
+
+// ── UTILS ─────────────────────────────────────────────────
+function extractJSON(data) {
+  let raw = '';
+  for (const b of (data.content||[])) { if(b.type==='text') raw += b.text; }
+  let clean = raw.replace(/```json/gi,'').replace(/```/g,'').trim();
+  const s = clean.indexOf('{'), e = clean.lastIndexOf('}');
+  if (s !== -1 && e !== -1) clean = clean.slice(s, e+1);
+  try { return JSON.parse(clean); }
+  catch { return JSON.parse(clean.replace(/,\s*([}\]])/g,'$1')); }
+}
+function buildFull(script) {
+  const lines = [script.hook_text || ''];
+  if (script.cta_hook) lines.push('\n---\n' + script.cta_hook + '\n---\n');
+  (script.sections||[]).forEach((s, i) => {
+    if (i === 3 && script.cta_mid) lines.push('\n---\n' + script.cta_mid + '\n---\n');
+    lines.push(`\n--- ${s.name} ---\n\n${s.content}`);
+  });
+  if (script.cta_end) lines.push('\n---\n' + script.cta_end);
+  if (script.cross_ref && script.cross_ref !== 'null') lines.push('\n--- Renvoi vidéo connexe ---\n' + script.cross_ref);
+  return lines.join('\n');
+}
+function toggleSec(id) {
+  const c = document.getElementById('c-' + id);
+  const t = document.getElementById('t-' + id);
+  if (!c) return;
+  c.classList.toggle('collapsed');
+  if (t) t.textContent = c.classList.contains('collapsed') ? '▼' : '▲';
+}
+function countWords(text) { return !text?.trim() ? 0 : text.trim().split(/\s+/).length; }
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast('✓ Copié !')).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('✓ Copié !');
+  } catch(e) {
+    showToast('⚠ Copie impossible — sélectionne manuellement');
+  }
+  document.body.removeChild(ta);
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', function(e) { if(e.target === this) this.classList.remove('show'); }));
+</script>
+</body>
+</html>

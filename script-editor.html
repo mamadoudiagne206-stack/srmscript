@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script Editor — LDP Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0b; --bg2: #111113; --bg3: #1a1a1e; --bg4: #222228;
+  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.16);
+  --red: #e63946; --red2: #ff6b6b; --yellow: #ffd166; --green: #06d6a0;
+  --blue: #4cc9f0; --purple: #b5a4f5;
+  --text: #f0f0f0; --muted: #888; --muted2: #444;
+  --mono: 'DM Mono', monospace; --sans: 'Syne', sans-serif;
+  --section-colors: #e63946, #ffd166, #06d6a0, #4cc9f0, #b5a4f5, #ff9a3c, #f72585, #7209b7;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; overflow-x: hidden; }
+
+/* ── HEADER ── */
+header {
+  border-bottom: 1px solid var(--border); padding: 12px 24px;
+  display: flex; align-items: center; gap: 12px;
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(10,10,11,0.97); backdrop-filter: blur(12px);
+}
+.logo-mark { width: 28px; height: 28px; background: var(--red); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10px; flex-shrink: 0; }
+.logo-text { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.logo-sub { font-size: 9px; color: var(--muted); font-family: var(--mono); margin-top: 1px; }
+.hdr-mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.script-title-input {
+  background: transparent; border: none; color: var(--text); font-family: var(--sans);
+  font-size: 15px; font-weight: 700; text-align: center; outline: none; width: 320px;
+  border-bottom: 1px solid transparent; transition: border-color .2s; padding-bottom: 2px;
+}
+.script-title-input:hover, .script-title-input:focus { border-bottom-color: var(--border2); }
+.hdr-right { display: flex; align-items: center; gap: 6px; }
+.hbtn {
+  display: flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10px;
+  padding: 5px 11px; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  transition: all .2s; background: transparent; white-space: nowrap;
+}
+.hbtn:hover { border-color: var(--border2); color: var(--text); }
+.hbtn.primary { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
+.hbtn.primary:hover { background: #c1121f; }
+.hbtn.green { border-color: rgba(6,214,160,.4); color: var(--green); }
+.hbtn.green:hover { border-color: var(--green); background: rgba(6,214,160,.08); }
+
+/* ── LAYOUT ── */
+.app { display: grid; grid-template-columns: 280px 1fr 260px; min-height: calc(100vh - 52px); }
+
+/* ── LEFT PANEL ── */
+.panel-left {
+  border-right: 1px solid var(--border); padding: 16px 14px;
+  overflow-y: auto; display: flex; flex-direction: column; gap: 0;
+}
+.plabel {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.plabel::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.meta-field { margin-bottom: 12px; }
+.meta-field label { display: block; font-size: 9px; font-family: var(--mono); color: var(--muted); margin-bottom: 4px; letter-spacing: .06em; text-transform: uppercase; }
+.meta-field input, .meta-field select, .meta-field textarea {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--mono); font-size: 11px;
+  padding: 6px 9px; outline: none; transition: border-color .2s; resize: none;
+}
+.meta-field input:focus, .meta-field select:focus, .meta-field textarea:focus { border-color: var(--border2); }
+.meta-field select option { background: var(--bg3); }
+
+/* Stats box */
+.stats-box { padding: 10px 12px; background: var(--bg2); border: 1px solid var(--border); margin-bottom: 12px; }
+.stat-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.stat-row:last-child { border-bottom: none; }
+.stat-label { font-family: var(--mono); font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.stat-val { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.stat-val.red { color: var(--red2); }
+.stat-val.green { color: var(--green); }
+.stat-val.yellow { color: var(--yellow); }
+
+/* Sections list (left nav) */
+.sec-nav-list { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.sec-nav-item {
+  display: flex; align-items: center; gap: 8px; padding: 7px 9px;
+  cursor: pointer; border: 1px solid transparent; transition: all .15s;
+  border-radius: 2px;
+}
+.sec-nav-item:hover { background: var(--bg2); border-color: var(--border); }
+.sec-nav-item.active { background: var(--bg3); border-color: var(--border2); }
+.sec-nav-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.sec-nav-name { font-size: 11px; font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sec-nav-dur { font-family: var(--mono); font-size: 9px; color: var(--muted); flex-shrink: 0; }
+.sec-nav-words { font-family: var(--mono); font-size: 9px; color: var(--muted2); flex-shrink: 0; }
+
+.btn-add-sec {
+  width: 100%; padding: 8px; background: transparent; border: 1px dashed var(--border2);
+  color: var(--muted); font-family: var(--mono); font-size: 10px; cursor: pointer;
+  transition: all .2s; margin-top: 8px;
+}
+.btn-add-sec:hover { border-color: var(--red); color: var(--red2); background: rgba(230,57,70,.05); }
+
+/* ── CENTER PANEL ── */
+.panel-center { overflow-y: auto; padding: 20px 24px; }
+
+/* Timeline bar */
+.timeline {
+  display: flex; height: 8px; border-radius: 0; overflow: hidden;
+  margin-bottom: 20px; border: 1px solid var(--border);
+}
+.tl-seg { height: 100%; transition: width .4s; }
+
+/* Section card */
+.sec-card {
+  background: var(--bg2); border: 1px solid var(--border); margin-bottom: 12px;
+  transition: border-color .2s; position: relative;
+}
+.sec-card:hover { border-color: var(--border2); }
+.sec-card.focused { border-color: var(--border2); }
+.sec-card-head {
+  display: flex; align-items: center; gap: 9px; padding: 10px 13px;
+  background: var(--bg3); border-bottom: 1px solid var(--border); cursor: pointer;
+  user-select: none;
+}
+.sec-accent-bar { width: 3px; height: 28px; flex-shrink: 0; border-radius: 1px; }
+.sec-number { font-family: var(--mono); font-size: 10px; color: var(--muted); min-width: 22px; }
+.sec-name-input {
+  flex: 1; background: transparent; border: none; color: var(--text);
+  font-family: var(--sans); font-size: 13px; font-weight: 700; outline: none;
+}
+.sec-name-input::placeholder { color: var(--muted2); }
+.sec-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sec-dur-badge {
+  font-family: var(--mono); font-size: 9px; padding: 2px 7px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.sec-actions { display: flex; gap: 3px; }
+.sec-act-btn {
+  width: 22px; height: 22px; background: transparent; border: 1px solid transparent;
+  color: var(--muted2); font-size: 12px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; transition: all .15s;
+}
+.sec-act-btn:hover { border-color: var(--border2); color: var(--text); }
+.sec-act-btn.del:hover { border-color: var(--red); color: var(--red); }
+.sec-body { padding: 13px; }
+.sec-content-area {
+  width: 100%; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--mono); font-size: 12px; line-height: 1.9;
+  padding: 10px 12px; outline: none; resize: none; min-height: 100px;
+  transition: border-color .2s;
+}
+.sec-content-area:focus { border-color: var(--border2); }
+.sec-footer {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  padding-top: 8px; border-top: 1px solid var(--border);
+}
+.wc-badge { font-family: var(--mono); font-size: 9px; color: var(--muted); }
+.note-input {
+  flex: 1; background: transparent; border: none; color: var(--muted);
+  font-family: var(--mono); font-size: 10px; outline: none;
+  border-bottom: 1px solid transparent; transition: border-color .2s; padding: 1px 3px;
+}
+.note-input:focus { border-bottom-color: var(--border); color: var(--text); }
+.note-input::placeholder { color: var(--muted2); }
+.cta-tag {
+  font-family: var(--mono); font-size: 8px; padding: 2px 6px;
+  text-transform: uppercase; letter-spacing: .08em; border: 1px solid; border-radius: 1px;
+  cursor: pointer; transition: all .15s; flex-shrink: 0; user-select: none;
+}
+.cta-tag.type-cta { color: var(--green); border-color: rgba(6,214,160,.35); }
+.cta-tag.type-cta.active { background: rgba(6,214,160,.12); }
+.cta-tag.type-hook { color: var(--yellow); border-color: rgba(255,209,102,.35); }
+.cta-tag.type-hook.active { background: rgba(255,209,102,.1); }
+.cta-tag.type-intro { color: var(--blue); border-color: rgba(76,201,240,.35); }
+.cta-tag.type-intro.active { background: rgba(76,201,240,.1); }
+
+/* Collapsed state */
+.sec-body.collapsed { display: none; }
+.sec-card.collapsed .sec-card-head { border-bottom: none; }
+
+/* Drag & drop */
+.sec-card.dragging { opacity: .4; border-style: dashed; }
+.sec-card.drag-over { border-color: var(--yellow) !important; border-style: solid; }
+.drag-handle { cursor: grab; color: var(--muted2); font-size: 14px; padding: 0 2px; }
+.drag-handle:active { cursor: grabbing; }
+
+/* ── RIGHT PANEL ── */
+.panel-right {
+  border-left: 1px solid var(--border); padding: 16px 14px;
+  overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+}
+
+/* Notes globale */
+.global-note {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--mono); font-size: 11px; line-height: 1.8;
+  padding: 8px 10px; outline: none; resize: none; min-height: 80px; transition: border-color .2s;
+}
+.global-note:focus { border-color: var(--border2); }
+
+/* Speed selector */
+.speed-opts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.speed-opt {
+  padding: 5px 3px; background: var(--bg2); border: 1px solid var(--border);
+  color: var(--muted); font-family: var(--mono); font-size: 9px; text-align: center;
+  cursor: pointer; transition: all .15s;
+}
+.speed-opt.active { border-color: var(--red); color: var(--red2); background: rgba(230,57,70,.1); }
+
+/* Checklist */
+.checklist { display: flex; flex-direction: column; gap: 5px; }
+.check-item { display: flex; align-items: center; gap: 8px; padding: 5px 7px; border: 1px solid var(--border); cursor: pointer; transition: all .15s; }
+.check-item:hover { border-color: var(--border2); }
+.check-item.done { opacity: .5; }
+.check-box { width: 12px; height: 12px; border: 1px solid var(--muted2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; }
+.check-item.done .check-box { border-color: var(--green); color: var(--green); background: rgba(6,214,160,.1); }
+.check-label { font-family: var(--mono); font-size: 10px; line-height: 1.5; }
+.check-item.done .check-label { text-decoration: line-through; color: var(--muted); }
+
+/* Export modal */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 500; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; }
+.overlay.show { display: flex; }
+.modal { background: var(--bg2); border: 1px solid var(--border2); width: 100%; max-width: 680px; }
+.modal-head { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; }
+.modal-title { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; flex: 1; }
+.modal-body { padding: 16px; }
+.mbtn { font-family: var(--mono); font-size: 10px; padding: 4px 10px; background: transparent; border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all .2s; }
+.mbtn:hover { border-color: var(--border2); color: var(--text); }
+.export-txt { width: 100%; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 11px; line-height: 1.85; padding: 12px; outline: none; resize: none; min-height: 340px; }
+.export-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+/* Toast */
+.toast { position: fixed; bottom: 18px; right: 18px; background: var(--bg3); border: 1px solid var(--border2); padding: 8px 14px; font-family: var(--mono); font-size: 11px; transform: translateY(60px); opacity: 0; transition: all .3s; z-index: 9999; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* Progress bar above timeline */
+.progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.prog-total { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.prog-dur { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.prog-dur.red { color: var(--red2); }
+.prog-dur.green { color: var(--green); }
+.prog-dur.yellow { color: var(--yellow); }
+
+/* Teleprompter mode */
+.tp-overlay { position: fixed; inset: 0; background: #000; z-index: 800; display: none; flex-direction: column; }
+.tp-overlay.show { display: flex; }
+.tp-bar { padding: 10px 20px; display: flex; align-items: center; gap: 12px; background: #000; border-bottom: 1px solid #222; flex-shrink: 0; }
+.tp-title { font-size: 13px; font-weight: 700; flex: 1; }
+.tp-controls { display: flex; gap: 8px; align-items: center; }
+.tp-btn { padding: 5px 12px; background: transparent; border: 1px solid #333; color: #888; font-family: var(--mono); font-size: 10px; cursor: pointer; transition: all .15s; }
+.tp-btn:hover { border-color: #666; color: #fff; }
+.tp-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+.tp-speed-label { font-family: var(--mono); font-size: 10px; color: #555; }
+.tp-content { flex: 1; overflow: hidden; position: relative; }
+.tp-scroll { padding: 0 80px; font-family: var(--mono); font-size: 22px; line-height: 2.0; color: #e0e0e0; }
+.tp-sec-head { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #444; margin: 32px 0 12px; font-family: var(--mono); }
+.tp-cursor-line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(230,57,70,.4); pointer-events: none; }
+.tp-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, #000, transparent); pointer-events: none; }
+.tp-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to top, #000, transparent); pointer-events: none; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 3px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border2); }
+</style>
+</head>
+<body>
+
+<!-- ── PASSWORD GATE ── -->
+<div id="pwGate" style="position:fixed;inset:0;z-index:9999;background:#0d0d0f;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;font-family:'Syne',sans-serif;">
+  <div style="width:44px;height:44px;background:linear-gradient(135deg,#e63946,#ffd166);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#0d0d0f;margin-bottom:4px;">L</div>
+  <div style="font-size:18px;font-weight:700;color:#f0f0f0;letter-spacing:.05em;">LDP Studio</div>
+  <div style="font-size:11px;color:#888;font-family:'DM Mono',monospace;margin-top:-10px;">Accès protégé</div>
+  <div style="display:flex;flex-direction:column;gap:10px;width:280px;margin-top:8px;">
+    <input id="pwInput" type="password" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')checkPw()"
+      style="background:#111113;border:1px solid rgba(255,255,255,0.1);color:#f0f0f0;padding:11px 14px;font-size:14px;outline:none;font-family:'DM Mono',monospace;width:100%;" />
+    <button onclick="checkPw()"
+      style="background:linear-gradient(135deg,#e63946,#ffd166);color:#0d0d0f;border:none;padding:11px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:.05em;">
+      ENTRER
+    </button>
+    <div id="pwErr" style="color:#e63946;font-size:11px;text-align:center;font-family:'DM Mono',monospace;display:none;">Mot de passe incorrect.</div>
+  </div>
+</div>
+<script>
+(function(){
+  const PW='RaiseScrip@26';
+  const KEY='ldppw_v1';
+  if(sessionStorage.getItem(KEY)==='ok'){
+    document.getElementById('pwGate').style.display='none';
+  }
+  window.checkPw=function(){
+    const val=document.getElementById('pwInput').value;
+    if(val===PW){
+      sessionStorage.setItem(KEY,'ok');
+      document.getElementById('pwGate').style.display='none';
+    } else {
+      document.getElementById('pwErr').style.display='block';
+      document.getElementById('pwInput').value='';
+      document.getElementById('pwInput').focus();
+    }
+  };
+})();
+</script>
+
+<!-- ── EXPORT MODAL ── -->
+<div class="overlay" id="exportModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">⬡ Exporter le script</span>
+      <button class="mbtn" onclick="closeExport()">✕ Fermer</button>
+    </div>
+    <div class="modal-body">
+      <textarea class="export-txt" id="exportTxt" readonly></textarea>
+      <div class="export-actions">
+        <button class="mbtn" style="border-color:var(--green);color:var(--green);" onclick="copyExport()">⬡ &nbsp; Copier tout</button>
+        <button class="mbtn" onclick="downloadScript()">↓ &nbsp; Télécharger .txt</button>
+        <button class="mbtn" onclick="closeExport()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TELEPROMPTER ── -->
+<div class="tp-overlay" id="tpOverlay">
+  <div class="tp-bar">
+    <div class="tp-title" id="tpTitle">Script</div>
+    <div class="tp-controls">
+      <span class="tp-speed-label">Vitesse :</span>
+      <button class="tp-btn" onclick="setTpSpeed(-1)">−</button>
+      <span class="tp-speed-label" id="tpSpeedVal" style="color:#fff;font-size:12px;min-width:20px;text-align:center;">2</span>
+      <button class="tp-btn" onclick="setTpSpeed(1)">+</button>
+      <button class="tp-btn" id="tpPlayBtn" onclick="toggleTp()" style="margin-left:8px;background:var(--red);border-color:var(--red);color:#fff;">▶ Démarrer</button>
+      <button class="tp-btn" onclick="closeTp()" style="margin-left:8px;">✕ Fermer</button>
+    </div>
+  </div>
+  <div class="tp-content" id="tpContent">
+    <div class="tp-fade-top"></div>
+    <div class="tp-scroll" id="tpScroll"></div>
+    <div class="tp-cursor-line"></div>
+    <div class="tp-fade-bot"></div>
+  </div>
+</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo-mark">LDP</div>
+  <div>
+    <div class="logo-text">Script Editor</div>
+    <div class="logo-sub">Production Studio · Mark</div>
+  </div>
+  <div class="hdr-mid">
+    <input class="script-title-input" id="scriptTitleInput" type="text" value="Nouveau script" oninput="onTitleChange()" placeholder="Titre du script…">
+  </div>
+  <div class="hdr-right">
+    <button class="hbtn" onclick="openTp()">▶ Téléprompter</button>
+    <button class="hbtn" onclick="openExport()">⬡ Exporter</button>
+    <button class="hbtn green" onclick="saveToStorage()">✓ Sauvegarder</button>
+    <button class="hbtn" onclick="newScript()">+ Nouveau</button>
+  </div>
+</header>
+
+<!-- ── APP ── -->
+<div class="app">
+
+  <!-- LEFT PANEL -->
+  <div class="panel-left">
+    <div class="plabel">Métadonnées</div>
+    <div class="meta-field">
+      <label>Sujet / Événement</label>
+      <input type="text" id="subjectMeta" placeholder="Ex : Crise au Sahel…" oninput="saveDebounce()">
+    </div>
+    <div class="meta-field">
+      <label>Présentateur</label>
+      <input type="text" id="presenterMeta" value="Mark" oninput="saveDebounce()">
+    </div>
+    <div class="meta-field">
+      <label>Angle éditorial</label>
+      <select id="angleMeta" onchange="saveDebounce()">
+        <option>Géopolitique stratégique</option>
+        <option>Économie & marchés</option>
+        <option>Analyse militaire</option>
+        <option>Humanitaire & populaire</option>
+        <option>Institutions & gouvernance</option>
+      </select>
+    </div>
+
+    <div class="plabel" style="margin-top:16px;">Statistiques</div>
+    <div class="stats-box">
+      <div class="stat-row"><span class="stat-label">Mots total</span><span class="stat-val" id="statWords">0</span></div>
+      <div class="stat-row"><span class="stat-label">Durée estimée</span><span class="stat-val" id="statDur">0:00</span></div>
+      <div class="stat-row"><span class="stat-label">Sections</span><span class="stat-val" id="statSecs">0</span></div>
+      <div class="stat-row"><span class="stat-label">Complétion</span><span class="stat-val" id="statComp">0%</span></div>
+    </div>
+
+    <div class="plabel" style="margin-top:4px;">Navigation</div>
+    <div class="sec-nav-list" id="secNavList"></div>
+    <button class="btn-add-sec" onclick="addSection()">+ Ajouter une section</button>
+  </div>
+
+  <!-- CENTER PANEL -->
+  <div class="panel-center">
+    <div class="progress-label">
+      <span class="prog-total">Durée estimée</span>
+      <span class="prog-dur" id="totalDurDisplay">0:00</span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div id="sectionsContainer"></div>
+    <div style="height:60px;"></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel-right">
+    <div>
+      <div class="plabel">Vitesse de lecture</div>
+      <div class="speed-opts" id="speedOpts">
+        <div class="speed-opt" data-wpm="100" onclick="setSpeed(100)">Lent<br><span style="font-size:10px;color:var(--muted);">100 m/min</span></div>
+        <div class="speed-opt active" data-wpm="130" onclick="setSpeed(130)">Normal<br><span style="font-size:10px;color:var(--muted);">130 m/min</span></div>
+        <div class="speed-opt" data-wpm="160" onclick="setSpeed(160)">Rapide<br><span style="font-size:10px;color:var(--muted);">160 m/min</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="plabel">Notes globales</div>
+      <textarea class="global-note" id="globalNote" rows="5" placeholder="Rappels, consignes de tournage, ambiance…" oninput="saveDebounce()"></textarea>
+    </div>
+
+    <div>
+      <div class="plabel">Checklist pré-tournage</div>
+      <div class="checklist" id="checklist"></div>
+    </div>
+
+    <div>
+      <div class="plabel">Scripts sauvegardés</div>
+      <div id="savedList" style="display:flex;flex-direction:column;gap:4px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONSTANTS ──────────────────────────────────────────────
+const SK = 'ldp_script_editor_v1';
+const WPM_DEFAULT = 130;
+const SECTION_COLORS = ['#e63946','#ffd166','#06d6a0','#4cc9f0','#b5a4f5','#ff9a3c','#f72585','#7209b7'];
+const CHECKLIST_ITEMS = [
+  'Script relu et corrigé','Caméra / téléphone chargé','Éclairage réglé',
+  'Micro testé','Décor préparé','Eau sur le bureau','Téléphone en silencieux','Intro / outro prêts'
+];
+const TYPE_LABELS = { cta: 'CTA', hook: 'Accroche', intro: 'Intro' };
+
+// ── STATE ──────────────────────────────────────────────────
+let state = {
+  title: 'Nouveau script',
+  subject: '', presenter: 'Mark', angle: 'Géopolitique stratégique',
+  globalNote: '',
+  wpm: WPM_DEFAULT,
+  sections: [],
+  checklist: CHECKLIST_ITEMS.map(l => ({ label: l, done: false })),
+};
+let dragSrcIdx = null;
+let saveTimer = null;
+let activeSec = null;
+
+// ── INIT ──────────────────────────────────────────────────
+(function init() {
+  try {
+    const raw = localStorage.getItem(SK);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && saved.scripts && saved.scripts.length) {
+        state = { ...state, ...saved.scripts[0] };
+      } else if (saved && saved.sections) {
+        state = { ...state, ...saved };
+      }
+    }
+  } catch(e) { console.warn('Init:', e); }
+  if (!state.sections.length) addDefaultSections();
+  syncFormFields();
+  render();
+  renderSavedList();
+  renderChecklist();
+})();
+
+function addDefaultSections() {
+  state.sections = [
+    { id: uid(), name: 'Accroche', content: '', note: '', type: 'hook', collapsed: false },
+    { id: uid(), name: 'CTA intro — S\'abonner / Liker / Cloche', content: '', note: '', type: 'cta', collapsed: false },
+    { id: uid(), name: 'Résumé événement', content: '', note: '', type: '', collapsed: false },
+    { id: uid(), name: 'Contradictions cachées', content: '', note: '', type: '', collapsed: false },
+    { id: uid(), name: 'Logique stratégique', content: '', note: '', type: '', collapsed: false },
+    { id: uid(), name: 'CTA milieu — Like + Abo', content: '', note: '', type: 'cta', collapsed: false },
+    { id: uid(), name: 'Implications régionales', content: '', note: '', type: '', collapsed: false },
+    { id: uid(), name: 'Risques & indicateurs', content: '', note: '', type: '', collapsed: false },
+    { id: uid(), name: 'CTA final', content: '', note: '', type: 'cta', collapsed: false },
+  ];
+}
+
+function uid() { return Math.random().toString(36).slice(2, 9); }
+
+// ── SYNC FORM ─────────────────────────────────────────────
+function syncFormFields() {
+  document.getElementById('scriptTitleInput').value = state.title || '';
+  document.getElementById('subjectMeta').value = state.subject || '';
+  document.getElementById('presenterMeta').value = state.presenter || 'Mark';
+  const angleEl = document.getElementById('angleMeta');
+  for (let o of angleEl.options) { if (o.value === state.angle || o.text === state.angle) { o.selected = true; break; } }
+  document.getElementById('globalNote').value = state.globalNote || '';
+}
+
+// ── RENDER ────────────────────────────────────────────────
+function render() {
+  renderTimeline();
+  renderSections();
+  renderNavList();
+  updateStats();
+}
+
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  const total = state.sections.reduce((a, s) => a + countWords(s.content), 0) || 1;
+  tl.innerHTML = state.sections.map((s, i) => {
+    const w = countWords(s.content);
+    const pct = Math.max((w / total) * 100, 1).toFixed(2);
+    const col = SECTION_COLORS[i % SECTION_COLORS.length];
+    return `<div class="tl-seg" style="width:${pct}%;background:${col};" title="${s.name}: ${w} mots"></div>`;
+  }).join('');
+}
+
+function renderSections() {
+  const container = document.getElementById('sectionsContainer');
+  container.innerHTML = '';
+  state.sections.forEach((s, i) => {
+    const card = buildSectionCard(s, i);
+    container.appendChild(card);
+  });
+}
+
+function buildSectionCard(s, i) {
+  const col = SECTION_COLORS[i % SECTION_COLORS.length];
+  const words = countWords(s.content);
+  const dur = formatDur(words, state.wpm);
+  const pct = s.content.trim() ? 100 : 0;
+  const card = document.createElement('div');
+  card.className = 'sec-card' + (s.collapsed ? ' collapsed' : '') + (activeSec === s.id ? ' focused' : '');
+  card.dataset.id = s.id;
+  card.draggable = true;
+  card.addEventListener('dragstart', onDragStart);
+  card.addEventListener('dragover', onDragOver);
+  card.addEventListener('drop', onDrop);
+  card.addEventListener('dragend', onDragEnd);
+
+  // type badges
+  const typeOpts = ['hook','cta','intro'].map(t => {
+    const active = s.type === t ? ' active' : '';
+    return `<span class="cta-tag type-${t}${active}" onclick="toggleType('${s.id}','${t}')">${TYPE_LABELS[t]}</span>`;
+  }).join('');
+
+  card.innerHTML = `
+    <div class="sec-card-head" onclick="toggleCollapse('${s.id}')">
+      <span class="drag-handle" draggable="false" onclick="event.stopPropagation()">⠿</span>
+      <div class="sec-accent-bar" style="background:${col};"></div>
+      <span class="sec-number">${String(i+1).padStart(2,'0')}</span>
+      <input class="sec-name-input" type="text" value="${esc(s.name)}"
+        onclick="event.stopPropagation()" oninput="onNameChange('${s.id}',this.value)"
+        placeholder="Nom de la section…">
+      <div class="sec-meta">
+        <span class="sec-dur-badge">${dur}</span>
+        <div class="sec-actions" onclick="event.stopPropagation()">
+          <button class="sec-act-btn" onclick="moveSection('${s.id}',-1)" title="Monter">↑</button>
+          <button class="sec-act-btn" onclick="moveSection('${s.id}',1)" title="Descendre">↓</button>
+          <button class="sec-act-btn del" onclick="deleteSection('${s.id}')" title="Supprimer">✕</button>
+        </div>
+      </div>
+    </div>
+    <div class="sec-body${s.collapsed ? ' collapsed' : ''}">
+      <textarea class="sec-content-area" rows="6"
+        placeholder="Rédige le contenu de cette section…"
+        oninput="onContentChange('${s.id}',this.value)"
+        onclick="activeSec='${s.id}'">${esc(s.content)}</textarea>
+      <div class="sec-footer">
+        <span class="wc-badge">${words} mot${words !== 1 ? 's' : ''}</span>
+        ${typeOpts}
+        <input class="note-input" type="text" value="${esc(s.note)}"
+          placeholder="↳ Note de tournage…"
+          oninput="onNoteChange('${s.id}',this.value)">
+      </div>
+    </div>`;
+  return card;
+}
+
+function renderNavList() {
+  const list = document.getElementById('secNavList');
+  list.innerHTML = state.sections.map((s, i) => {
+    const col = SECTION_COLORS[i % SECTION_COLORS.length];
+    const words = countWords(s.content);
+    const dur = formatDur(words, state.wpm);
+    const isActive = activeSec === s.id;
+    return `<div class="sec-nav-item${isActive?' active':''}" onclick="scrollToSection('${s.id}')">
+      <div class="sec-nav-dot" style="background:${col};"></div>
+      <span class="sec-nav-name">${esc(s.name) || '—'}</span>
+      <span class="sec-nav-dur">${dur}</span>
+    </div>`;
+  }).join('');
+}
+
+function updateStats() {
+  const totalWords = state.sections.reduce((a,s) => a + countWords(s.content), 0);
+  const filled = state.sections.filter(s => s.content.trim().length > 0).length;
+  const pct = state.sections.length ? Math.round((filled / state.sections.length) * 100) : 0;
+  const dur = formatDur(totalWords, state.wpm);
+  const durEl = document.getElementById('statDur');
+  durEl.textContent = dur;
+  durEl.className = 'stat-val ' + durColorClass(totalWords, state.wpm);
+  document.getElementById('statWords').textContent = totalWords.toLocaleString('fr');
+  document.getElementById('statSecs').textContent = state.sections.length;
+  document.getElementById('statComp').textContent = pct + '%';
+  document.getElementById('statComp').className = 'stat-val ' + (pct === 100 ? 'green' : pct > 50 ? 'yellow' : 'red');
+  const totalDurEl = document.getElementById('totalDurDisplay');
+  totalDurEl.textContent = dur;
+  totalDurEl.className = 'prog-dur ' + durColorClass(totalWords, state.wpm);
+}
+
+function durColorClass(words, wpm) {
+  const mins = words / wpm;
+  if (mins < 5) return 'red';
+  if (mins <= 12) return 'green';
+  return 'yellow';
+}
+
+function renderChecklist() {
+  const list = document.getElementById('checklist');
+  list.innerHTML = state.checklist.map((item, i) =>
+    `<div class="check-item${item.done?' done':''}" onclick="toggleCheck(${i})">
+      <div class="check-box">${item.done ? '✓' : ''}</div>
+      <span class="check-label">${esc(item.label)}</span>
+    </div>`
+  ).join('');
+}
+
+function renderSavedList() {
+  const el = document.getElementById('savedList');
+  let scripts = [];
+  try { const raw = localStorage.getItem(SK); if (raw) { const d = JSON.parse(raw); scripts = d.scripts || []; } } catch {}
+  if (!scripts.length) { el.innerHTML = '<div style="font-family:var(--mono);font-size:9px;color:var(--muted2);">Aucun script sauvegardé.</div>'; return; }
+  el.innerHTML = scripts.map((sc, i) =>
+    `<div style="display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid var(--border);cursor:pointer;transition:border-color .15s;" onmouseenter="this.style.borderColor='var(--border2)'" onmouseleave="this.style.borderColor='var(--border)'">
+      <div style="flex:1;" onclick="loadSavedScript(${i})">
+        <div style="font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(sc.title||'Sans titre')}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:1px;">${sc.savedAt||''} · ${sc.sections?.length||0} sec.</div>
+      </div>
+      <button onclick="deleteSavedScript(${i})" style="background:transparent;border:none;color:var(--muted2);cursor:pointer;font-size:11px;padding:2px;" title="Supprimer">✕</button>
+    </div>`
+  ).join('');
+}
+
+// ── ACTIONS ───────────────────────────────────────────────
+function addSection() {
+  const sec = { id: uid(), name: 'Nouvelle section', content: '', note: '', type: '', collapsed: false };
+  state.sections.push(sec);
+  render();
+  saveDebounce();
+  setTimeout(() => scrollToSection(sec.id), 100);
+}
+
+function deleteSection(id) {
+  if (state.sections.length <= 1) { showToast('Impossible : au moins 1 section requise.'); return; }
+  state.sections = state.sections.filter(s => s.id !== id);
+  if (activeSec === id) activeSec = null;
+  render();
+  saveDebounce();
+}
+
+function moveSection(id, dir) {
+  const idx = state.sections.findIndex(s => s.id === id);
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= state.sections.length) return;
+  const arr = [...state.sections];
+  [arr[idx], arr[newIdx]] = [arr[newIdx], arr[idx]];
+  state.sections = arr;
+  render();
+  saveDebounce();
+}
+
+function toggleCollapse(id) {
+  const s = state.sections.find(x => x.id === id);
+  if (s) { s.collapsed = !s.collapsed; render(); }
+}
+
+function toggleType(id, type) {
+  const s = state.sections.find(x => x.id === id);
+  if (s) { s.type = s.type === type ? '' : type; render(); saveDebounce(); }
+}
+
+function onNameChange(id, val) {
+  const s = state.sections.find(x => x.id === id);
+  if (s) { s.name = val; renderNavList(); updateStats(); saveDebounce(); }
+}
+
+function onContentChange(id, val) {
+  const s = state.sections.find(x => x.id === id);
+  if (s) { s.content = val; renderTimeline(); renderNavList(); updateStats(); saveDebounce(); }
+}
+
+function onNoteChange(id, val) {
+  const s = state.sections.find(x => x.id === id);
+  if (s) { s.note = val; saveDebounce(); }
+}
+
+function onTitleChange() {
+  state.title = document.getElementById('scriptTitleInput').value;
+  saveDebounce();
+}
+
+function setSpeed(wpm) {
+  state.wpm = wpm;
+  document.querySelectorAll('.speed-opt').forEach(o => o.classList.toggle('active', parseInt(o.dataset.wpm) === wpm));
+  render();
+  saveDebounce();
+}
+
+function toggleCheck(i) {
+  state.checklist[i].done = !state.checklist[i].done;
+  renderChecklist();
+  saveDebounce();
+}
+
+function scrollToSection(id) {
+  activeSec = id;
+  const card = document.querySelector(`.sec-card[data-id="${id}"]`);
+  if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const sec = state.sections.find(s => s.id === id);
+    if (sec && sec.collapsed) { sec.collapsed = false; render(); }
+  }
+  renderNavList();
+}
+
+function newScript() {
+  if (!confirm('Créer un nouveau script ? Les modifications non sauvegardées seront perdues.')) return;
+  state = {
+    title: 'Nouveau script', subject: '', presenter: 'Mark',
+    angle: 'Géopolitique stratégique', globalNote: '', wpm: WPM_DEFAULT,
+    sections: [], checklist: CHECKLIST_ITEMS.map(l => ({ label: l, done: false })),
+  };
+  addDefaultSections();
+  syncFormFields();
+  render();
+  showToast('Nouveau script créé.');
+}
+
+// ── SAVE / LOAD ───────────────────────────────────────────
+function saveDebounce() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveToStorage, 1500);
+}
+
+function readFormToState() {
+  state.subject = document.getElementById('subjectMeta').value;
+  state.presenter = document.getElementById('presenterMeta').value;
+  state.angle = document.getElementById('angleMeta').value;
+  state.globalNote = document.getElementById('globalNote').value;
+}
+
+function saveToStorage() {
+  readFormToState();
+  let scripts = [];
+  try { const raw = localStorage.getItem(SK); if (raw) { const d = JSON.parse(raw); scripts = d.scripts || []; } } catch {}
+  const entry = { ...state, savedAt: new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric' }) };
+  const existing = scripts.findIndex(s => s.title === state.title);
+  if (existing >= 0) scripts[existing] = entry; else scripts.unshift(entry);
+  if (scripts.length > 10) scripts = scripts.slice(0, 10);
+  localStorage.setItem(SK, JSON.stringify({ scripts }));
+  renderSavedList();
+  showToast('✓ Sauvegardé — ' + state.title);
+}
+
+function loadSavedScript(i) {
+  let scripts = [];
+  try { const raw = localStorage.getItem(SK); if (raw) { const d = JSON.parse(raw); scripts = d.scripts || []; } } catch {}
+  if (!scripts[i]) return;
+  state = { ...state, ...scripts[i] };
+  if (!state.checklist) state.checklist = CHECKLIST_ITEMS.map(l => ({ label: l, done: false }));
+  syncFormFields();
+  render();
+  renderChecklist();
+  showToast('Script chargé — ' + state.title);
+}
+
+function deleteSavedScript(i) {
+  let scripts = [];
+  try { const raw = localStorage.getItem(SK); if (raw) { const d = JSON.parse(raw); scripts = d.scripts || []; } } catch {}
+  scripts.splice(i, 1);
+  localStorage.setItem(SK, JSON.stringify({ scripts }));
+  renderSavedList();
+  showToast('Script supprimé.');
+}
+
+// ── DRAG & DROP ───────────────────────────────────────────
+function onDragStart(e) {
+  dragSrcIdx = Array.from(this.parentNode.children).indexOf(this);
+  this.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function onDragOver(e) {
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+  document.querySelectorAll('.sec-card').forEach(c => c.classList.remove('drag-over'));
+  this.classList.add('drag-over');
+}
+function onDrop(e) {
+  e.preventDefault();
+  const dropIdx = Array.from(this.parentNode.children).indexOf(this);
+  if (dragSrcIdx === null || dragSrcIdx === dropIdx) return;
+  const arr = [...state.sections];
+  const [moved] = arr.splice(dragSrcIdx, 1);
+  arr.splice(dropIdx, 0, moved);
+  state.sections = arr;
+  render(); saveDebounce();
+}
+function onDragEnd() {
+  document.querySelectorAll('.sec-card').forEach(c => c.classList.remove('dragging','drag-over'));
+  dragSrcIdx = null;
+}
+
+// ── EXPORT ───────────────────────────────────────────────
+function openExport() {
+  readFormToState();
+  const lines = [];
+  lines.push('═══════════════════════════════════════');
+  lines.push('  ' + state.title.toUpperCase());
+  if (state.subject) lines.push('  ' + state.subject);
+  lines.push('  Présentateur : ' + (state.presenter || 'Mark'));
+  lines.push('  Angle : ' + (state.angle || ''));
+  lines.push('  Durée estimée : ' + formatDur(state.sections.reduce((a,s)=>a+countWords(s.content),0), state.wpm));
+  lines.push('═══════════════════════════════════════');
+  lines.push('');
+  state.sections.forEach((s, i) => {
+    lines.push('─── ' + String(i+1).padStart(2,'0') + '. ' + (s.name || 'Section') + ' ───');
+    if (s.note) lines.push('  [Note : ' + s.note + ']');
+    lines.push('');
+    lines.push(s.content || '');
+    lines.push('');
+  });
+  if (state.globalNote) { lines.push('─── Notes globales ───'); lines.push(state.globalNote); }
+  document.getElementById('exportTxt').value = lines.join('\n');
+  document.getElementById('exportModal').classList.add('show');
+}
+function closeExport() { document.getElementById('exportModal').classList.remove('show'); }
+function copyExport() {
+  const txt = document.getElementById('exportTxt').value;
+  copyText(txt, '✓ Script copié !');
+}
+function copyText(text, msg) {
+  msg = msg || '✓ Copié !';
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+  } else {
+    fallbackCopy(text, msg);
+  }
+}
+function fallbackCopy(text, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); showToast(msg || '✓ Copié !'); }
+  catch(e) { showToast('⚠ Sélectionne le texte manuellement'); }
+  document.body.removeChild(ta);
+}
+function downloadScript() {
+  const txt = document.getElementById('exportTxt').value;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+  a.download = (state.title || 'script').replace(/\s+/g,'-') + '.txt';
+  a.click();
+  showToast('↓ Téléchargement lancé.');
+}
+
+// ── TELEPROMPTER ──────────────────────────────────────────
+let tpRunning = false, tpSpeed = 2, tpRaf = null, tpScroll = 0;
+
+function openTp() {
+  readFormToState();
+  const scroll = document.getElementById('tpScroll');
+  const title = document.getElementById('tpTitle');
+  title.textContent = state.title;
+  document.getElementById('tpSpeedVal').textContent = tpSpeed;
+  let html = '';
+  state.sections.forEach((s, i) => {
+    const col = SECTION_COLORS[i % SECTION_COLORS.length];
+    html += `<div class="tp-sec-head" style="color:${col};">${String(i+1).padStart(2,'0')}. ${esc(s.name)}</div>`;
+    html += `<p style="margin-bottom:28px;">${esc(s.content).replace(/\n/g,'<br>')}</p>`;
+  });
+  scroll.innerHTML = html;
+  tpScroll = 0;
+  scroll.style.transform = 'translateY(0px)';
+  document.getElementById('tpOverlay').classList.add('show');
+}
+function closeTp() {
+  tpRunning = false;
+  if (tpRaf) cancelAnimationFrame(tpRaf);
+  document.getElementById('tpOverlay').classList.remove('show');
+  document.getElementById('tpPlayBtn').textContent = '▶ Démarrer';
+  document.getElementById('tpPlayBtn').style.background = 'var(--red)';
+}
+function toggleTp() {
+  tpRunning = !tpRunning;
+  const btn = document.getElementById('tpPlayBtn');
+  if (tpRunning) {
+    btn.textContent = '⏸ Pause'; btn.style.background = '#555';
+    scrollTp();
+  } else {
+    btn.textContent = '▶ Continuer'; btn.style.background = 'var(--red)';
+    if (tpRaf) cancelAnimationFrame(tpRaf);
+  }
+}
+function scrollTp() {
+  if (!tpRunning) return;
+  const scroll = document.getElementById('tpScroll');
+  const container = document.getElementById('tpContent');
+  tpScroll += tpSpeed * 0.4;
+  const maxScroll = scroll.scrollHeight - container.clientHeight + 120;
+  if (tpScroll >= maxScroll) { tpRunning = false; document.getElementById('tpPlayBtn').textContent = '▶ Relancer'; document.getElementById('tpPlayBtn').style.background = 'var(--red)'; tpScroll = maxScroll; }
+  scroll.style.transform = `translateY(-${tpScroll}px)`;
+  tpRaf = requestAnimationFrame(scrollTp);
+}
+function setTpSpeed(delta) {
+  tpSpeed = Math.max(1, Math.min(10, tpSpeed + delta));
+  document.getElementById('tpSpeedVal').textContent = tpSpeed;
+}
+document.getElementById('tpContent').addEventListener('click', () => { if (!tpRunning) toggleTp(); });
+
+// ── HELPERS ───────────────────────────────────────────────
+function countWords(text) {
+  if (!text || !text.trim()) return 0;
+  return text.trim().split(/\s+/).length;
+}
+function formatDur(words, wpm) {
+  const totalSec = Math.round((words / wpm) * 60);
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${m}:${String(s).padStart(2,'0')}`;
+}
+function esc(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ── KEYBOARD SHORTCUTS ─────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveToStorage(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'e') { e.preventDefault(); openExport(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); openTp(); }
+  if (e.key === 'Escape') { closeTp(); closeExport(); }
+  if (tpRunning || document.getElementById('tpOverlay').classList.contains('show')) {
+    if (e.key === ' ') { e.preventDefault(); toggleTp(); }
+    if (e.key === 'ArrowUp') setTpSpeed(-1);
+    if (e.key === 'ArrowDown') setTpSpeed(1);
+  }
+});
+</script>
+</body>
+</html>

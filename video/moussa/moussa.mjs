@@ -251,7 +251,7 @@ const POSES = {
   },
   menton: {
     label: 'Main au menton', facing: 0, nearArm: 'R', tilt: -4,
-    armR: { t: [209, 207], bend: -1 }, armL: { a: [-14, -6] },
+    armR: { t: [213, 212], bend: -1 }, armL: { t: [236, 292], bend: 1, front: true },
     legL: { a: [-5, -2] }, legR: { a: [6, 2] },
   },
   victoire: {

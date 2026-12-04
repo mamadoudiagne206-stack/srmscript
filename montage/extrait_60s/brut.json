@@ -1,0 +1,1792 @@
+{
+  "duree": 92.291,
+  "segments": [
+    {
+      "debut": 0.0,
+      "fin": 5.2,
+      "texte": "Cet homme s'appelle Moussa, il a 29 ans, il se lève tôt, il part travailler, il rentre",
+      "mots": [
+        {
+          "mot": "Cet",
+          "debut": 0.0,
+          "fin": 0.22
+        },
+        {
+          "mot": "homme",
+          "debut": 0.22,
+          "fin": 0.42
+        },
+        {
+          "mot": "s",
+          "debut": 0.42,
+          "fin": 0.58
+        },
+        {
+          "mot": "'appelle",
+          "debut": 0.58,
+          "fin": 0.74
+        },
+        {
+          "mot": "Moussa,",
+          "debut": 0.74,
+          "fin": 1.16
+        },
+        {
+          "mot": "il",
+          "debut": 1.5,
+          "fin": 1.66
+        },
+        {
+          "mot": "a",
+          "debut": 1.66,
+          "fin": 1.76
+        },
+        {
+          "mot": "29",
+          "debut": 1.76,
+          "fin": 2.06
+        },
+        {
+          "mot": "ans,",
+          "debut": 2.06,
+          "fin": 2.34
+        },
+        {
+          "mot": "il",
+          "debut": 2.74,
+          "fin": 2.84
+        },
+        {
+          "mot": "se",
+          "debut": 2.84,
+          "fin": 3.0
+        },
+        {
+          "mot": "lève",
+          "debut": 3.0,
+          "fin": 3.16
+        },
+        {
+          "mot": "tôt,",
+          "debut": 3.16,
+          "fin": 3.44
+        },
+        {
+          "mot": "il",
+          "debut": 3.8,
+          "fin": 3.82
+        },
+        {
+          "mot": "part",
+          "debut": 3.82,
+          "fin": 4.0
+        },
+        {
+          "mot": "travailler,",
+          "debut": 4.0,
+          "fin": 4.44
+        },
+        {
+          "mot": "il",
+          "debut": 4.92,
+          "fin": 4.94
+        },
+        {
+          "mot": "rentre",
+          "debut": 4.94,
+          "fin": 5.2
+        }
+      ]
+    },
+    {
+      "debut": 5.2,
+      "fin": 5.5,
+      "texte": "tard.",
+      "mots": [
+        {
+          "mot": "tard.",
+          "debut": 5.2,
+          "fin": 5.5
+        }
+      ]
+    },
+    {
+      "debut": 6.16,
+      "fin": 10.02,
+      "texte": "Le soir, il répond au message, il aide à la maison, il règle des petits problèmes.",
+      "mots": [
+        {
+          "mot": "Le",
+          "debut": 6.16,
+          "fin": 6.26
+        },
+        {
+          "mot": "soir,",
+          "debut": 6.26,
+          "fin": 6.46
+        },
+        {
+          "mot": "il",
+          "debut": 6.82,
+          "fin": 6.9
+        },
+        {
+          "mot": "répond",
+          "debut": 6.9,
+          "fin": 7.18
+        },
+        {
+          "mot": "au",
+          "debut": 7.18,
+          "fin": 7.32
+        },
+        {
+          "mot": "message,",
+          "debut": 7.32,
+          "fin": 7.58
+        },
+        {
+          "mot": "il",
+          "debut": 8.04,
+          "fin": 8.1
+        },
+        {
+          "mot": "aide",
+          "debut": 8.1,
+          "fin": 8.24
+        },
+        {
+          "mot": "à",
+          "debut": 8.24,
+          "fin": 8.32
+        },
+        {
+          "mot": "la",
+          "debut": 8.32,
+          "fin": 8.4
+        },
+        {
+          "mot": "maison,",
+          "debut": 8.4,
+          "fin": 8.66
+        },
+        {
+          "mot": "il",
+          "debut": 9.02,
+          "fin": 9.06
+        },
+        {
+          "mot": "règle",
+          "debut": 9.06,
+          "fin": 9.28
+        },
+        {
+          "mot": "des",
+          "debut": 9.28,
+          "fin": 9.46
+        },
+        {
+          "mot": "petits",
+          "debut": 9.46,
+          "fin": 9.66
+        },
+        {
+          "mot": "problèmes.",
+          "debut": 9.66,
+          "fin": 10.02
+        }
+      ]
+    },
+    {
+      "debut": 10.68,
+      "fin": 12.26,
+      "texte": "Quand il se couche, il est vidé.",
+      "mots": [
+        {
+          "mot": "Quand",
+          "debut": 10.68,
+          "fin": 10.78
+        },
+        {
+          "mot": "il",
+          "debut": 10.78,
+          "fin": 10.92
+        },
+        {
+          "mot": "se",
+          "debut": 10.92,
+          "fin": 11.1
+        },
+        {
+          "mot": "couche,",
+          "debut": 11.1,
+          "fin": 11.44
+        },
+        {
+          "mot": "il",
+          "debut": 11.76,
+          "fin": 11.84
+        },
+        {
+          "mot": "est",
+          "debut": 11.84,
+          "fin": 11.94
+        },
+        {
+          "mot": "vidé.",
+          "debut": 11.94,
+          "fin": 12.26
+        }
+      ]
+    },
+    {
+      "debut": 12.98,
+      "fin": 15.4,
+      "texte": "Et pourtant, une question le réveille parfois la nuit.",
+      "mots": [
+        {
+          "mot": "Et",
+          "debut": 12.98,
+          "fin": 13.08
+        },
+        {
+          "mot": "pourtant,",
+          "debut": 13.08,
+          "fin": 13.36
+        },
+        {
+          "mot": "une",
+          "debut": 13.88,
+          "fin": 13.98
+        },
+        {
+          "mot": "question",
+          "debut": 13.98,
+          "fin": 14.28
+        },
+        {
+          "mot": "le",
+          "debut": 14.28,
+          "fin": 14.5
+        },
+        {
+          "mot": "réveille",
+          "debut": 14.5,
+          "fin": 14.74
+        },
+        {
+          "mot": "parfois",
+          "debut": 14.74,
+          "fin": 15.02
+        },
+        {
+          "mot": "la",
+          "debut": 15.02,
+          "fin": 15.22
+        },
+        {
+          "mot": "nuit.",
+          "debut": 15.22,
+          "fin": 15.4
+        }
+      ]
+    },
+    {
+      "debut": 16.0,
+      "fin": 21.1,
+      "texte": "Qu'est-ce que j'ai construit cette année ? La réponse lui fait peur, rien, le même",
+      "mots": [
+        {
+          "mot": "Qu",
+          "debut": 16.0,
+          "fin": 16.18
+        },
+        {
+          "mot": "'est",
+          "debut": 16.18,
+          "fin": 16.24
+        },
+        {
+          "mot": "-ce",
+          "debut": 16.24,
+          "fin": 16.32
+        },
+        {
+          "mot": "que",
+          "debut": 16.32,
+          "fin": 16.4
+        },
+        {
+          "mot": "j",
+          "debut": 16.4,
+          "fin": 16.48
+        },
+        {
+          "mot": "'ai",
+          "debut": 16.48,
+          "fin": 16.52
+        },
+        {
+          "mot": "construit",
+          "debut": 16.52,
+          "fin": 17.0
+        },
+        {
+          "mot": "cette",
+          "debut": 17.0,
+          "fin": 17.16
+        },
+        {
+          "mot": "année",
+          "debut": 17.16,
+          "fin": 17.44
+        },
+        {
+          "mot": "?",
+          "debut": 17.44,
+          "fin": 18.14
+        },
+        {
+          "mot": "La",
+          "debut": 18.14,
+          "fin": 18.28
+        },
+        {
+          "mot": "réponse",
+          "debut": 18.28,
+          "fin": 18.56
+        },
+        {
+          "mot": "lui",
+          "debut": 18.56,
+          "fin": 18.78
+        },
+        {
+          "mot": "fait",
+          "debut": 18.78,
+          "fin": 18.92
+        },
+        {
+          "mot": "peur,",
+          "debut": 18.92,
+          "fin": 19.22
+        },
+        {
+          "mot": "rien,",
+          "debut": 19.78,
+          "fin": 20.1
+        },
+        {
+          "mot": "le",
+          "debut": 20.66,
+          "fin": 20.86
+        },
+        {
+          "mot": "même",
+          "debut": 20.86,
+          "fin": 21.1
+        }
+      ]
+    },
+    {
+      "debut": 21.1,
+      "fin": 25.18,
+      "texte": "salaire, le même projet qui dort dans un carnet, les mêmes rêves qu'il y a",
+      "mots": [
+        {
+          "mot": "salaire,",
+          "debut": 21.1,
+          "fin": 21.56
+        },
+        {
+          "mot": "le",
+          "debut": 22.02,
+          "fin": 22.18
+        },
+        {
+          "mot": "même",
+          "debut": 22.18,
+          "fin": 22.4
+        },
+        {
+          "mot": "projet",
+          "debut": 22.4,
+          "fin": 22.72
+        },
+        {
+          "mot": "qui",
+          "debut": 22.72,
+          "fin": 22.92
+        },
+        {
+          "mot": "dort",
+          "debut": 22.92,
+          "fin": 23.1
+        },
+        {
+          "mot": "dans",
+          "debut": 23.1,
+          "fin": 23.28
+        },
+        {
+          "mot": "un",
+          "debut": 23.28,
+          "fin": 23.4
+        },
+        {
+          "mot": "carnet,",
+          "debut": 23.4,
+          "fin": 23.74
+        },
+        {
+          "mot": "les",
+          "debut": 24.16,
+          "fin": 24.28
+        },
+        {
+          "mot": "mêmes",
+          "debut": 24.28,
+          "fin": 24.52
+        },
+        {
+          "mot": "rêves",
+          "debut": 24.52,
+          "fin": 24.86
+        },
+        {
+          "mot": "qu",
+          "debut": 24.86,
+          "fin": 24.98
+        },
+        {
+          "mot": "'il",
+          "debut": 24.98,
+          "fin": 25.04
+        },
+        {
+          "mot": "y",
+          "debut": 25.04,
+          "fin": 25.16
+        },
+        {
+          "mot": "a",
+          "debut": 25.16,
+          "fin": 25.18
+        }
+      ]
+    },
+    {
+      "debut": 25.18,
+      "fin": 25.64,
+      "texte": "trois ans.",
+      "mots": [
+        {
+          "mot": "trois",
+          "debut": 25.18,
+          "fin": 25.4
+        },
+        {
+          "mot": "ans.",
+          "debut": 25.4,
+          "fin": 25.64
+        }
+      ]
+    },
+    {
+      "debut": 26.34,
+      "fin": 30.2,
+      "texte": "Moussa fait l'erreur que fait presque tout le monde, il croit que la fatigue est une",
+      "mots": [
+        {
+          "mot": "Moussa",
+          "debut": 26.34,
+          "fin": 26.78
+        },
+        {
+          "mot": "fait",
+          "debut": 26.78,
+          "fin": 26.96
+        },
+        {
+          "mot": "l",
+          "debut": 26.96,
+          "fin": 27.06
+        },
+        {
+          "mot": "'erreur",
+          "debut": 27.06,
+          "fin": 27.3
+        },
+        {
+          "mot": "que",
+          "debut": 27.3,
+          "fin": 27.42
+        },
+        {
+          "mot": "fait",
+          "debut": 27.42,
+          "fin": 27.56
+        },
+        {
+          "mot": "presque",
+          "debut": 27.56,
+          "fin": 27.82
+        },
+        {
+          "mot": "tout",
+          "debut": 27.82,
+          "fin": 28.12
+        },
+        {
+          "mot": "le",
+          "debut": 28.12,
+          "fin": 28.22
+        },
+        {
+          "mot": "monde,",
+          "debut": 28.22,
+          "fin": 28.46
+        },
+        {
+          "mot": "il",
+          "debut": 28.82,
+          "fin": 28.92
+        },
+        {
+          "mot": "croit",
+          "debut": 28.92,
+          "fin": 29.18
+        },
+        {
+          "mot": "que",
+          "debut": 29.18,
+          "fin": 29.26
+        },
+        {
+          "mot": "la",
+          "debut": 29.26,
+          "fin": 29.38
+        },
+        {
+          "mot": "fatigue",
+          "debut": 29.38,
+          "fin": 29.72
+        },
+        {
+          "mot": "est",
+          "debut": 29.72,
+          "fin": 30.04
+        },
+        {
+          "mot": "une",
+          "debut": 30.04,
+          "fin": 30.2
+        }
+      ]
+    },
+    {
+      "debut": 30.2,
+      "fin": 31.04,
+      "texte": "preuve de progrès.",
+      "mots": [
+        {
+          "mot": "preuve",
+          "debut": 30.2,
+          "fin": 30.48
+        },
+        {
+          "mot": "de",
+          "debut": 30.48,
+          "fin": 30.6
+        },
+        {
+          "mot": "progrès.",
+          "debut": 30.6,
+          "fin": 31.04
+        }
+      ]
+    },
+    {
+      "debut": 31.48,
+      "fin": 35.26,
+      "texte": "Il se dit, je suis épuisé, donc je travaille dur, donc j'avance.",
+      "mots": [
+        {
+          "mot": "Il",
+          "debut": 31.48,
+          "fin": 31.6
+        },
+        {
+          "mot": "se",
+          "debut": 31.6,
+          "fin": 31.76
+        },
+        {
+          "mot": "dit,",
+          "debut": 31.76,
+          "fin": 31.94
+        },
+        {
+          "mot": "je",
+          "debut": 32.42,
+          "fin": 32.5
+        },
+        {
+          "mot": "suis",
+          "debut": 32.5,
+          "fin": 32.66
+        },
+        {
+          "mot": "épuisé,",
+          "debut": 32.66,
+          "fin": 33.2
+        },
+        {
+          "mot": "donc",
+          "debut": 33.48,
+          "fin": 33.62
+        },
+        {
+          "mot": "je",
+          "debut": 33.62,
+          "fin": 33.78
+        },
+        {
+          "mot": "travaille",
+          "debut": 33.78,
+          "fin": 34.0
+        },
+        {
+          "mot": "dur,",
+          "debut": 34.0,
+          "fin": 34.32
+        },
+        {
+          "mot": "donc",
+          "debut": 34.64,
+          "fin": 34.8
+        },
+        {
+          "mot": "j",
+          "debut": 34.8,
+          "fin": 34.96
+        },
+        {
+          "mot": "'avance.",
+          "debut": 34.96,
+          "fin": 35.26
+        }
+      ]
+    },
+    {
+      "debut": 35.72,
+      "fin": 36.2,
+      "texte": "C'est faux.",
+      "mots": [
+        {
+          "mot": "C",
+          "debut": 35.72,
+          "fin": 35.86
+        },
+        {
+          "mot": "'est",
+          "debut": 35.86,
+          "fin": 35.92
+        },
+        {
+          "mot": "faux.",
+          "debut": 35.92,
+          "fin": 36.2
+        }
+      ]
+    },
+    {
+      "debut": 36.6,
+      "fin": 38.28,
+      "texte": "Et c'est cette idée qui le garde bloqué.",
+      "mots": [
+        {
+          "mot": "Et",
+          "debut": 36.6,
+          "fin": 36.76
+        },
+        {
+          "mot": "c",
+          "debut": 36.76,
+          "fin": 36.86
+        },
+        {
+          "mot": "'est",
+          "debut": 36.86,
+          "fin": 36.9
+        },
+        {
+          "mot": "cette",
+          "debut": 36.9,
+          "fin": 37.14
+        },
+        {
+          "mot": "idée",
+          "debut": 37.14,
+          "fin": 37.36
+        },
+        {
+          "mot": "qui",
+          "debut": 37.36,
+          "fin": 37.48
+        },
+        {
+          "mot": "le",
+          "debut": 37.48,
+          "fin": 37.62
+        },
+        {
+          "mot": "garde",
+          "debut": 37.62,
+          "fin": 37.82
+        },
+        {
+          "mot": "bloqué.",
+          "debut": 37.82,
+          "fin": 38.28
+        }
+      ]
+    },
+    {
+      "debut": 39.0,
+      "fin": 43.72,
+      "texte": "Imagine un homme sur un tapis de course, il court pendant une heure, il transpire, son",
+      "mots": [
+        {
+          "mot": "Imagine",
+          "debut": 39.0,
+          "fin": 39.38
+        },
+        {
+          "mot": "un",
+          "debut": 39.38,
+          "fin": 39.64
+        },
+        {
+          "mot": "homme",
+          "debut": 39.64,
+          "fin": 39.82
+        },
+        {
+          "mot": "sur",
+          "debut": 39.82,
+          "fin": 40.02
+        },
+        {
+          "mot": "un",
+          "debut": 40.02,
+          "fin": 40.16
+        },
+        {
+          "mot": "tapis",
+          "debut": 40.16,
+          "fin": 40.36
+        },
+        {
+          "mot": "de",
+          "debut": 40.36,
+          "fin": 40.48
+        },
+        {
+          "mot": "course,",
+          "debut": 40.48,
+          "fin": 40.72
+        },
+        {
+          "mot": "il",
+          "debut": 41.12,
+          "fin": 41.26
+        },
+        {
+          "mot": "court",
+          "debut": 41.26,
+          "fin": 41.5
+        },
+        {
+          "mot": "pendant",
+          "debut": 41.5,
+          "fin": 41.74
+        },
+        {
+          "mot": "une",
+          "debut": 41.74,
+          "fin": 42.1
+        },
+        {
+          "mot": "heure,",
+          "debut": 42.1,
+          "fin": 42.38
+        },
+        {
+          "mot": "il",
+          "debut": 42.6,
+          "fin": 42.68
+        },
+        {
+          "mot": "transpire,",
+          "debut": 42.68,
+          "fin": 43.34
+        },
+        {
+          "mot": "son",
+          "debut": 43.58,
+          "fin": 43.72
+        }
+      ]
+    },
+    {
+      "debut": 43.72,
+      "fin": 45.78,
+      "texte": "cœur barre fort, ses jambes brûlent.",
+      "mots": [
+        {
+          "mot": "cœur",
+          "debut": 43.72,
+          "fin": 43.96
+        },
+        {
+          "mot": "barre",
+          "debut": 43.96,
+          "fin": 44.16
+        },
+        {
+          "mot": "fort,",
+          "debut": 44.16,
+          "fin": 44.48
+        },
+        {
+          "mot": "ses",
+          "debut": 44.82,
+          "fin": 44.94
+        },
+        {
+          "mot": "jambes",
+          "debut": 44.94,
+          "fin": 45.22
+        },
+        {
+          "mot": "brûlent.",
+          "debut": 45.22,
+          "fin": 45.78
+        }
+      ]
+    },
+    {
+      "debut": 46.16,
+      "fin": 49.52,
+      "texte": "Quand il s'arrête, il est aussi fatigué que s'il avait couru 10 km.",
+      "mots": [
+        {
+          "mot": "Quand",
+          "debut": 46.16,
+          "fin": 46.32
+        },
+        {
+          "mot": "il",
+          "debut": 46.32,
+          "fin": 46.46
+        },
+        {
+          "mot": "s",
+          "debut": 46.46,
+          "fin": 46.64
+        },
+        {
+          "mot": "'arrête,",
+          "debut": 46.64,
+          "fin": 46.88
+        },
+        {
+          "mot": "il",
+          "debut": 47.22,
+          "fin": 47.32
+        },
+        {
+          "mot": "est",
+          "debut": 47.32,
+          "fin": 47.44
+        },
+        {
+          "mot": "aussi",
+          "debut": 47.44,
+          "fin": 47.7
+        },
+        {
+          "mot": "fatigué",
+          "debut": 47.7,
+          "fin": 48.22
+        },
+        {
+          "mot": "que",
+          "debut": 48.22,
+          "fin": 48.3
+        },
+        {
+          "mot": "s",
+          "debut": 48.3,
+          "fin": 48.46
+        },
+        {
+          "mot": "'il",
+          "debut": 48.46,
+          "fin": 48.5
+        },
+        {
+          "mot": "avait",
+          "debut": 48.5,
+          "fin": 48.68
+        },
+        {
+          "mot": "couru",
+          "debut": 48.68,
+          "fin": 48.98
+        },
+        {
+          "mot": "10",
+          "debut": 48.98,
+          "fin": 49.2
+        },
+        {
+          "mot": "km.",
+          "debut": 49.2,
+          "fin": 49.52
+        }
+      ]
+    },
+    {
+      "debut": 50.16,
+      "fin": 53.28,
+      "texte": "Ne regarde où il est, exactement au même endroit qu'au départ.",
+      "mots": [
+        {
+          "mot": "Ne",
+          "debut": 50.16,
+          "fin": 50.28
+        },
+        {
+          "mot": "regarde",
+          "debut": 50.28,
+          "fin": 50.48
+        },
+        {
+          "mot": "où",
+          "debut": 50.48,
+          "fin": 50.72
+        },
+        {
+          "mot": "il",
+          "debut": 50.72,
+          "fin": 50.82
+        },
+        {
+          "mot": "est,",
+          "debut": 50.82,
+          "fin": 50.94
+        },
+        {
+          "mot": "exactement",
+          "debut": 51.32,
+          "fin": 51.86
+        },
+        {
+          "mot": "au",
+          "debut": 51.86,
+          "fin": 52.32
+        },
+        {
+          "mot": "même",
+          "debut": 52.32,
+          "fin": 52.56
+        },
+        {
+          "mot": "endroit",
+          "debut": 52.56,
+          "fin": 52.88
+        },
+        {
+          "mot": "qu",
+          "debut": 52.88,
+          "fin": 53.02
+        },
+        {
+          "mot": "'au",
+          "debut": 53.02,
+          "fin": 53.08
+        },
+        {
+          "mot": "départ.",
+          "debut": 53.08,
+          "fin": 53.28
+        }
+      ]
+    },
+    {
+      "debut": 53.28,
+      "fin": 56.38,
+      "texte": "C'est la vie de Moussa, et c'est peut-être la tienne.",
+      "mots": [
+        {
+          "mot": "C",
+          "debut": 53.28,
+          "fin": 53.82
+        },
+        {
+          "mot": "'est",
+          "debut": 53.82,
+          "fin": 54.18
+        },
+        {
+          "mot": "la",
+          "debut": 54.18,
+          "fin": 54.28
+        },
+        {
+          "mot": "vie",
+          "debut": 54.28,
+          "fin": 54.44
+        },
+        {
+          "mot": "de",
+          "debut": 54.44,
+          "fin": 54.56
+        },
+        {
+          "mot": "Moussa,",
+          "debut": 54.56,
+          "fin": 54.9
+        },
+        {
+          "mot": "et",
+          "debut": 55.2,
+          "fin": 55.4
+        },
+        {
+          "mot": "c",
+          "debut": 55.4,
+          "fin": 55.48
+        },
+        {
+          "mot": "'est",
+          "debut": 55.48,
+          "fin": 55.54
+        },
+        {
+          "mot": "peut",
+          "debut": 55.54,
+          "fin": 55.66
+        },
+        {
+          "mot": "-être",
+          "debut": 55.66,
+          "fin": 55.84
+        },
+        {
+          "mot": "la",
+          "debut": 55.84,
+          "fin": 56.0
+        },
+        {
+          "mot": "tienne.",
+          "debut": 56.0,
+          "fin": 56.38
+        }
+      ]
+    },
+    {
+      "debut": 57.08,
+      "fin": 59.1,
+      "texte": "Être occupé, c'est courir sur le tapis.",
+      "mots": [
+        {
+          "mot": "Être",
+          "debut": 57.08,
+          "fin": 57.28
+        },
+        {
+          "mot": "occupé,",
+          "debut": 57.28,
+          "fin": 57.74
+        },
+        {
+          "mot": "c",
+          "debut": 58.02,
+          "fin": 58.08
+        },
+        {
+          "mot": "'est",
+          "debut": 58.08,
+          "fin": 58.12
+        },
+        {
+          "mot": "courir",
+          "debut": 58.12,
+          "fin": 58.44
+        },
+        {
+          "mot": "sur",
+          "debut": 58.44,
+          "fin": 58.64
+        },
+        {
+          "mot": "le",
+          "debut": 58.64,
+          "fin": 58.78
+        },
+        {
+          "mot": "tapis.",
+          "debut": 58.78,
+          "fin": 59.1
+        }
+      ]
+    },
+    {
+      "debut": 59.54,
+      "fin": 62.84,
+      "texte": "Avancé, c'est courir sur une vraie route, vers un endroit précis.",
+      "mots": [
+        {
+          "mot": "Avancé,",
+          "debut": 59.54,
+          "fin": 60.02
+        },
+        {
+          "mot": "c",
+          "debut": 60.38,
+          "fin": 60.46
+        },
+        {
+          "mot": "'est",
+          "debut": 60.46,
+          "fin": 60.48
+        },
+        {
+          "mot": "courir",
+          "debut": 60.48,
+          "fin": 60.76
+        },
+        {
+          "mot": "sur",
+          "debut": 60.76,
+          "fin": 60.98
+        },
+        {
+          "mot": "une",
+          "debut": 60.98,
+          "fin": 61.12
+        },
+        {
+          "mot": "vraie",
+          "debut": 61.12,
+          "fin": 61.4
+        },
+        {
+          "mot": "route,",
+          "debut": 61.4,
+          "fin": 61.64
+        },
+        {
+          "mot": "vers",
+          "debut": 61.88,
+          "fin": 62.02
+        },
+        {
+          "mot": "un",
+          "debut": 62.02,
+          "fin": 62.16
+        },
+        {
+          "mot": "endroit",
+          "debut": 62.16,
+          "fin": 62.42
+        },
+        {
+          "mot": "précis.",
+          "debut": 62.42,
+          "fin": 62.84
+        }
+      ]
+    },
+    {
+      "debut": 63.42,
+      "fin": 64.46,
+      "texte": "Les deux fatiguent autant.",
+      "mots": [
+        {
+          "mot": "Les",
+          "debut": 63.42,
+          "fin": 63.54
+        },
+        {
+          "mot": "deux",
+          "debut": 63.54,
+          "fin": 63.78
+        },
+        {
+          "mot": "fatiguent",
+          "debut": 63.78,
+          "fin": 64.16
+        },
+        {
+          "mot": "autant.",
+          "debut": 64.16,
+          "fin": 64.46
+        }
+      ]
+    },
+    {
+      "debut": 64.9,
+      "fin": 66.36,
+      "texte": "Un seul te mène quelque part.",
+      "mots": [
+        {
+          "mot": "Un",
+          "debut": 64.9,
+          "fin": 65.06
+        },
+        {
+          "mot": "seul",
+          "debut": 65.06,
+          "fin": 65.38
+        },
+        {
+          "mot": "te",
+          "debut": 65.38,
+          "fin": 65.64
+        },
+        {
+          "mot": "mène",
+          "debut": 65.64,
+          "fin": 65.8
+        },
+        {
+          "mot": "quelque",
+          "debut": 65.8,
+          "fin": 66.0
+        },
+        {
+          "mot": "part.",
+          "debut": 66.0,
+          "fin": 66.36
+        }
+      ]
+    },
+    {
+      "debut": 66.96,
+      "fin": 68.62,
+      "texte": "La vérité brutale, la voici.",
+      "mots": [
+        {
+          "mot": "La",
+          "debut": 66.96,
+          "fin": 67.12
+        },
+        {
+          "mot": "vérité",
+          "debut": 67.12,
+          "fin": 67.48
+        },
+        {
+          "mot": "brutale,",
+          "debut": 67.48,
+          "fin": 68.0
+        },
+        {
+          "mot": "la",
+          "debut": 68.2,
+          "fin": 68.3
+        },
+        {
+          "mot": "voici.",
+          "debut": 68.3,
+          "fin": 68.62
+        }
+      ]
+    },
+    {
+      "debut": 69.2,
+      "fin": 72.68,
+      "texte": "Tu peux travailler dur pendant 10 ans et rester exactement où tu es.",
+      "mots": [
+        {
+          "mot": "Tu",
+          "debut": 69.2,
+          "fin": 69.3
+        },
+        {
+          "mot": "peux",
+          "debut": 69.3,
+          "fin": 69.44
+        },
+        {
+          "mot": "travailler",
+          "debut": 69.44,
+          "fin": 69.74
+        },
+        {
+          "mot": "dur",
+          "debut": 69.74,
+          "fin": 70.04
+        },
+        {
+          "mot": "pendant",
+          "debut": 70.04,
+          "fin": 70.34
+        },
+        {
+          "mot": "10",
+          "debut": 70.34,
+          "fin": 70.72
+        },
+        {
+          "mot": "ans",
+          "debut": 70.72,
+          "fin": 70.92
+        },
+        {
+          "mot": "et",
+          "debut": 70.92,
+          "fin": 71.1
+        },
+        {
+          "mot": "rester",
+          "debut": 71.1,
+          "fin": 71.34
+        },
+        {
+          "mot": "exactement",
+          "debut": 71.34,
+          "fin": 72.02
+        },
+        {
+          "mot": "où",
+          "debut": 72.02,
+          "fin": 72.42
+        },
+        {
+          "mot": "tu",
+          "debut": 72.42,
+          "fin": 72.54
+        },
+        {
+          "mot": "es.",
+          "debut": 72.54,
+          "fin": 72.68
+        }
+      ]
+    },
+    {
+      "debut": 73.16,
+      "fin": 76.44,
+      "texte": "Pas parce que tu es paresseux, parce que tout ton effort part dans des choses",
+      "mots": [
+        {
+          "mot": "Pas",
+          "debut": 73.16,
+          "fin": 73.26
+        },
+        {
+          "mot": "parce",
+          "debut": 73.26,
+          "fin": 73.46
+        },
+        {
+          "mot": "que",
+          "debut": 73.46,
+          "fin": 73.56
+        },
+        {
+          "mot": "tu",
+          "debut": 73.56,
+          "fin": 73.68
+        },
+        {
+          "mot": "es",
+          "debut": 73.68,
+          "fin": 73.76
+        },
+        {
+          "mot": "paresseux,",
+          "debut": 73.76,
+          "fin": 74.24
+        },
+        {
+          "mot": "parce",
+          "debut": 74.5,
+          "fin": 74.72
+        },
+        {
+          "mot": "que",
+          "debut": 74.72,
+          "fin": 74.88
+        },
+        {
+          "mot": "tout",
+          "debut": 74.88,
+          "fin": 75.12
+        },
+        {
+          "mot": "ton",
+          "debut": 75.12,
+          "fin": 75.3
+        },
+        {
+          "mot": "effort",
+          "debut": 75.3,
+          "fin": 75.58
+        },
+        {
+          "mot": "part",
+          "debut": 75.58,
+          "fin": 75.92
+        },
+        {
+          "mot": "dans",
+          "debut": 75.92,
+          "fin": 76.06
+        },
+        {
+          "mot": "des",
+          "debut": 76.06,
+          "fin": 76.22
+        },
+        {
+          "mot": "choses",
+          "debut": 76.22,
+          "fin": 76.44
+        }
+      ]
+    },
+    {
+      "debut": 76.44,
+      "fin": 77.4,
+      "texte": "qui ne déplacent rien.",
+      "mots": [
+        {
+          "mot": "qui",
+          "debut": 76.44,
+          "fin": 76.6
+        },
+        {
+          "mot": "ne",
+          "debut": 76.6,
+          "fin": 76.72
+        },
+        {
+          "mot": "déplacent",
+          "debut": 76.72,
+          "fin": 77.12
+        },
+        {
+          "mot": "rien.",
+          "debut": 77.12,
+          "fin": 77.4
+        }
+      ]
+    },
+    {
+      "debut": 78.06,
+      "fin": 79.6,
+      "texte": "Alors pose-toi une question honnête.",
+      "mots": [
+        {
+          "mot": "Alors",
+          "debut": 78.06,
+          "fin": 78.32
+        },
+        {
+          "mot": "pose",
+          "debut": 78.32,
+          "fin": 78.6
+        },
+        {
+          "mot": "-toi",
+          "debut": 78.6,
+          "fin": 78.78
+        },
+        {
+          "mot": "une",
+          "debut": 78.78,
+          "fin": 78.92
+        },
+        {
+          "mot": "question",
+          "debut": 78.92,
+          "fin": 79.18
+        },
+        {
+          "mot": "honnête.",
+          "debut": 79.18,
+          "fin": 79.6
+        }
+      ]
+    },
+    {
+      "debut": 79.6,
+      "fin": 84.98,
+      "texte": "Aujourd'hui, combien de minutes as-tu passé sur la route, et combien sur le tapis ?",
+      "mots": [
+        {
+          "mot": "Aujourd",
+          "debut": 79.6,
+          "fin": 80.26
+        },
+        {
+          "mot": "'hui,",
+          "debut": 80.26,
+          "fin": 80.64
+        },
+        {
+          "mot": "combien",
+          "debut": 81.0,
+          "fin": 81.28
+        },
+        {
+          "mot": "de",
+          "debut": 81.28,
+          "fin": 81.46
+        },
+        {
+          "mot": "minutes",
+          "debut": 81.46,
+          "fin": 81.7
+        },
+        {
+          "mot": "as",
+          "debut": 81.7,
+          "fin": 81.86
+        },
+        {
+          "mot": "-tu",
+          "debut": 81.86,
+          "fin": 81.96
+        },
+        {
+          "mot": "passé",
+          "debut": 81.96,
+          "fin": 82.18
+        },
+        {
+          "mot": "sur",
+          "debut": 82.18,
+          "fin": 82.42
+        },
+        {
+          "mot": "la",
+          "debut": 82.42,
+          "fin": 82.56
+        },
+        {
+          "mot": "route,",
+          "debut": 82.56,
+          "fin": 82.82
+        },
+        {
+          "mot": "et",
+          "debut": 83.32,
+          "fin": 83.36
+        },
+        {
+          "mot": "combien",
+          "debut": 83.36,
+          "fin": 83.68
+        },
+        {
+          "mot": "sur",
+          "debut": 83.68,
+          "fin": 83.92
+        },
+        {
+          "mot": "le",
+          "debut": 83.92,
+          "fin": 84.06
+        },
+        {
+          "mot": "tapis",
+          "debut": 84.06,
+          "fin": 84.38
+        },
+        {
+          "mot": "?",
+          "debut": 84.38,
+          "fin": 84.98
+        }
+      ]
+    },
+    {
+      "debut": 84.98,
+      "fin": 86.56,
+      "texte": "Si la réponse te gêne, c'est normal.",
+      "mots": [
+        {
+          "mot": "Si",
+          "debut": 84.98,
+          "fin": 85.12
+        },
+        {
+          "mot": "la",
+          "debut": 85.12,
+          "fin": 85.22
+        },
+        {
+          "mot": "réponse",
+          "debut": 85.22,
+          "fin": 85.46
+        },
+        {
+          "mot": "te",
+          "debut": 85.46,
+          "fin": 85.68
+        },
+        {
+          "mot": "gêne,",
+          "debut": 85.68,
+          "fin": 85.98
+        },
+        {
+          "mot": "c",
+          "debut": 86.16,
+          "fin": 86.28
+        },
+        {
+          "mot": "'est",
+          "debut": 86.28,
+          "fin": 86.34
+        },
+        {
+          "mot": "normal.",
+          "debut": 86.34,
+          "fin": 86.56
+        }
+      ]
+    },
+    {
+      "debut": 87.04,
+      "fin": 89.98,
+      "texte": "Mais il y a une raison pour laquelle on choisit presque toujours le tapis.",
+      "mots": [
+        {
+          "mot": "Mais",
+          "debut": 87.04,
+          "fin": 87.28
+        },
+        {
+          "mot": "il",
+          "debut": 87.28,
+          "fin": 87.38
+        },
+        {
+          "mot": "y",
+          "debut": 87.38,
+          "fin": 87.46
+        },
+        {
+          "mot": "a",
+          "debut": 87.46,
+          "fin": 87.46
+        },
+        {
+          "mot": "une",
+          "debut": 87.46,
+          "fin": 87.56
+        },
+        {
+          "mot": "raison",
+          "debut": 87.56,
+          "fin": 87.84
+        },
+        {
+          "mot": "pour",
+          "debut": 87.84,
+          "fin": 88.04
+        },
+        {
+          "mot": "laquelle",
+          "debut": 88.04,
+          "fin": 88.3
+        },
+        {
+          "mot": "on",
+          "debut": 88.3,
+          "fin": 88.44
+        },
+        {
+          "mot": "choisit",
+          "debut": 88.44,
+          "fin": 88.76
+        },
+        {
+          "mot": "presque",
+          "debut": 88.76,
+          "fin": 89.02
+        },
+        {
+          "mot": "toujours",
+          "debut": 89.02,
+          "fin": 89.42
+        },
+        {
+          "mot": "le",
+          "debut": 89.42,
+          "fin": 89.64
+        },
+        {
+          "mot": "tapis.",
+          "debut": 89.64,
+          "fin": 89.98
+        }
+      ]
+    },
+    {
+      "debut": 90.44,
+      "fin": 91.96,
+      "texte": "Et cette raison se trouve dans ta tête.",
+      "mots": [
+        {
+          "mot": "Et",
+          "debut": 90.44,
+          "fin": 90.44
+        },
+        {
+          "mot": "cette",
+          "debut": 90.44,
+          "fin": 90.6
+        },
+        {
+          "mot": "raison",
+          "debut": 90.6,
+          "fin": 90.94
+        },
+        {
+          "mot": "se",
+          "debut": 90.94,
+          "fin": 91.24
+        },
+        {
+          "mot": "trouve",
+          "debut": 91.24,
+          "fin": 91.48
+        },
+        {
+          "mot": "dans",
+          "debut": 91.48,
+          "fin": 91.62
+        },
+        {
+          "mot": "ta",
+          "debut": 91.62,
+          "fin": 91.76
+        },
+        {
+          "mot": "tête.",
+          "debut": 91.76,
+          "fin": 91.96
+        }
+      ]
+    }
+  ]
+}

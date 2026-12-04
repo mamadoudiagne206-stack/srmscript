@@ -1,0 +1,380 @@
+{
+  "duree": 14.681,
+  "mots": [
+    {
+      "i": 0,
+      "mot": "Cet",
+      "debut": 0.0,
+      "fin": 0.26,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 1,
+      "mot": "homme",
+      "debut": 0.26,
+      "fin": 0.44,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 2,
+      "mot": "travaille",
+      "debut": 0.44,
+      "fin": 0.74,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 3,
+      "mot": "toujours",
+      "debut": 0.74,
+      "fin": 1.24,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 4,
+      "mot": "dix",
+      "debut": 1.24,
+      "fin": 1.7,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 5,
+      "mot": "heures",
+      "debut": 1.7,
+      "fin": 1.88,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 6,
+      "mot": "par",
+      "debut": 1.88,
+      "fin": 2.06,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 7,
+      "mot": "jour.",
+      "debut": 2.06,
+      "fin": 2.34,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 8,
+      "mot": "Mais",
+      "debut": 2.78,
+      "fin": 2.96,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 9,
+      "mot": "cette",
+      "debut": 2.96,
+      "fin": 3.12,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 10,
+      "mot": "fois,",
+      "debut": 3.12,
+      "fin": 3.38,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 11,
+      "mot": "son",
+      "debut": 3.38,
+      "fin": 3.76,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 12,
+      "mot": "projet",
+      "debut": 3.76,
+      "fin": 4.1,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 13,
+      "mot": "avance",
+      "debut": 4.1,
+      "fin": 4.52,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 14,
+      "mot": "enfin.",
+      "debut": 4.52,
+      "fin": 4.92,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 15,
+      "mot": "Il",
+      "debut": 5.46,
+      "fin": 5.58,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 16,
+      "mot": "y",
+      "debut": 5.58,
+      "fin": 5.68,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 17,
+      "mot": "a",
+      "debut": 5.68,
+      "fin": 5.74,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 18,
+      "mot": "six",
+      "debut": 5.74,
+      "fin": 5.92,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 19,
+      "mot": "mois,",
+      "debut": 5.92,
+      "fin": 6.16,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 20,
+      "mot": "il",
+      "debut": 6.42,
+      "fin": 6.52,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 21,
+      "mot": "était",
+      "debut": 6.52,
+      "fin": 6.72,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 22,
+      "mot": "épuisé…",
+      "debut": 6.72,
+      "fin": 7.4,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 23,
+      "mot": "et",
+      "debut": 7.4,
+      "fin": 7.8,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 24,
+      "mot": "bloqué",
+      "debut": 7.8,
+      "fin": 8.26,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 25,
+      "mot": "au",
+      "debut": 8.26,
+      "fin": 8.44,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 26,
+      "mot": "même",
+      "debut": 8.44,
+      "fin": 8.66,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 27,
+      "mot": "endroit.",
+      "debut": 8.66,
+      "fin": 9.0,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 28,
+      "mot": "Ce",
+      "debut": 9.56,
+      "fin": 9.68,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 29,
+      "mot": "qui",
+      "debut": 9.68,
+      "fin": 9.82,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 30,
+      "mot": "a",
+      "debut": 9.82,
+      "fin": 9.92,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 31,
+      "mot": "changé ?",
+      "debut": 9.92,
+      "fin": 10.3,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 32,
+      "mot": "Une",
+      "debut": 10.68,
+      "fin": 10.86,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 33,
+      "mot": "seule",
+      "debut": 10.86,
+      "fin": 11.04,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 34,
+      "mot": "règle.",
+      "debut": 11.04,
+      "fin": 11.42,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 35,
+      "mot": "À",
+      "debut": 11.84,
+      "fin": 11.96,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 36,
+      "mot": "la",
+      "debut": 11.96,
+      "fin": 12.04,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 37,
+      "mot": "fin",
+      "debut": 12.04,
+      "fin": 12.24,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 38,
+      "mot": "de",
+      "debut": 12.24,
+      "fin": 12.32,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 39,
+      "mot": "cette",
+      "debut": 12.32,
+      "fin": 12.42,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 40,
+      "mot": "vidéo,",
+      "debut": 12.42,
+      "fin": 12.82,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 41,
+      "mot": "tu",
+      "debut": 13.12,
+      "fin": 13.18,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 42,
+      "mot": "sauras",
+      "debut": 13.18,
+      "fin": 13.42,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 43,
+      "mot": "l'appliquer",
+      "debut": 13.42,
+      "fin": 13.9,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "corrige"
+    },
+    {
+      "i": 44,
+      "mot": "dès",
+      "debut": 13.9,
+      "fin": 14.16,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    },
+    {
+      "i": 45,
+      "mot": "demain.",
+      "debut": 14.16,
+      "fin": 14.4,
+      "section": "Intro (0:00 – 0:10)",
+      "origine": "audio"
+    }
+  ],
+  "corrections": [
+    {
+      "whisper": "l 'appliquer",
+      "script": "l'appliquer"
+    }
+  ],
+  "mots_whisper_retires": []
+}

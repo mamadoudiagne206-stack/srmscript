@@ -1,0 +1,268 @@
+{
+  "duree": 14.681,
+  "segments": [
+    {
+      "debut": 0.0,
+      "fin": 4.92,
+      "texte": "Cet homme travaille toujours dix heures par jour, mais cette fois son projet avance enfin.",
+      "mots": [
+        {
+          "mot": "Cet",
+          "debut": 0.0,
+          "fin": 0.26
+        },
+        {
+          "mot": "homme",
+          "debut": 0.26,
+          "fin": 0.44
+        },
+        {
+          "mot": "travaille",
+          "debut": 0.44,
+          "fin": 0.74
+        },
+        {
+          "mot": "toujours",
+          "debut": 0.74,
+          "fin": 1.24
+        },
+        {
+          "mot": "dix",
+          "debut": 1.24,
+          "fin": 1.7
+        },
+        {
+          "mot": "heures",
+          "debut": 1.7,
+          "fin": 1.88
+        },
+        {
+          "mot": "par",
+          "debut": 1.88,
+          "fin": 2.06
+        },
+        {
+          "mot": "jour,",
+          "debut": 2.06,
+          "fin": 2.34
+        },
+        {
+          "mot": "mais",
+          "debut": 2.78,
+          "fin": 2.96
+        },
+        {
+          "mot": "cette",
+          "debut": 2.96,
+          "fin": 3.12
+        },
+        {
+          "mot": "fois",
+          "debut": 3.12,
+          "fin": 3.38
+        },
+        {
+          "mot": "son",
+          "debut": 3.38,
+          "fin": 3.76
+        },
+        {
+          "mot": "projet",
+          "debut": 3.76,
+          "fin": 4.1
+        },
+        {
+          "mot": "avance",
+          "debut": 4.1,
+          "fin": 4.52
+        },
+        {
+          "mot": "enfin.",
+          "debut": 4.52,
+          "fin": 4.92
+        }
+      ]
+    },
+    {
+      "debut": 5.46,
+      "fin": 11.04,
+      "texte": "Il y a six mois, il était épuisé et bloqué au même endroit, ce qui a changé, une seule",
+      "mots": [
+        {
+          "mot": "Il",
+          "debut": 5.46,
+          "fin": 5.58
+        },
+        {
+          "mot": "y",
+          "debut": 5.58,
+          "fin": 5.68
+        },
+        {
+          "mot": "a",
+          "debut": 5.68,
+          "fin": 5.74
+        },
+        {
+          "mot": "six",
+          "debut": 5.74,
+          "fin": 5.92
+        },
+        {
+          "mot": "mois,",
+          "debut": 5.92,
+          "fin": 6.16
+        },
+        {
+          "mot": "il",
+          "debut": 6.42,
+          "fin": 6.52
+        },
+        {
+          "mot": "était",
+          "debut": 6.52,
+          "fin": 6.72
+        },
+        {
+          "mot": "épuisé",
+          "debut": 6.72,
+          "fin": 7.4
+        },
+        {
+          "mot": "et",
+          "debut": 7.4,
+          "fin": 7.8
+        },
+        {
+          "mot": "bloqué",
+          "debut": 7.8,
+          "fin": 8.26
+        },
+        {
+          "mot": "au",
+          "debut": 8.26,
+          "fin": 8.44
+        },
+        {
+          "mot": "même",
+          "debut": 8.44,
+          "fin": 8.66
+        },
+        {
+          "mot": "endroit,",
+          "debut": 8.66,
+          "fin": 9.0
+        },
+        {
+          "mot": "ce",
+          "debut": 9.56,
+          "fin": 9.68
+        },
+        {
+          "mot": "qui",
+          "debut": 9.68,
+          "fin": 9.82
+        },
+        {
+          "mot": "a",
+          "debut": 9.82,
+          "fin": 9.92
+        },
+        {
+          "mot": "changé,",
+          "debut": 9.92,
+          "fin": 10.3
+        },
+        {
+          "mot": "une",
+          "debut": 10.68,
+          "fin": 10.86
+        },
+        {
+          "mot": "seule",
+          "debut": 10.86,
+          "fin": 11.04
+        }
+      ]
+    },
+    {
+      "debut": 11.04,
+      "fin": 11.42,
+      "texte": "règle.",
+      "mots": [
+        {
+          "mot": "règle.",
+          "debut": 11.04,
+          "fin": 11.42
+        }
+      ]
+    },
+    {
+      "debut": 11.84,
+      "fin": 14.4,
+      "texte": "A la fin de cette vidéo, tu sauras l'appliquer dès demain.",
+      "mots": [
+        {
+          "mot": "A",
+          "debut": 11.84,
+          "fin": 11.96
+        },
+        {
+          "mot": "la",
+          "debut": 11.96,
+          "fin": 12.04
+        },
+        {
+          "mot": "fin",
+          "debut": 12.04,
+          "fin": 12.24
+        },
+        {
+          "mot": "de",
+          "debut": 12.24,
+          "fin": 12.32
+        },
+        {
+          "mot": "cette",
+          "debut": 12.32,
+          "fin": 12.42
+        },
+        {
+          "mot": "vidéo,",
+          "debut": 12.42,
+          "fin": 12.82
+        },
+        {
+          "mot": "tu",
+          "debut": 13.12,
+          "fin": 13.18
+        },
+        {
+          "mot": "sauras",
+          "debut": 13.18,
+          "fin": 13.42
+        },
+        {
+          "mot": "l",
+          "debut": 13.42,
+          "fin": 13.54
+        },
+        {
+          "mot": "'appliquer",
+          "debut": 13.54,
+          "fin": 13.9
+        },
+        {
+          "mot": "dès",
+          "debut": 13.9,
+          "fin": 14.16
+        },
+        {
+          "mot": "demain.",
+          "debut": 14.16,
+          "fin": 14.4
+        }
+      ]
+    }
+  ]
+}

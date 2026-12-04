@@ -240,8 +240,8 @@ const POSES = {
     legL: { a: [62, 8] }, legR: { a: [-18, -34] },
   },
   tete_mains: {
-    label: 'Tête dans les mains', facing: 0, dy: 8,
-    armL: { t: [141, 194], bend: -1 }, armR: { t: [259, 194], bend: 1 },
+    label: 'Tête dans les mains', facing: 0, dy: 10,
+    armL: { t: [146, 192], bend: -1, s1: 0.36, front: true }, armR: { t: [254, 192], bend: 1, s1: 0.36, front: true },
     legL: { a: [-6, -3] }, legR: { a: [6, 3] },
   },
   doigt: {
@@ -263,18 +263,19 @@ const POSES = {
 
 // ───────────── membres ─────────────
 function solveArm(S, spec) {
+  const l1 = L1 * (spec.s1 ?? 1), l2 = L2;          // s1 < 1 : haut du bras raccourci (coude ramené vers le spectateur)
   if (spec.a) {
     const [a1, a2] = spec.a;
-    const d1 = dir(a1), E = [S[0] + d1[0] * L1, S[1] + d1[1] * L1];
+    const d1 = dir(a1), E = [S[0] + d1[0] * l1, S[1] + d1[1] * l1];
     const d2 = dir(a2);
-    return { pts: [S, E, [E[0] + d2[0] * L2, E[1] + d2[1] * L2]], ang: a2 };
+    return { pts: [S, E, [E[0] + d2[0] * l2, E[1] + d2[1] * l2]], ang: a2 };
   }
   const dx = spec.t[0] - S[0], dy = spec.t[1] - S[1];
   const raw = Math.hypot(dx, dy);
-  const d = Math.min(Math.max(raw, Math.abs(L1 - L2) + 0.5), L1 + L2 - 0.5);
+  const d = Math.min(Math.max(raw, Math.abs(l1 - l2) + 0.5), l1 + l2 - 0.5);
   const ux = dx / raw, uy = dy / raw;
-  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
-  const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
   const px = S[0] + ux * a, py = S[1] + uy * a;
   const sign = spec.bend ?? 1;
   const E = [px + sign * -uy * h, py + sign * ux * h];

@@ -1,0 +1,2428 @@
+{
+  "duree": 92.291,
+  "mots": [
+    {
+      "i": 0,
+      "mot": "Cet",
+      "debut": 0.0,
+      "fin": 0.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 1,
+      "mot": "homme",
+      "debut": 0.22,
+      "fin": 0.42,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 2,
+      "mot": "s'appelle",
+      "debut": 0.42,
+      "fin": 0.74,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 3,
+      "mot": "Moussa.",
+      "debut": 0.74,
+      "fin": 1.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 4,
+      "mot": "Il",
+      "debut": 1.5,
+      "fin": 1.66,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 5,
+      "mot": "a",
+      "debut": 1.66,
+      "fin": 1.76,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 6,
+      "mot": "vingt-neuf",
+      "debut": 1.76,
+      "fin": 2.06,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 7,
+      "mot": "ans.",
+      "debut": 2.06,
+      "fin": 2.34,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 8,
+      "mot": "Il",
+      "debut": 2.74,
+      "fin": 2.84,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 9,
+      "mot": "se",
+      "debut": 2.84,
+      "fin": 3.0,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 10,
+      "mot": "lève",
+      "debut": 3.0,
+      "fin": 3.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 11,
+      "mot": "tôt,",
+      "debut": 3.16,
+      "fin": 3.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 12,
+      "mot": "il",
+      "debut": 3.8,
+      "fin": 3.82,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 13,
+      "mot": "part",
+      "debut": 3.82,
+      "fin": 4.0,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 14,
+      "mot": "travailler,",
+      "debut": 4.0,
+      "fin": 4.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 15,
+      "mot": "il",
+      "debut": 4.92,
+      "fin": 4.94,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 16,
+      "mot": "rentre",
+      "debut": 4.94,
+      "fin": 5.2,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 17,
+      "mot": "tard.",
+      "debut": 5.2,
+      "fin": 5.5,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 18,
+      "mot": "Le",
+      "debut": 6.16,
+      "fin": 6.26,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 19,
+      "mot": "soir,",
+      "debut": 6.26,
+      "fin": 6.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 20,
+      "mot": "il",
+      "debut": 6.82,
+      "fin": 6.9,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 21,
+      "mot": "répond",
+      "debut": 6.9,
+      "fin": 7.18,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 22,
+      "mot": "aux",
+      "debut": 7.18,
+      "fin": 7.289,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 23,
+      "mot": "messages,",
+      "debut": 7.289,
+      "fin": 7.58,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 24,
+      "mot": "il",
+      "debut": 8.04,
+      "fin": 8.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 25,
+      "mot": "aide",
+      "debut": 8.1,
+      "fin": 8.24,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 26,
+      "mot": "à",
+      "debut": 8.24,
+      "fin": 8.32,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 27,
+      "mot": "la",
+      "debut": 8.32,
+      "fin": 8.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 28,
+      "mot": "maison,",
+      "debut": 8.4,
+      "fin": 8.66,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 29,
+      "mot": "il",
+      "debut": 9.02,
+      "fin": 9.06,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 30,
+      "mot": "règle",
+      "debut": 9.06,
+      "fin": 9.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 31,
+      "mot": "des",
+      "debut": 9.28,
+      "fin": 9.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 32,
+      "mot": "petits",
+      "debut": 9.46,
+      "fin": 9.66,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 33,
+      "mot": "problèmes.",
+      "debut": 9.66,
+      "fin": 10.02,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 34,
+      "mot": "Quand",
+      "debut": 10.68,
+      "fin": 10.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 35,
+      "mot": "il",
+      "debut": 10.78,
+      "fin": 10.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 36,
+      "mot": "se",
+      "debut": 10.92,
+      "fin": 11.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 37,
+      "mot": "couche,",
+      "debut": 11.1,
+      "fin": 11.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 38,
+      "mot": "il",
+      "debut": 11.76,
+      "fin": 11.84,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 39,
+      "mot": "est",
+      "debut": 11.84,
+      "fin": 11.94,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 40,
+      "mot": "vidé.",
+      "debut": 11.94,
+      "fin": 12.26,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 41,
+      "mot": "Et",
+      "debut": 12.98,
+      "fin": 13.08,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 42,
+      "mot": "pourtant,",
+      "debut": 13.08,
+      "fin": 13.36,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 43,
+      "mot": "une",
+      "debut": 13.88,
+      "fin": 13.98,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 44,
+      "mot": "question",
+      "debut": 13.98,
+      "fin": 14.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 45,
+      "mot": "le",
+      "debut": 14.28,
+      "fin": 14.5,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 46,
+      "mot": "réveille",
+      "debut": 14.5,
+      "fin": 14.74,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 47,
+      "mot": "parfois",
+      "debut": 14.74,
+      "fin": 15.02,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 48,
+      "mot": "la",
+      "debut": 15.02,
+      "fin": 15.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 49,
+      "mot": "nuit :",
+      "debut": 15.22,
+      "fin": 15.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 50,
+      "mot": "« Qu'est-ce",
+      "debut": 16.0,
+      "fin": 16.32,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 51,
+      "mot": "que",
+      "debut": 16.32,
+      "fin": 16.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 52,
+      "mot": "j'ai",
+      "debut": 16.4,
+      "fin": 16.52,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 53,
+      "mot": "construit",
+      "debut": 16.52,
+      "fin": 17.0,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 54,
+      "mot": "cette",
+      "debut": 17.0,
+      "fin": 17.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 55,
+      "mot": "année ? »",
+      "debut": 17.16,
+      "fin": 17.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 56,
+      "mot": "La",
+      "debut": 18.14,
+      "fin": 18.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 57,
+      "mot": "réponse",
+      "debut": 18.28,
+      "fin": 18.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 58,
+      "mot": "lui",
+      "debut": 18.56,
+      "fin": 18.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 59,
+      "mot": "fait",
+      "debut": 18.78,
+      "fin": 18.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 60,
+      "mot": "peur.",
+      "debut": 18.92,
+      "fin": 19.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 61,
+      "mot": "Rien.",
+      "debut": 19.78,
+      "fin": 20.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 62,
+      "mot": "Le",
+      "debut": 20.66,
+      "fin": 20.86,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 63,
+      "mot": "même",
+      "debut": 20.86,
+      "fin": 21.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 64,
+      "mot": "salaire.",
+      "debut": 21.1,
+      "fin": 21.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 65,
+      "mot": "Le",
+      "debut": 22.02,
+      "fin": 22.18,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 66,
+      "mot": "même",
+      "debut": 22.18,
+      "fin": 22.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 67,
+      "mot": "projet",
+      "debut": 22.4,
+      "fin": 22.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 68,
+      "mot": "qui",
+      "debut": 22.72,
+      "fin": 22.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 69,
+      "mot": "dort",
+      "debut": 22.92,
+      "fin": 23.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 70,
+      "mot": "dans",
+      "debut": 23.1,
+      "fin": 23.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 71,
+      "mot": "un",
+      "debut": 23.28,
+      "fin": 23.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 72,
+      "mot": "carnet.",
+      "debut": 23.4,
+      "fin": 23.74,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 73,
+      "mot": "Les",
+      "debut": 24.16,
+      "fin": 24.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 74,
+      "mot": "mêmes",
+      "debut": 24.28,
+      "fin": 24.52,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 75,
+      "mot": "rêves",
+      "debut": 24.52,
+      "fin": 24.86,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 76,
+      "mot": "qu'il",
+      "debut": 24.86,
+      "fin": 25.04,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 77,
+      "mot": "y",
+      "debut": 25.04,
+      "fin": 25.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 78,
+      "mot": "a",
+      "debut": 25.16,
+      "fin": 25.18,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 79,
+      "mot": "trois",
+      "debut": 25.18,
+      "fin": 25.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 80,
+      "mot": "ans.",
+      "debut": 25.4,
+      "fin": 25.64,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 81,
+      "mot": "Moussa",
+      "debut": 26.34,
+      "fin": 26.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 82,
+      "mot": "fait",
+      "debut": 26.78,
+      "fin": 26.96,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 83,
+      "mot": "l'erreur",
+      "debut": 26.96,
+      "fin": 27.3,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 84,
+      "mot": "que",
+      "debut": 27.3,
+      "fin": 27.42,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 85,
+      "mot": "fait",
+      "debut": 27.42,
+      "fin": 27.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 86,
+      "mot": "presque",
+      "debut": 27.56,
+      "fin": 27.82,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 87,
+      "mot": "tout",
+      "debut": 27.82,
+      "fin": 28.12,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 88,
+      "mot": "le",
+      "debut": 28.12,
+      "fin": 28.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 89,
+      "mot": "monde.",
+      "debut": 28.22,
+      "fin": 28.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 90,
+      "mot": "Il",
+      "debut": 28.82,
+      "fin": 28.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 91,
+      "mot": "croit",
+      "debut": 28.92,
+      "fin": 29.18,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 92,
+      "mot": "que",
+      "debut": 29.18,
+      "fin": 29.26,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 93,
+      "mot": "la",
+      "debut": 29.26,
+      "fin": 29.38,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 94,
+      "mot": "fatigue",
+      "debut": 29.38,
+      "fin": 29.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 95,
+      "mot": "est",
+      "debut": 29.72,
+      "fin": 30.04,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 96,
+      "mot": "une",
+      "debut": 30.04,
+      "fin": 30.2,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 97,
+      "mot": "preuve",
+      "debut": 30.2,
+      "fin": 30.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 98,
+      "mot": "de",
+      "debut": 30.48,
+      "fin": 30.6,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 99,
+      "mot": "progrès.",
+      "debut": 30.6,
+      "fin": 31.04,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 100,
+      "mot": "Il",
+      "debut": 31.48,
+      "fin": 31.6,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 101,
+      "mot": "se",
+      "debut": 31.6,
+      "fin": 31.76,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 102,
+      "mot": "dit :",
+      "debut": 31.76,
+      "fin": 31.94,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 103,
+      "mot": "« Je",
+      "debut": 32.42,
+      "fin": 32.5,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 104,
+      "mot": "suis",
+      "debut": 32.5,
+      "fin": 32.66,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 105,
+      "mot": "épuisé,",
+      "debut": 32.66,
+      "fin": 33.2,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 106,
+      "mot": "donc",
+      "debut": 33.48,
+      "fin": 33.62,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 107,
+      "mot": "je",
+      "debut": 33.62,
+      "fin": 33.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 108,
+      "mot": "travaille",
+      "debut": 33.78,
+      "fin": 34.0,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 109,
+      "mot": "dur,",
+      "debut": 34.0,
+      "fin": 34.32,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 110,
+      "mot": "donc",
+      "debut": 34.64,
+      "fin": 34.8,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 111,
+      "mot": "j'avance. »",
+      "debut": 34.8,
+      "fin": 35.513,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 112,
+      "mot": "C'est",
+      "debut": 35.513,
+      "fin": 35.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 113,
+      "mot": "faux.",
+      "debut": 35.92,
+      "fin": 36.2,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 114,
+      "mot": "Et",
+      "debut": 36.6,
+      "fin": 36.76,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 115,
+      "mot": "c'est",
+      "debut": 36.76,
+      "fin": 36.9,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 116,
+      "mot": "cette",
+      "debut": 36.9,
+      "fin": 37.14,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 117,
+      "mot": "idée",
+      "debut": 37.14,
+      "fin": 37.36,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 118,
+      "mot": "qui",
+      "debut": 37.36,
+      "fin": 37.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 119,
+      "mot": "le",
+      "debut": 37.48,
+      "fin": 37.62,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 120,
+      "mot": "garde",
+      "debut": 37.62,
+      "fin": 37.82,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 121,
+      "mot": "bloqué.",
+      "debut": 37.82,
+      "fin": 38.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 122,
+      "mot": "Imagine",
+      "debut": 39.0,
+      "fin": 39.38,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 123,
+      "mot": "un",
+      "debut": 39.38,
+      "fin": 39.64,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 124,
+      "mot": "homme",
+      "debut": 39.64,
+      "fin": 39.82,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 125,
+      "mot": "sur",
+      "debut": 39.82,
+      "fin": 40.02,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 126,
+      "mot": "un",
+      "debut": 40.02,
+      "fin": 40.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 127,
+      "mot": "tapis",
+      "debut": 40.16,
+      "fin": 40.36,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 128,
+      "mot": "de",
+      "debut": 40.36,
+      "fin": 40.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 129,
+      "mot": "course.",
+      "debut": 40.48,
+      "fin": 40.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 130,
+      "mot": "Il",
+      "debut": 41.12,
+      "fin": 41.26,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 131,
+      "mot": "court",
+      "debut": 41.26,
+      "fin": 41.5,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 132,
+      "mot": "pendant",
+      "debut": 41.5,
+      "fin": 41.74,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 133,
+      "mot": "une",
+      "debut": 41.74,
+      "fin": 42.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 134,
+      "mot": "heure.",
+      "debut": 42.1,
+      "fin": 42.38,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 135,
+      "mot": "Il",
+      "debut": 42.6,
+      "fin": 42.68,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 136,
+      "mot": "transpire.",
+      "debut": 42.68,
+      "fin": 43.34,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 137,
+      "mot": "Son",
+      "debut": 43.58,
+      "fin": 43.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 138,
+      "mot": "cœur",
+      "debut": 43.72,
+      "fin": 43.96,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 139,
+      "mot": "bat",
+      "debut": 43.96,
+      "fin": 44.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 140,
+      "mot": "fort.",
+      "debut": 44.16,
+      "fin": 44.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 141,
+      "mot": "Ses",
+      "debut": 44.82,
+      "fin": 44.94,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 142,
+      "mot": "jambes",
+      "debut": 44.94,
+      "fin": 45.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 143,
+      "mot": "brûlent.",
+      "debut": 45.22,
+      "fin": 45.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 144,
+      "mot": "Quand",
+      "debut": 46.16,
+      "fin": 46.32,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 145,
+      "mot": "il",
+      "debut": 46.32,
+      "fin": 46.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 146,
+      "mot": "s'arrête,",
+      "debut": 46.46,
+      "fin": 46.88,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 147,
+      "mot": "il",
+      "debut": 47.22,
+      "fin": 47.32,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 148,
+      "mot": "est",
+      "debut": 47.32,
+      "fin": 47.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 149,
+      "mot": "aussi",
+      "debut": 47.44,
+      "fin": 47.7,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 150,
+      "mot": "fatigué",
+      "debut": 47.7,
+      "fin": 48.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 151,
+      "mot": "que",
+      "debut": 48.22,
+      "fin": 48.3,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 152,
+      "mot": "s'il",
+      "debut": 48.3,
+      "fin": 48.5,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 153,
+      "mot": "avait",
+      "debut": 48.5,
+      "fin": 48.68,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 154,
+      "mot": "couru",
+      "debut": 48.68,
+      "fin": 48.98,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 155,
+      "mot": "dix",
+      "debut": 48.98,
+      "fin": 49.209,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 156,
+      "mot": "kilomètres.",
+      "debut": 49.209,
+      "fin": 49.974,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 157,
+      "mot": "Mais",
+      "debut": 49.974,
+      "fin": 50.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 158,
+      "mot": "regarde",
+      "debut": 50.28,
+      "fin": 50.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 159,
+      "mot": "où",
+      "debut": 50.48,
+      "fin": 50.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 160,
+      "mot": "il",
+      "debut": 50.72,
+      "fin": 50.82,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 161,
+      "mot": "est.",
+      "debut": 50.82,
+      "fin": 50.94,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 162,
+      "mot": "Exactement",
+      "debut": 51.32,
+      "fin": 51.86,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 163,
+      "mot": "au",
+      "debut": 51.86,
+      "fin": 52.32,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 164,
+      "mot": "même",
+      "debut": 52.32,
+      "fin": 52.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 165,
+      "mot": "endroit",
+      "debut": 52.56,
+      "fin": 52.88,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 166,
+      "mot": "qu'au",
+      "debut": 52.88,
+      "fin": 53.08,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 167,
+      "mot": "départ.",
+      "debut": 53.08,
+      "fin": 53.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 168,
+      "mot": "C'est",
+      "debut": 53.28,
+      "fin": 54.18,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 169,
+      "mot": "la",
+      "debut": 54.18,
+      "fin": 54.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 170,
+      "mot": "vie",
+      "debut": 54.28,
+      "fin": 54.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 171,
+      "mot": "de",
+      "debut": 54.44,
+      "fin": 54.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 172,
+      "mot": "Moussa.",
+      "debut": 54.56,
+      "fin": 54.9,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 173,
+      "mot": "Et",
+      "debut": 55.2,
+      "fin": 55.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 174,
+      "mot": "c'est",
+      "debut": 55.4,
+      "fin": 55.547,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 175,
+      "mot": "peut-être",
+      "debut": 55.547,
+      "fin": 55.84,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 176,
+      "mot": "la",
+      "debut": 55.84,
+      "fin": 56.0,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 177,
+      "mot": "tienne.",
+      "debut": 56.0,
+      "fin": 56.38,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 178,
+      "mot": "Être",
+      "debut": 57.08,
+      "fin": 57.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 179,
+      "mot": "occupé,",
+      "debut": 57.28,
+      "fin": 57.74,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 180,
+      "mot": "c'est",
+      "debut": 58.02,
+      "fin": 58.12,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 181,
+      "mot": "courir",
+      "debut": 58.12,
+      "fin": 58.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 182,
+      "mot": "sur",
+      "debut": 58.44,
+      "fin": 58.64,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 183,
+      "mot": "le",
+      "debut": 58.64,
+      "fin": 58.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 184,
+      "mot": "tapis.",
+      "debut": 58.78,
+      "fin": 59.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 185,
+      "mot": "Avancer,",
+      "debut": 59.54,
+      "fin": 60.138,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 186,
+      "mot": "c'est",
+      "debut": 60.138,
+      "fin": 60.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 187,
+      "mot": "courir",
+      "debut": 60.48,
+      "fin": 60.76,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 188,
+      "mot": "sur",
+      "debut": 60.76,
+      "fin": 60.98,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 189,
+      "mot": "une",
+      "debut": 60.98,
+      "fin": 61.12,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 190,
+      "mot": "vraie",
+      "debut": 61.12,
+      "fin": 61.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 191,
+      "mot": "route,",
+      "debut": 61.4,
+      "fin": 61.64,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 192,
+      "mot": "vers",
+      "debut": 61.88,
+      "fin": 62.02,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 193,
+      "mot": "un",
+      "debut": 62.02,
+      "fin": 62.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 194,
+      "mot": "endroit",
+      "debut": 62.16,
+      "fin": 62.42,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 195,
+      "mot": "précis.",
+      "debut": 62.42,
+      "fin": 62.84,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 196,
+      "mot": "Les",
+      "debut": 63.42,
+      "fin": 63.54,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 197,
+      "mot": "deux",
+      "debut": 63.54,
+      "fin": 63.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 198,
+      "mot": "fatiguent",
+      "debut": 63.78,
+      "fin": 64.16,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 199,
+      "mot": "autant.",
+      "debut": 64.16,
+      "fin": 64.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 200,
+      "mot": "Un",
+      "debut": 64.9,
+      "fin": 65.06,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 201,
+      "mot": "seul",
+      "debut": 65.06,
+      "fin": 65.38,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 202,
+      "mot": "te",
+      "debut": 65.38,
+      "fin": 65.64,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 203,
+      "mot": "mène",
+      "debut": 65.64,
+      "fin": 65.8,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 204,
+      "mot": "quelque",
+      "debut": 65.8,
+      "fin": 66.0,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 205,
+      "mot": "part.",
+      "debut": 66.0,
+      "fin": 66.36,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 206,
+      "mot": "La",
+      "debut": 66.96,
+      "fin": 67.12,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 207,
+      "mot": "vérité",
+      "debut": 67.12,
+      "fin": 67.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 208,
+      "mot": "brutale,",
+      "debut": 67.48,
+      "fin": 68.0,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 209,
+      "mot": "la",
+      "debut": 68.2,
+      "fin": 68.3,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 210,
+      "mot": "voici :",
+      "debut": 68.3,
+      "fin": 68.62,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 211,
+      "mot": "tu",
+      "debut": 69.2,
+      "fin": 69.3,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 212,
+      "mot": "peux",
+      "debut": 69.3,
+      "fin": 69.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 213,
+      "mot": "travailler",
+      "debut": 69.44,
+      "fin": 69.74,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 214,
+      "mot": "dur",
+      "debut": 69.74,
+      "fin": 70.04,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 215,
+      "mot": "pendant",
+      "debut": 70.04,
+      "fin": 70.34,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 216,
+      "mot": "dix",
+      "debut": 70.34,
+      "fin": 70.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 217,
+      "mot": "ans",
+      "debut": 70.72,
+      "fin": 70.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 218,
+      "mot": "et",
+      "debut": 70.92,
+      "fin": 71.1,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 219,
+      "mot": "rester",
+      "debut": 71.1,
+      "fin": 71.34,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 220,
+      "mot": "exactement",
+      "debut": 71.34,
+      "fin": 72.02,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 221,
+      "mot": "où",
+      "debut": 72.02,
+      "fin": 72.42,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 222,
+      "mot": "tu",
+      "debut": 72.42,
+      "fin": 72.54,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 223,
+      "mot": "es.",
+      "debut": 72.54,
+      "fin": 72.68,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 224,
+      "mot": "Pas",
+      "debut": 73.16,
+      "fin": 73.26,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 225,
+      "mot": "parce",
+      "debut": 73.26,
+      "fin": 73.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 226,
+      "mot": "que",
+      "debut": 73.46,
+      "fin": 73.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 227,
+      "mot": "tu",
+      "debut": 73.56,
+      "fin": 73.68,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 228,
+      "mot": "es",
+      "debut": 73.68,
+      "fin": 73.76,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 229,
+      "mot": "paresseux.",
+      "debut": 73.76,
+      "fin": 74.24,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 230,
+      "mot": "Parce",
+      "debut": 74.5,
+      "fin": 74.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 231,
+      "mot": "que",
+      "debut": 74.72,
+      "fin": 74.88,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 232,
+      "mot": "tout",
+      "debut": 74.88,
+      "fin": 75.12,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 233,
+      "mot": "ton",
+      "debut": 75.12,
+      "fin": 75.3,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 234,
+      "mot": "effort",
+      "debut": 75.3,
+      "fin": 75.58,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 235,
+      "mot": "part",
+      "debut": 75.58,
+      "fin": 75.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 236,
+      "mot": "dans",
+      "debut": 75.92,
+      "fin": 76.06,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 237,
+      "mot": "des",
+      "debut": 76.06,
+      "fin": 76.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 238,
+      "mot": "choses",
+      "debut": 76.22,
+      "fin": 76.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 239,
+      "mot": "qui",
+      "debut": 76.44,
+      "fin": 76.6,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 240,
+      "mot": "ne",
+      "debut": 76.6,
+      "fin": 76.72,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 241,
+      "mot": "déplacent",
+      "debut": 76.72,
+      "fin": 77.12,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 242,
+      "mot": "rien.",
+      "debut": 77.12,
+      "fin": 77.4,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 243,
+      "mot": "Alors",
+      "debut": 78.06,
+      "fin": 78.32,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 244,
+      "mot": "pose-toi",
+      "debut": 78.32,
+      "fin": 78.78,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 245,
+      "mot": "une",
+      "debut": 78.78,
+      "fin": 78.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 246,
+      "mot": "question",
+      "debut": 78.92,
+      "fin": 79.18,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 247,
+      "mot": "honnête.",
+      "debut": 79.18,
+      "fin": 79.6,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 248,
+      "mot": "Aujourd'hui,",
+      "debut": 79.6,
+      "fin": 80.64,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 249,
+      "mot": "combien",
+      "debut": 81.0,
+      "fin": 81.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 250,
+      "mot": "de",
+      "debut": 81.28,
+      "fin": 81.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 251,
+      "mot": "minutes",
+      "debut": 81.46,
+      "fin": 81.7,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 252,
+      "mot": "as-tu",
+      "debut": 81.7,
+      "fin": 81.875,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 253,
+      "mot": "passées",
+      "debut": 81.875,
+      "fin": 82.18,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 254,
+      "mot": "sur",
+      "debut": 82.18,
+      "fin": 82.42,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 255,
+      "mot": "la",
+      "debut": 82.42,
+      "fin": 82.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 256,
+      "mot": "route…",
+      "debut": 82.56,
+      "fin": 82.82,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 257,
+      "mot": "et",
+      "debut": 83.32,
+      "fin": 83.36,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 258,
+      "mot": "combien",
+      "debut": 83.36,
+      "fin": 83.68,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 259,
+      "mot": "sur",
+      "debut": 83.68,
+      "fin": 83.92,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 260,
+      "mot": "le",
+      "debut": 83.92,
+      "fin": 84.06,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 261,
+      "mot": "tapis ?",
+      "debut": 84.06,
+      "fin": 84.38,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 262,
+      "mot": "Si",
+      "debut": 84.98,
+      "fin": 85.12,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 263,
+      "mot": "la",
+      "debut": 85.12,
+      "fin": 85.22,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 264,
+      "mot": "réponse",
+      "debut": 85.22,
+      "fin": 85.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 265,
+      "mot": "te",
+      "debut": 85.46,
+      "fin": 85.68,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 266,
+      "mot": "gêne,",
+      "debut": 85.68,
+      "fin": 85.98,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 267,
+      "mot": "c'est",
+      "debut": 86.16,
+      "fin": 86.34,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "corrige"
+    },
+    {
+      "i": 268,
+      "mot": "normal.",
+      "debut": 86.34,
+      "fin": 86.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 269,
+      "mot": "Mais",
+      "debut": 87.04,
+      "fin": 87.28,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 270,
+      "mot": "il",
+      "debut": 87.28,
+      "fin": 87.38,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 271,
+      "mot": "y",
+      "debut": 87.38,
+      "fin": 87.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 272,
+      "mot": "a",
+      "debut": 87.46,
+      "fin": 87.46,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 273,
+      "mot": "une",
+      "debut": 87.46,
+      "fin": 87.56,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 274,
+      "mot": "raison",
+      "debut": 87.56,
+      "fin": 87.84,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 275,
+      "mot": "pour",
+      "debut": 87.84,
+      "fin": 88.04,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 276,
+      "mot": "laquelle",
+      "debut": 88.04,
+      "fin": 88.3,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 277,
+      "mot": "on",
+      "debut": 88.3,
+      "fin": 88.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 278,
+      "mot": "choisit",
+      "debut": 88.44,
+      "fin": 88.76,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 279,
+      "mot": "presque",
+      "debut": 88.76,
+      "fin": 89.02,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 280,
+      "mot": "toujours",
+      "debut": 89.02,
+      "fin": 89.42,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 281,
+      "mot": "le",
+      "debut": 89.42,
+      "fin": 89.64,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 282,
+      "mot": "tapis.",
+      "debut": 89.64,
+      "fin": 89.98,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 283,
+      "mot": "Et",
+      "debut": 90.44,
+      "fin": 90.44,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 284,
+      "mot": "cette",
+      "debut": 90.44,
+      "fin": 90.6,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 285,
+      "mot": "raison",
+      "debut": 90.6,
+      "fin": 90.94,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 286,
+      "mot": "se",
+      "debut": 90.94,
+      "fin": 91.24,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 287,
+      "mot": "trouve",
+      "debut": 91.24,
+      "fin": 91.48,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 288,
+      "mot": "dans",
+      "debut": 91.48,
+      "fin": 91.62,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 289,
+      "mot": "ta",
+      "debut": 91.62,
+      "fin": 91.76,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    },
+    {
+      "i": 290,
+      "mot": "tête.",
+      "debut": 91.76,
+      "fin": 91.96,
+      "section": "Partie 1 – L'erreur : confondre être occupé et avancer",
+      "origine": "audio"
+    }
+  ],
+  "corrections": [
+    {
+      "whisper": "s 'appelle",
+      "script": "s'appelle"
+    },
+    {
+      "whisper": "29",
+      "script": "vingt-neuf"
+    },
+    {
+      "whisper": "au message,",
+      "script": "aux messages,"
+    },
+    {
+      "whisper": "Qu 'est -ce",
+      "script": "« Qu'est-ce"
+    },
+    {
+      "whisper": "j 'ai",
+      "script": "j'ai"
+    },
+    {
+      "whisper": "qu 'il",
+      "script": "qu'il"
+    },
+    {
+      "whisper": "l 'erreur",
+      "script": "l'erreur"
+    },
+    {
+      "whisper": "j 'avance. C 'est",
+      "script": "j'avance. » C'est"
+    },
+    {
+      "whisper": "c 'est",
+      "script": "c'est"
+    },
+    {
+      "whisper": "barre",
+      "script": "bat"
+    },
+    {
+      "whisper": "s 'arrête,",
+      "script": "s'arrête,"
+    },
+    {
+      "whisper": "s 'il",
+      "script": "s'il"
+    },
+    {
+      "whisper": "10 km. Ne",
+      "script": "dix kilomètres. Mais"
+    },
+    {
+      "whisper": "qu 'au",
+      "script": "qu'au"
+    },
+    {
+      "whisper": "C 'est",
+      "script": "C'est"
+    },
+    {
+      "whisper": "c 'est peut -être",
+      "script": "c'est peut-être"
+    },
+    {
+      "whisper": "c 'est",
+      "script": "c'est"
+    },
+    {
+      "whisper": "Avancé, c 'est",
+      "script": "Avancer, c'est"
+    },
+    {
+      "whisper": "10",
+      "script": "dix"
+    },
+    {
+      "whisper": "pose -toi",
+      "script": "pose-toi"
+    },
+    {
+      "whisper": "Aujourd 'hui,",
+      "script": "Aujourd'hui,"
+    },
+    {
+      "whisper": "as -tu passé",
+      "script": "as-tu passées"
+    },
+    {
+      "whisper": "c 'est",
+      "script": "c'est"
+    }
+  ],
+  "mots_whisper_retires": []
+}

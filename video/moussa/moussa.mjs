@@ -32,11 +32,11 @@ const bbox = (pts, pad = 0) => {
 const SKIN = '#F3EEE3';
 const INK = '#2E2A28';
 const L1 = 62, L2 = 58;          // bras : haut / avant-bras
-const T1 = 93, T2 = 98;          // jambe : cuisse / mollet
-const SH_L = [154, 228], SH_R = [246, 228];
+const T1 = 78, T2 = 82;          // jambe : cuisse / mollet (courte, comme la référence)
+const SH_L = [150, 228], SH_R = [250, 228];
 const HIP_L = [179, 338], HIP_R = [221, 338];
-const TORSO = 'M150,232 Q150,198 188,198 L212,198 Q250,198 250,232 L245,332 Q244,352 222,352 L178,352 Q156,352 155,332 Z';
-const TB = [150, 198, 250, 352];       // boîte du torse (dégradé)
+const TORSO = 'M142,232 Q142,198 184,198 L216,198 Q258,198 258,232 L252,332 Q251,352 226,352 L174,352 Q149,352 148,332 Z';
+const TB = [142, 198, 258, 352];       // boîte du torse (dégradé)
 const HB = [138, 88, 262, 212];        // boîte de la tête (dégradé)
 const HEAD = [200, 150, 62];
 
@@ -72,36 +72,34 @@ const OUTFITS = {
   },
   office: {
     label: 'Employé de bureau',
-    sleeves: { color: '#9EC9E6', frac: 0.62 },
+    sleeves: { color: '#C4DAE9', frac: 0.62 },
     legs: { color: '#7C838D', frac: 0.95 },
     shoes: { kind: 'shoe', color: '#2A2D35', sole: '#15161B' },
     torso: (c) => `
-      <rect x="140" y="190" width="120" height="170" fill="${c.f('#9EC9E6', TB)}"/>
+      <rect x="140" y="190" width="120" height="170" fill="${c.f('#C4DAE9', TB)}"/>
       <rect x="140" y="336" width="120" height="16" fill="#2B2E35"/>
       <rect x="191" y="338" width="18" height="12" rx="2.5" fill="#CDB46B"/>
       <path d="M196,226 L204,226 L210,312 L200,324 L190,312 Z" fill="${c.f(NAVY, TB)}"/>
       <path d="M192,214 L208,214 L205,230 L195,230 Z" fill="${c.f(mix(NAVY, '#ffffff', 0.12), TB)}"/>
-      <path d="M214,204 L227,262" stroke="#1F5F6B" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <rect x="214" y="260" width="28" height="36" rx="5" fill="#FBF8F1" stroke="#D2CCBB" stroke-width="1.5"/>
-      <rect x="224" y="256" width="8" height="7" rx="2" fill="#9AA0A6"/>
-      <circle cx="228" cy="272" r="5.5" fill="#1F5F6B"/>
-      <rect x="219" y="281" width="18" height="3" rx="1.5" fill="#9AA0A6"/>
-      <rect x="219" y="287" width="11" height="3" rx="1.5" fill="#9AA0A6"/>`,
+      <rect x="213" y="254" width="24" height="17" rx="2.5" fill="#FBF8F1" stroke="#D2CCBB" stroke-width="1.2"/>
+      <rect x="217" y="259" width="16" height="4.5" rx="1" fill="#D9473A"/>
+      <rect x="217" y="265" width="10" height="2.2" rx="1" fill="#9AA0A6"/>`,
     over: (c) => `
-      <path d="M174,202 L200,214 L192,240 L168,222 Z" fill="${c.f('#EAF3F9', TB)}"/>
-      <path d="M226,202 L200,214 L208,240 L232,222 Z" fill="${c.f('#DDEAF3', TB)}"/>`,
+      <path d="M174,202 L200,214 L192,240 L168,222 Z" fill="${c.f('#FFFFFF', TB)}"/>
+      <path d="M226,202 L200,214 L208,240 L232,222 Z" fill="${c.f('#F1F6FA', TB)}"/>`,
   },
   sport: {
     label: 'Sportif',
-    sleeves: { color: '#F08A24', frac: 0.34 },
-    legs: { color: '#1E5B3D', frac: 0.52, width: 47 },
+    sleeves: { color: '#EBA03E', frac: 0.34 },
+    legs: { color: '#1E5B3D', frac: 0.52, width: 44 },
     shoes: { kind: 'shoe', color: '#FFFFFF', sole: '#F2705E' },
     torso: (c) => `
-      <rect x="140" y="190" width="120" height="150" fill="${c.f('#F08A24', TB)}"/>
+      <rect x="140" y="190" width="120" height="150" fill="${c.f('#EBA03E', TB)}"/>
+      <text x="200" y="304" font-size="64" font-weight="800" text-anchor="middle" fill="#FFFFFF" opacity=".92" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">7</text>
       <rect x="140" y="322" width="120" height="5" fill="#FFFFFF" opacity=".75"/>
       <rect x="140" y="336" width="120" height="20" fill="${c.f('#1E5B3D', TB)}"/>
       <path d="M200,344 L200,356" stroke="#F2F0E4" stroke-width="3"/>`,
-    over: (c) => `<ellipse cx="200" cy="207" rx="27" ry="10" fill="${c.f('#C9691A', TB)}"/>`,
+    over: (c) => `<ellipse cx="200" cy="207" rx="27" ry="10" fill="${c.f('#C4821F', TB)}"/>`,
     head: (c) => `<g clip-path="url(#${c.uid}-hc)"><path d="M130,122 Q200,146 270,122" fill="none" stroke="${c.f('#F2705E', HB)}" stroke-width="21"/><path d="M130,116 Q200,140 270,116" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".35"/></g>`,
   },
   worker: {
@@ -289,21 +287,21 @@ function drawArm(c, S, spec, near, outfit) {
   const { pts, ang } = solveArm(S, spec);
   const box = bbox(pts, 26);
   const back = !near;
-  let s = `<path d="${pl(pts)}" fill="none" stroke="${c.f(SKIN, box, { skin: true, back })}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let s = `<path d="${pl(pts)}" fill="none" stroke="${c.f(SKIN, box, { skin: true, back })}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`;
   if (outfit.sleeves) {
     const cut = truncate(pts, outfit.sleeves.frac);
     const col = c.f(outfit.sleeves.color, box, { back, dark: outfit.sleeves.color === '#FBF8F1' ? 0.14 : 0.28 });
-    s += `<path d="${pl(cut)}" fill="none" stroke="${col}" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/>`;
-    s += `<circle cx="${S[0]}" cy="${S[1]}" r="18.5" fill="${col}"/>`;
+    s += `<path d="${pl(cut)}" fill="none" stroke="${col}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<circle cx="${S[0]}" cy="${S[1]}" r="17.5" fill="${col}"/>`;
   }
   const H = pts[2];
   const hand = c.f('#FFFFFF', box, { back, dark: 0.1 });
   if (spec.point) {
     const d = dir(ang);
     const tip = [H[0] + d[0] * 36, H[1] + d[1] * 36];
-    s += `<path d="${pl([H, tip])}" stroke="${hand}" stroke-width="13" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${pl([H, tip])}" stroke="${hand}" stroke-width="12" stroke-linecap="round" fill="none"/>`;
   }
-  s += `<circle cx="${n1(H[0])}" cy="${n1(H[1])}" r="21" fill="${hand}"/>`;
+  s += `<circle cx="${n1(H[0])}" cy="${n1(H[1])}" r="19.5" fill="${hand}"/>`;
   return s;
 }
 
@@ -314,18 +312,18 @@ function drawLeg(c, hip, spec, near, outfit, side, facing) {
   const pts = [hip, K, E];
   const box = bbox(pts, 30);
   const back = !near;
-  let s = `<path d="${pl(pts)}" fill="none" stroke="${c.f(SKIN, box, { skin: true, back })}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let s = `<path d="${pl(pts)}" fill="none" stroke="${c.f(SKIN, box, { skin: true, back })}" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>`;
   const lg = outfit.legs;
   if (lg) {
     const cut = truncate(pts, lg.frac);
     let stroke;
     if (lg.pattern) stroke = `url(#${c.uid}-chk)`;
     else stroke = c.f(lg.color, box, { back });
-    s += `<path d="${pl(cut)}" fill="none" stroke="${stroke}" stroke-width="${lg.width ?? 43}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<path d="${pl(cut)}" fill="none" stroke="${stroke}" stroke-width="${lg.width ?? 40}" stroke-linecap="round" stroke-linejoin="round"/>`;
     if (lg.pattern) {
       const g = `${c.uid}-sh${side}`;
       c.defs.push(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${box[0]}" y1="${box[1]}" x2="${box[2]}" y2="${box[1] + (box[3] - box[1]) * 0.45}"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="${back ? 0.42 : 0.24}"/></linearGradient>`);
-      s += `<path d="${pl(cut)}" fill="none" stroke="url(#${g})" stroke-width="${lg.width ?? 43}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s += `<path d="${pl(cut)}" fill="none" stroke="url(#${g})" stroke-width="${lg.width ?? 40}" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
   }
   // chaussure
@@ -343,7 +341,7 @@ function drawLeg(c, hip, spec, near, outfit, side, facing) {
       if (sh.kind === 'boot') {
         const up = dir(a2 + 180);
         const top = [E[0] + up[0] * 24, E[1] + up[1] * 24];
-        s += `<path d="${pl([top, E])}" stroke="${c.f(sh.color, box, { back })}" stroke-width="41" stroke-linecap="butt" fill="none"/>`;
+        s += `<path d="${pl([top, E])}" stroke="${c.f(sh.color, box, { back })}" stroke-width="38" stroke-linecap="butt" fill="none"/>`;
       }
       s += `<g transform="rotate(${n1(rot)} ${n1(cx)} ${n1(cy)})"><ellipse cx="${n1(cx)}" cy="${n1(cy + 4)}" rx="28" ry="14" fill="${c.f(sh.sole, sbox, { back })}"/><ellipse cx="${n1(cx)}" cy="${n1(cy)}" rx="27" ry="12.5" fill="${c.f(sh.color, sbox, { back, dark: sh.color === '#FFFFFF' || sh.color === '#F4F1E8' ? 0.14 : 0.28 })}"/></g>`;
     }
@@ -381,7 +379,7 @@ export function moussa({ outfit = 'office', expression = 'neutre', pose = 'debou
   let out = '';
   if (shadow) out += `<ellipse cx="${236 + (facing > 0 ? -6 : 0)}" cy="550" rx="${sRx}" ry="${sRy}" fill="url(#${uid}-sd)"${lift ? ' opacity=".75"' : ''}/>`;
 
-  out += `<g transform="translate(0 ${lift})">`;
+  out += `<g transform="translate(0 ${lift + 31})">`;
   // jambes : celle de derrière d'abord
   const legOrder = nearLeg === 'L' ? ['R', 'L'] : ['L', 'R'];
   for (const side of legOrder) out += drawLeg(c, side === 'L' ? hips[0] : hips[1], legSpec[side], side === nearLeg, O, side, facing);
@@ -400,7 +398,7 @@ export function moussa({ outfit = 'office', expression = 'neutre', pose = 'debou
 
   // tête
   const tilt = (P.tilt ?? 0) + E.tilt, dy = (P.dy ?? 0) + E.dy;
-  out += `<g transform="translate(0 ${dy}) rotate(${tilt} 200 150)">`;
+  out += `<g transform="translate(0 ${dy}) translate(200 205) scale(.92) translate(-200 -205) rotate(${tilt} 200 150)">`;
   out += `<circle cx="200" cy="150" r="62" fill="${c.f(SKIN, HB, { skin: true })}"/>`;
   out += `<ellipse cx="168" cy="106" rx="14" ry="7.5" fill="#fff" opacity=".8" transform="rotate(-38 168 106)"/><circle cx="187" cy="94" r="3.4" fill="#fff" opacity=".7"/>`;
   out += `<g transform="translate(${facing * 6} 0)">${E.face()}</g>`;

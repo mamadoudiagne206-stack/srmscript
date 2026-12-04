@@ -1,41 +1,65 @@
-// Génère planche.svg : toutes les expressions, poses et tenues de Moussa.
+// Génère planche.svg : expressions, poses et tenues de Moussa (mise en page calée sur la référence 2,5D).
 import { writeFileSync } from 'node:fs';
-import { moussa, OUTFIT_NAMES, EXPRESSION_NAMES, POSE_NAMES, LABELS } from './moussa.mjs';
+import { moussa, EXPRESSION_NAMES, POSE_NAMES, LABELS } from './moussa.mjs';
 
-const W = 2000, M = 48, CW = 260, GAP = 14;
-const BG = '#23282B', CARD = '#1E4F5A', TXT = '#F3EEE3', MUTED = '#9FB8BD';
-let y = 0, body = '';
+const W = 1920, H = 1640;
+const BG = '#112A2E', FLOOR = '#183437', GRID = '#21474B', ORANGE = '#F0A030', TXT = '#EFEADB';
+const FONT = "font-family=\"'DejaVu Sans', Helvetica, Arial, sans-serif\"";
+const COL = (i) => 170 + 263 * i;
+let body = '';
 
-const title = (t, sub) => { body += `<text x="${M}" y="${y + 34}" font-size="30" font-weight="700" fill="${TXT}">${t}<tspan dx="18" font-size="20" font-weight="400" fill="${MUTED}">${sub}</tspan></text>`; y += 52; };
-const card = (i, h, view, vb, fig, label) => {
-  const x = M + i * (CW + GAP);
-  body += `<rect x="${x}" y="${y}" width="${CW}" height="${h}" rx="18" fill="${CARD}"/>`;
-  body += `<svg x="${x}" y="${y + 8}" width="${CW}" height="${h - 50}" viewBox="${vb}">${fig}</svg>`;
-  body += `<text x="${x + CW / 2}" y="${y + h - 16}" font-size="20" font-weight="600" text-anchor="middle" fill="${TXT}">${label}</text>`;
-};
+const label = (x, y, t) => { const fs = Math.min(23, Math.floor(236 / (t.length * 0.72))); body += `<text x="${x}" y="${y}" font-size="${fs}" font-weight="700" letter-spacing="1" text-anchor="middle" fill="${ORANGE}">${t.toUpperCase()}</text>`; };
+const section = (y, t) => { body += `<text x="48" y="${y}" font-size="20" font-weight="700" letter-spacing="3" fill="${TXT}" opacity=".55">${t}</text>`; };
 
-y = 28;
-body += `<text x="${M}" y="${y + 36}" font-size="44" font-weight="800" fill="${TXT}">MOUSSA — planche de personnage</text><text x="${W - M}" y="${y + 36}" font-size="22" text-anchor="end" fill="${MUTED}">chaîne « rm » · v1</text>`;
-y += 84;
+// sol en perspective : trapèze + lignes de fuite
+function floor(top, bottom) {
+  const h = bottom - top;
+  let s = `<polygon points="230,${top} 1690,${top} ${W},${bottom} 0,${bottom}" fill="${FLOOR}"/>`;
+  for (let k = 0; k <= 8; k++) { const t = k / 8, y = top + h * t * t; const xl = 230 - 230 * t * t, xr = 1690 + 230 * t * t; s += `<line x1="${xl}" y1="${y}" x2="${xr}" y2="${y}" stroke="${GRID}" stroke-width="2"/>`; }
+  for (let k = 0; k <= 14; k++) { const t = k / 14; s += `<line x1="${230 + 1460 * t}" y1="${top}" x2="${-300 + 2520 * t}" y2="${bottom}" stroke="${GRID}" stroke-width="2"/>`; }
+  body += s;
+}
 
-// Expressions (en buste, tenue employé de bureau)
-title('EXPRESSIONS', '7 · visage identique, seuls yeux / sourcils / bouche changent');
-EXPRESSION_NAMES.forEach((e, i) => card(i, 300, 'bust', '100 56 200 210', moussa({ outfit: 'office', expression: e, pose: 'debout', shadow: false }), LABELS.expression[e]));
-y += 300 + 34;
+// titre
+body += `<text x="${W / 2}" y="76" font-size="42" font-weight="800" letter-spacing="2" text-anchor="middle" fill="${TXT}">MOUSSA 2,5D — EXPRESSIONS, POSES ET TENUES</text>`;
 
-// Poses
-title('POSES', '7 · employé de bureau (le sportif pour la course)');
-const poseExpr = { debout: 'neutre', marche: 'content', court: 'fatigue', tete_mains: 'decourage', doigt: 'surpris', menton: 'reflechit', victoire: 'fier' };
-POSE_NAMES.forEach((p, i) => card(i, 460, 'full', '-10 10 420 560', moussa({ outfit: p === 'court' ? 'sport' : 'office', expression: poseExpr[p], pose: p }), LABELS.pose[p]));
-y += 460 + 34;
+// 1) expressions : personnage entier, employé de bureau
+section(128, 'EXPRESSIONS');
+{
+  const s = 0.5;
+  EXPRESSION_NAMES.forEach((e, i) => {
+    body += moussa({ outfit: 'office', expression: e, pose: 'debout', x: COL(i) - 200 * s, y: 138, scale: s, shadow: true });
+    label(COL(i), 458, LABELS.expression[e]);
+  });
+  body += `<line x1="40" y1="500" x2="${W - 40}" y2="500" stroke="${GRID}" stroke-width="3"/>`;
+}
 
-// Tenues
-title('TENUES', '7 · debout, mêmes proportions');
+// 2) poses
+const poseExpr = { debout: 'neutre', marche: 'content', court: 'fatigue', tete_mains: 'decourage', doigt: 'content', menton: 'reflechit', victoire: 'fier' };
+const poseOutfit = { court: 'sport', tete_mains: 'base' };
+floor(560, 1130);
+section(548, 'POSES');
+{
+  const s = 0.68;
+  POSE_NAMES.forEach((p, i) => {
+    body += moussa({ outfit: poseOutfit[p] || 'office', expression: poseExpr[p], pose: p, x: COL(i) - 200 * s, y: 1010 - 548 * s, scale: s });
+    label(COL(i), 1100, LABELS.pose[p]);
+  });
+}
+
+// 3) tenues
+const outs = ['office', 'sport', 'base', 'worker', 'boss', 'student', 'cook'];
 const outExpr = { office: 'neutre', sport: 'content', base: 'neutre', worker: 'neutre', boss: 'neutre', student: 'content', cook: 'content' };
-const order = ['office', 'sport', 'base', 'worker', 'boss', 'student', 'cook'];
-order.forEach((o, i) => card(i, 460, 'full', '-10 10 420 560', moussa({ outfit: o, expression: outExpr[o], pose: 'debout' }), LABELS.outfit[o]));
-y += 460 + 30;
+floor(1160, H - 10);
+section(1150, 'TENUES');
+{
+  const s = 0.68;
+  outs.forEach((o, i) => {
+    body += moussa({ outfit: o, expression: outExpr[o], pose: 'debout', x: COL(i) - 200 * s, y: 1560 - 548 * s, scale: s });
+    label(COL(i), 1626, LABELS.outfit[o]);
+  });
+}
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif"><rect width="${W}" height="${y}" fill="${BG}"/>${body}</svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" ${FONT}><rect width="${W}" height="${H}" fill="${BG}"/>${body}</svg>`;
 writeFileSync(new URL('./planche.svg', import.meta.url), svg);
-console.log('planche.svg', W, 'x', y);
+console.log('planche.svg', W, 'x', H);

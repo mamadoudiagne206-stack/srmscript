@@ -137,8 +137,8 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
   const q = ['Qu\'est-ce', 'que', 'j\'ai', 'construit', 'cette', 'année ?'];
   const tq = [wt('questce', 13.5), wt('que', 14), wt('jai', 14), wt('construit', 14), wt('cette', 14), wt('annee', 14)];
   const bubble = box('c_bub', 'left:300px;top:70px;width:1050px;height:300px;background:#F3EEE3;border-radius:150px;opacity:0;',
-    txt('c_q1', '« ' + q.slice(0, 4).map((w, i) => `<span id="c_w${i}" style="opacity:0">${w}</span>`).join(' '), 80, 52, 62, C.anth) +
-    txt('c_q2', q.slice(4).map((w, i) => `<span id="c_w${i + 4}" style="opacity:0">${w}</span>`).join(' ') + ' »', 80, 150, 62, C.anth));
+    txt('c_q1', '« ' + q.slice(0, 4).map((w, i) => `<span id="c_w${i}" style="opacity:0">${w}</span>`).join(' '), 80, 72, 42, C.anth) +
+    txt('c_q2', q.slice(4).map((w, i) => `<span id="c_w${i + 4}" style="opacity:0">${w}</span>`).join(' ') + ' »', 80, 150, 42, C.anth));
   scene('sC', S.C, bg +
     box('c_dot1', 'left:560px;top:420px;width:60px;height:60px;border-radius:50%;background:#F3EEE3;opacity:0') +
     box('c_dot2', 'left:520px;top:500px;width:38px;height:38px;border-radius:50%;background:#F3EEE3;opacity:0') +
@@ -159,9 +159,9 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
   const icon = (id, x, svg, label) => box(id, `left:${x}px;top:620px;width:240px;height:330px;opacity:0;`, svg + txt(id + 't', label, 0, 250, 46, C.grey, 'width:240px;text-align:center;'));
   scene('sD', S.D, box('d_bg', full + 'background:#120D22;') +
     box('d_nb', 'left:180px;top:200px;width:620px;height:760px;background:#F3EEE3;border-radius:24px;transform:rotate(-5deg);box-shadow:0 18px 0 #1B1F21;border-left:46px solid #D9A233;',
-      txt('d_nbt', 'MON PROJET', 60, 90, 76, C.anth, 'transform:rotate(-2deg);') + [0, 1, 2, 3, 4, 5].map((i) => `<div class="abs" style="left:60px;top:${230 + i * 80}px;width:440px;height:6px;background:#C9C2B0"></div>`).join('')) +
+      txt('d_nbt', 'MON PROJET', 50, 90, 60, C.anth, 'transform:rotate(-2deg);') + [0, 1, 2, 3, 4, 5].map((i) => `<div class="abs" style="left:60px;top:${230 + i * 80}px;width:440px;height:6px;background:#C9C2B0"></div>`).join('')) +
     dust +
-    box('d_bub', 'left:900px;top:90px;width:900px;height:200px;background:#F3EEE3;border-radius:100px;opacity:0;', txt('d_bq', '« Qu\'est-ce que j\'ai construit cette année ? »', 50, 62, 44, C.anth, 'opacity:1;')) +
+    box('d_bub', 'left:900px;top:90px;width:900px;height:230px;background:#F3EEE3;border-radius:100px;opacity:0;', txt('d_bq', '« Qu\'est-ce que j\'ai<br>construit cette année ? »', 70, 30, 42, C.anth, 'opacity:1;')) +
     txt('d_rien', 'RIEN', 930, 300, 240, C.mout, 'opacity:0;text-shadow:0 12px 0 #8A6410;') +
     icon('d_i1', 930, `<svg viewBox="0 0 240 240" width="240" height="240"><circle cx="120" cy="120" r="96" fill="#9AA0A4" stroke="#6E7377" stroke-width="12"/><text x="120" y="152" font-size="100" font-weight="800" text-anchor="middle" fill="#6E7377" font-family="DejaVu Sans">€</text></svg>`, 'SALAIRE') +
     icon('d_i2', 1230, `<svg viewBox="0 0 240 240" width="240" height="240"><rect x="46" y="18" width="150" height="200" rx="14" fill="#9AA0A4" stroke="#6E7377" stroke-width="12"/><path d="M80 70H162M80 104H162M80 138H140" stroke="#6E7377" stroke-width="12" stroke-linecap="round"/></svg>`, 'PROJET') +
@@ -180,9 +180,9 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
     box('e_band', 'left:0;top:0;width:1920px;height:12px;background:#D9A233;') +
     fig('e_m1', { outfit: 'office', expression: 'content', pose: 'debout' }, 380, 960, 760) +
     fig('e_m2', { outfit: 'office', expression: 'decourage', pose: 'debout' }, 380, 960, 760) +
-    txt('e_lead', 'L\'ERREUR QUE FAIT<br>PRESQUE TOUT LE MONDE', 760, 300, 76, C.cream, 'line-height:1.2;opacity:0;') +
-    box('e_eqw', 'left:700px;top:170px;width:0px;height:150px;overflow:hidden;opacity:0;', txt('e_eq', 'FATIGUE = PROGRÈS', 0, 0, 112, C.cream)) +
-    box('e_strike', 'left:690px;top:222px;width:1160px;height:20px;background:#D9473A;border-radius:10px;opacity:0;transform-origin:0 50%;') +
+    txt('e_lead', 'L\'ERREUR QUE FAIT<br>PRESQUE TOUT LE MONDE', 700, 300, 56, C.cream, 'line-height:1.2;opacity:0;') +
+    box('e_eqw', 'left:660px;top:170px;width:0px;height:150px;overflow:hidden;opacity:0;', txt('e_eq', 'FATIGUE = PROGRÈS', 0, 0, 84, C.cream)) +
+    box('e_strike', 'left:650px;top:206px;width:1100px;height:18px;background:#D9473A;border-radius:10px;opacity:0;transform-origin:0 50%;') +
     box('e_faux', 'left:1230px;top:760px;width:520px;height:210px;border:16px solid #D9473A;border-radius:24px;background:rgba(243,238,227,.92);opacity:0;', txt('e_fx', 'FAUX', 40, 6, 170, C.red)) +
     txt('e_l1', '« Je suis épuisé,', 760, 400, 70, C.cream, 'opacity:0;') +
     txt('e_l2', 'donc je travaille dur,', 760, 500, 70, C.cream, 'opacity:0;') +
@@ -190,7 +190,7 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
   show('e_m1', S.E[0] + 0.1, tFaux); show('e_m2', tFaux, null);
   A(`tl.set('#e_m1',{opacity:1,x:-700},${f2(S.E[0])}); tl.to('#e_m1',{x:0,duration:.6,ease:'power2.out'},${f2(S.E[0])});`);
   A(`tl.set('#e_lead',{opacity:1,y:40},${f2(S.E[0] + 0.3)}); tl.to('#e_lead',{y:0,duration:.4,ease:'power2.out'},${f2(S.E[0] + 0.3)}); tl.set('#e_lead',{opacity:0},${f2(tEq - 0.05)});`);
-  A(`tl.set('#e_eqw',{opacity:1,width:0},${f2(tEq)}); tl.to('#e_eqw',{width:1160,duration:1.5,ease:'none'},${f2(tEq)});`);
+  A(`tl.set('#e_eqw',{opacity:1,width:0},${f2(tEq)}); tl.to('#e_eqw',{width:1200,duration:1.5,ease:'none'},${f2(tEq)});`);
   [[tLine1, 'e_l1'], [tLine2, 'e_l2'], [tLine3, 'e_l3']].forEach(([t, id]) => A(`tl.set('#${id}',{opacity:1,x:60},${f2(t)}); tl.to('#${id}',{x:0,duration:.3,ease:'power2.out'},${f2(t)});`));
   A(`tl.set('#e_strike',{opacity:1,scaleX:0},${f2(tFaux)}); tl.to('#e_strike',{scaleX:1,duration:.3,ease:'power2.out'},${f2(tFaux)});`);
   A(`tl.set('#e_faux',{opacity:1,scale:2.2,rotation:-10},${f2(tFaux + 0.15)}); tl.to('#e_faux',{scale:1,rotation:-7,duration:.25,ease:'back.out(1.6)'},${f2(tFaux + 0.15)});`);

@@ -14,8 +14,8 @@ const wt = (w, from = 0) => {
 };
 
 const DUR = 59.72;
-const C = { olive: '#6F7B43', oliveD: '#4F5A2D', canard: '#1F5F6B', canardD: '#123E48', mout: '#D9A233', cream: '#F3EEE3', anth: '#2B3033', red: '#D9473A', grey: '#9AA0A4' };
-const FONT = "'DejaVu Sans', Arial, sans-serif";
+const C = { olive: '#6F7B43', oliveD: '#4F5A2D', canard: '#1F5F6B', canardD: '#123E48', mout: '#FFD27A', cream: '#FFF6EA', anth: '#2B3033', red: '#D9473A', grey: '#9AA0A4' };
+const FONT = "'Archivo Black', 'DejaVu Sans', Arial, sans-serif";
 // scènes (instants de début des phrases de la voix)
 const S = { A: [0, 2.74], B: [2.74, 12.98], C: [12.98, 18.54], D: [18.54, 26.74], E: [26.74, 39.4], F: [39.4, 57.48], G: [57.48, DUR] };
 
@@ -27,9 +27,11 @@ const f2 = (n) => Math.round(n * 100) / 100;
 const scene = (id, [a, b], inner) => { html += `<div id="${id}" class="clip scene" data-start="${a}" data-duration="${f2(b - a)}" data-track-index="1">${inner}</div>\n`; };
 const box = (id, style, inner = '') => `<div id="${id}" class="abs" style="${style}">${inner}</div>`;
 const txt = (id, t, x, y, size, color, extra = '') => `<div id="${id}" class="abs t" style="left:${x}px;top:${y}px;font-size:${size}px;color:${color};${extra}">${t}</div>`;
+const FIGS = [];
 const fig = (id, o, cx, ground, h, extra = '') => {
   const w = (h * 400) / 600, top = ground - (548 * h) / 600;
-  return `<div id="${id}" class="abs" style="left:${f2(cx - w / 2)}px;top:${f2(top)}px;width:${f2(w)}px;height:${h}px;opacity:0;${extra}"><svg viewBox="0 0 400 600" width="${f2(w)}" height="${h}" overflow="visible">${moussa({ ...o, uid: id + 'm' })}</svg></div>`;
+  FIGS.push(`<div id="${id}" class="abs" style="left:${f2(cx - w / 2)}px;top:${f2(top)}px;width:${f2(w)}px;height:${h}px;opacity:0;${extra}"><svg viewBox="0 0 400 600" width="${f2(w)}" height="${h}" overflow="visible">${moussa({ ...o, uid: id + 'm' })}</svg></div>`);
+  return `@@FIG${FIGS.length - 1}@@`;
 };
 const show = (id, t0, t1) => { A(`tl.set('#${id}',{opacity:1},${f2(t0)});`); if (t1 != null) A(`tl.set('#${id}',{opacity:0},${f2(t1)});`); };
 const pop = (id, t, from = 0.6, d = 0.35) => A(`tl.set('#${id}',{opacity:1,scale:${from}},${f2(t)}); tl.to('#${id}',{scale:1,duration:${d},ease:'back.out(2)'},${f2(t)});`);
@@ -37,7 +39,7 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
 
 // ─────────── SCÈNE A : la rue au lever du jour ───────────
 {
-  let bg = `<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7A24A"/><stop offset=".55" stop-color="#F6D9A0"/><stop offset="1" stop-color="#F3EEE3"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#skyA)"/><circle cx="1500" cy="600" r="190" fill="#F8E3A3"/>`;
+  let bg = `<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B0B"/><stop offset=".55" stop-color="#120D22"/><stop offset="1" stop-color="#1D1638"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#skyA)"/><circle cx="1500" cy="600" r="190" fill="#F8E3A3"/>`;
   [[0, 300, 460, '#C9B88E'], [260, 240, 560, '#B8A77C'], [1180, 280, 500, '#C9B88E'], [1420, 260, 620, '#B3A27A'], [1660, 300, 430, '#C9B88E']].forEach(([x, w, h, c]) => { bg += `<rect x="${x}" y="${820 - h}" width="${w}" height="${h}" fill="${c}"/>`; for (let r = 0; r < Math.floor(h / 90) - 1; r++) for (let q = 0; q < Math.floor(w / 80) - 0; q++) bg += `<rect x="${x + 22 + q * 70}" y="${820 - h + 30 + r * 90}" width="38" height="52" rx="4" fill="#F3EEE3" opacity=".55"/>`; });
   bg += `<rect y="800" width="1920" height="40" fill="#8C9296"/><rect y="840" width="1920" height="240" fill="#3A4044"/>`;
   for (let i = 0; i < 10; i++) bg += `<rect x="${60 + i * 200}" y="960" width="110" height="12" rx="6" fill="#F3EEE3" opacity=".7"/>`;
@@ -47,7 +49,7 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
     fig('a_walk', { outfit: 'office', expression: 'content', pose: 'marche' }, 640, 905, 720) +
     fig('a_stand', { outfit: 'office', expression: 'content', pose: 'debout' }, 640, 905, 720) +
     box('a_tag', 'left:960px;top:330px;width:560px;height:210px;background:#D9A233;border-radius:30px;opacity:0;box-shadow:0 10px 0 #9A6F13;', txt('a_tag1', 'MOUSSA', 36, 18, 92, C.anth) + txt('a_tag2', '29 ANS', 36, 118, 70, C.canardD, 'opacity:0')) +
-    box('a_ban', 'left:300px;top:36px;width:1320px;height:170px;background:#1F5F6B;border:8px solid #F3EEE3;border-radius:28px;opacity:0;', txt('a_ban1', 'ERREUR N°1', 60, 8, 96, C.cream) + txt('a_ban2', 'Confondre être occupé et avancer', 60, 112, 38, '#F6D9A0', 'font-weight:600;')));
+    box('a_ban', 'left:300px;top:36px;width:1320px;height:170px;background:#1F5F6B;border:8px solid #F3EEE3;border-radius:28px;opacity:0;', txt('a_ban1', 'ERREUR N°1', 60, 8, 96, C.cream) + txt('a_ban2', 'Confondre être occupé et avancer', 60, 112, 38, C.cream, 'font-family:Montserrat;font-weight:800;')));
   A(`tl.set('#a_walk',{opacity:1,x:-1000},0); tl.to('#a_walk',{x:0,duration:1.25,ease:'power1.out'},0); show('a_walk');`.replace("show('a_walk');", ''));
   A(`tl.set('#a_walk',{opacity:0},1.25);`); show('a_stand', 1.25, S.A[1]);
   A(`tl.set('#a_tag',{opacity:1,scale:.5,transformOrigin:'0% 50%'},${f2(tMoussa)}); tl.to('#a_tag',{scale:1,duration:.35,ease:'back.out(2)'},${f2(tMoussa)});`);
@@ -129,7 +131,7 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
 
 // ─────────── SCÈNE C : la nuit, la question ───────────
 {
-  let bg = `<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2E36"/><stop offset="1" stop-color="#1F5F6B"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#skyC)"/><circle cx="1640" cy="190" r="86" fill="#F3EEE3"/><circle cx="1680" cy="170" r="76" fill="#12414B"/>`;
+  let bg = `<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B0B"/><stop offset="1" stop-color="#1D1638"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#skyC)"/><circle cx="1640" cy="190" r="86" fill="#F3EEE3"/><circle cx="1680" cy="170" r="76" fill="#12414B"/>`;
   for (let i = 0; i < 34; i++) bg += `<circle id="c_st${i}" cx="${(i * 397 + 80) % 1900}" cy="${(i * 211 + 50) % 520}" r="${3 + (i % 3)}" fill="#F3EEE3" opacity=".85"/>`;
   bg += `<rect y="860" width="1920" height="220" fill="#0E2A31"/><rect x="250" y="720" width="1400" height="60" rx="14" fill="#6B4E2E"/><rect x="250" y="780" width="1400" height="160" fill="#4A361F"/><rect x="250" y="560" width="40" height="380" rx="10" fill="#6B4E2E"/></svg>`;
   const q = ['Qu\'est-ce', 'que', 'j\'ai', 'construit', 'cette', 'année ?'];
@@ -155,7 +157,7 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
   let dust = '';
   for (let i = 0; i < 22; i++) dust += box(`d_du${i}`, `left:${(i * 173) % 700 + 120}px;top:${(i * 131) % 640 + 220}px;width:${6 + (i % 4) * 3}px;height:${6 + (i % 4) * 3}px;border-radius:50%;background:#D9CFB8;opacity:.7;`);
   const icon = (id, x, svg, label) => box(id, `left:${x}px;top:620px;width:240px;height:330px;opacity:0;`, svg + txt(id + 't', label, 0, 250, 46, C.grey, 'width:240px;text-align:center;'));
-  scene('sD', S.D, box('d_bg', full + 'background:#2B3033;') +
+  scene('sD', S.D, box('d_bg', full + 'background:#120D22;') +
     box('d_nb', 'left:180px;top:200px;width:620px;height:760px;background:#F3EEE3;border-radius:24px;transform:rotate(-5deg);box-shadow:0 18px 0 #1B1F21;border-left:46px solid #D9A233;',
       txt('d_nbt', 'MON PROJET', 60, 90, 76, C.anth, 'transform:rotate(-2deg);') + [0, 1, 2, 3, 4, 5].map((i) => `<div class="abs" style="left:60px;top:${230 + i * 80}px;width:440px;height:6px;background:#C9C2B0"></div>`).join('')) +
     dust +
@@ -174,7 +176,7 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
 // ─────────── SCÈNE E : l'équation fatigue = progrès, puis « FAUX » ───────────
 {
   const tEq = wt('fatigue', 29), tLine1 = 31.88, tLine2 = 33.88, tLine3 = 35.04, tFaux = wt('faux', 35);
-  scene('sE', S.E, box('e_bg', full + 'background:#6F7B43;') +
+  scene('sE', S.E, box('e_bg', full + 'background:#0B0B0B;') +
     box('e_band', 'left:0;top:0;width:1920px;height:12px;background:#D9A233;') +
     fig('e_m1', { outfit: 'office', expression: 'content', pose: 'debout' }, 380, 960, 760) +
     fig('e_m2', { outfit: 'office', expression: 'decourage', pose: 'debout' }, 380, 960, 760) +
@@ -184,7 +186,7 @@ const full = 'left:0;top:0;width:1920px;height:1080px;';
     box('e_faux', 'left:1230px;top:760px;width:520px;height:210px;border:16px solid #D9473A;border-radius:24px;background:rgba(243,238,227,.92);opacity:0;', txt('e_fx', 'FAUX', 40, 6, 170, C.red)) +
     txt('e_l1', '« Je suis épuisé,', 760, 400, 70, C.cream, 'opacity:0;') +
     txt('e_l2', 'donc je travaille dur,', 760, 500, 70, C.cream, 'opacity:0;') +
-    txt('e_l3', 'donc j\'avance. »', 760, 600, 70, C.mout, 'opacity:0;'));
+    txt('e_l3', 'donc j\'avance. »', 760, 600, 70, C.cream, 'opacity:0;'));
   show('e_m1', S.E[0] + 0.1, tFaux); show('e_m2', tFaux, null);
   A(`tl.set('#e_m1',{opacity:1,x:-700},${f2(S.E[0])}); tl.to('#e_m1',{x:0,duration:.6,ease:'power2.out'},${f2(S.E[0])});`);
   A(`tl.set('#e_lead',{opacity:1,y:40},${f2(S.E[0] + 0.3)}); tl.to('#e_lead',{y:0,duration:.4,ease:'power2.out'},${f2(S.E[0] + 0.3)}); tl.set('#e_lead',{opacity:0},${f2(tEq - 0.05)});`);
@@ -222,7 +224,7 @@ const beltLoop = (p, t0, t1, s) => { for (let t = t0; t < t1 - 1e-6; t += 0.4) A
 {
   const tRun = wt('court', 41), tSweat = wt('transpire', 42), tLook = wt('regarde', 49), tLife = wt('vie', 53);
   let win = box('f_win', 'left:120px;top:120px;width:460px;height:340px;background:linear-gradient(#1F5F6B,#5FA3AE);border:14px solid #9AA0A4;');
-  scene('sF', S.F, box('f_bg', full + 'background:linear-gradient(#3A4146,#2B3033);') + win + box('f_floor', 'left:0;top:900px;width:1920px;height:180px;background:#4A3F35;') +
+  scene('sF', S.F, box('f_bg', full + 'background:linear-gradient(#14101F,#0B0B0B);') + win + box('f_floor', 'left:0;top:900px;width:1920px;height:180px;background:#4A3F35;') +
     box('f_clk', 'left:1560px;top:120px;width:200px;height:200px;border-radius:50%;background:#F3EEE3;border:12px solid #9AA0A4;', `<div class="abs" style="left:90px;top:30px;width:10px;height:80px;background:#2B3033;border-radius:5px"></div><div class="abs" style="left:90px;top:96px;width:60px;height:10px;background:#2B3033;border-radius:5px"></div>`) +
     treadmill('f', 380, 900, 1) +
     fig('f_stand', { outfit: 'sport', expression: 'neutre', pose: 'debout' }, 1450, 905, 720) +
@@ -247,7 +249,7 @@ const beltLoop = (p, t0, t1, s) => { for (let t = t0; t < t1 - 1e-6; t += 0.4) A
 {
   const t0 = S.G[0], tFrame = t0 + 0.3;
   let road = `<svg class="abs" style="left:960px;top:0" width="960" height="1080" viewBox="0 0 960 1080"><defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7A24A"/><stop offset=".7" stop-color="#F6D9A0"/></linearGradient></defs><rect width="960" height="1080" fill="url(#skyG)"/><rect y="780" width="960" height="300" fill="#6F7B43"/><path d="M0 1080 L330 860 L630 860 L960 1080Z" fill="#3A4044"/><path d="M480 1060 L480 880" stroke="#F3EEE3" stroke-width="12" stroke-dasharray="40 30"/><rect x="640" y="520" width="240" height="190" fill="#F3EEE3"/><path d="M620 520 L760 410 L900 520Z" fill="#D9473A"/><rect x="720" y="600" width="70" height="110" fill="#1F5F6B"/><rect x="660" y="560" width="46" height="46" fill="#9EC9E6"/></svg>`;
-  scene('sG', S.G, box('g_l', 'left:0;top:0;width:960px;height:1080px;background:linear-gradient(#3A4146,#2B3033);') +
+  scene('sG', S.G, box('g_l', 'left:0;top:0;width:960px;height:1080px;background:linear-gradient(#14101F,#0B0B0B);') +
     box('g_lf', 'left:0;top:900px;width:960px;height:180px;background:#4A3F35;') + treadmill('g', 60, 900, 0.62) +
     fig('g_ra1', { outfit: 'sport', expression: 'fatigue', pose: 'court' }, 380, 880, 520) +
     fig('g_ra2', { outfit: 'sport', expression: 'fatigue', pose: 'marche' }, 380, 880, 520) +
@@ -262,6 +264,57 @@ const beltLoop = (p, t0, t1, s) => { for (let t = t0; t < t1 - 1e-6; t += 0.4) A
   A(`tl.set('#g_arr',{opacity:1,x:-80},${f2(t0 + 0.9)}); tl.to('#g_arr',{x:0,duration:.35,ease:'power2.out'},${f2(t0 + 0.9)}); tl.set('#g_av',{opacity:1},${f2(t0 + 1.1)});`);
 }
 
+
+// ─────────── identité visuelle (skill motion-design-faceless) ───────────
+const THEME = [
+  ['#E7A24A', '#120D22'], ['#F6D9A0', '#1B1530'], ['#F8E3A3', '#3A2F5A'],
+  ['#C9B88E', '#1E1A2E'], ['#B8A77C', '#181426'], ['#B3A27A', '#221C34'],
+  ['#E8DFC8', '#120D22'], ['#BFE0E6', '#0B0B0B'], ['#1B2226', '#0B0B0B'], ['#14434D', '#120D22'], ['#CBD3A8', '#0B0B0B'],
+  ['#BFAE8A', '#1E1A2E'], ['#6F7B43', '#3A2F5A'], ['#8C9A55', '#5A4A8A'], ['#4A3F35', '#1A1520'],
+  ['background:#1F5F6B;border:8px', 'background:#1B1530;border:8px'], ['#0E2A31', '#0B0B0B'], ['#12414B', '#1D1638'],
+  ['#D9A233', '#FFD27A'], ['#9A6F13', '#B8954F'], ['#8A6410', '#B8954F'],
+  ['DejaVu Sans', 'Archivo Black'],
+];
+const themed = (h) => THEME.reduce((a, [x, y]) => a.split(x).join(y), h);
+html = themed(html);
+html = html.replace(/@@FIG(\d+)@@/g, (_, n) => FIGS[+n]);
+
+// fenêtres de la fenêtre « fenêtre » de fenêtre : zoom lent 1.00 → 1.05 sur chaque scène
+for (const [k, [a, b]] of Object.entries(S)) A(`tl.fromTo('#s${k}',{scale:1,transformOrigin:'50% 50%'},{scale:1.05,duration:${f2(b - a)},ease:'none'},${f2(a)});`);
+
+// particules d'or qui dérivent en permanence
+let parts = '';
+for (let i = 0; i < 18; i++) {
+  parts += `<div id="pt${i}" class="abs" style="left:${(i * 241 + 90) % 1860}px;top:${(i * 157 + 60) % 1000}px;width:${6 + (i % 3) * 3}px;height:${6 + (i % 3) * 3}px;border-radius:50%;background:#FFD27A;opacity:.28"></div>`;
+  A(`tl.to('#pt${i}',{y:${-120 - (i % 4) * 40},x:${(i % 2 ? 1 : -1) * 40},duration:${DUR},ease:'none'},0);`);
+}
+html += `<div id="particles" class="clip" data-start="0" data-duration="${DUR}" data-track-index="4" style="pointer-events:none">${parts}</div>\n`;
+
+// sous-titres : 2 à 4 mots, centrés, contour noir épais, mot-clé en or
+const chunks = [];
+{
+  let cur = [];
+  const flush = () => { if (cur.length) { chunks.push(cur); cur = []; } };
+  for (const w of words) {
+    if (w.debut > DUR - 0.05) break;
+    if (cur.length && (w.debut - cur[cur.length - 1].fin > 0.45)) flush();
+    cur.push(w);
+    const endPunct = /[.?!…»]$/.test(w.mot);
+    if (cur.length >= 4 || (endPunct && cur.length >= 2) || (cur.length === 3 && /[,;:]$/.test(w.mot))) flush();
+  }
+  flush();
+}
+const clean = (m) => m.replace(/[«»]/g, '').trim().toUpperCase();
+let subs = '';
+chunks.forEach((c, i) => {
+  const t0 = c[0].debut, tEnd = i + 1 < chunks.length ? Math.min(chunks[i + 1][0].debut, c[c.length - 1].fin + 0.35) : Math.min(DUR, c[c.length - 1].fin + 0.2);
+  const lens = c.map((w) => norm(w.mot).length), key = lens.indexOf(Math.max(...lens));
+  const inner = c.map((w, k) => `<span style="color:${k === key ? '#FFD27A' : '#FFF6EA'}">${clean(w.mot)}</span>`).join(' ');
+  subs += `<div id="sub${i}" class="abs sub" style="opacity:0">${inner}</div>`;
+  A(`tl.set('#sub${i}',{opacity:1},${f2(t0)}); tl.set('#sub${i}',{opacity:0},${f2(Math.min(tEnd, DUR))});`);
+});
+html += `<div id="subs" class="clip" data-start="0" data-duration="${DUR}" data-track-index="6" style="pointer-events:none">${subs}</div>\n`;
+
 // ─────────── page ───────────
 const page = `<!doctype html>
 <html lang="fr" data-resolution="landscape">
@@ -275,7 +328,10 @@ const page = `<!doctype html>
       body { font-family: ${FONT}; }
       .scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
       .abs { position: absolute; }
-      .t { font-family: ${FONT}; font-weight: 800; white-space: nowrap; line-height: 1.05; }
+      @font-face { font-family: 'Archivo Black'; src: url(assets/fonts/archivo-black.woff2) format('woff2'); font-weight: 400; }
+      @font-face { font-family: 'Montserrat'; src: url(assets/fonts/montserrat-800.woff2) format('woff2'); font-weight: 800; }
+      .t { font-family: ${FONT}; font-weight: 400; white-space: nowrap; line-height: 1.05; }
+      .sub { left: 0; top: 940px; width: 1920px; text-align: center; white-space: nowrap; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 66px; letter-spacing: 1px; -webkit-text-stroke: 14px #000; paint-order: stroke fill; line-height: 1; }
     </style>
   </head>
   <body>
